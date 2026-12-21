@@ -1,6 +1,6 @@
 module
 public import ResearchCore.Thesis
-public import ReportModels.NovemberMechanism
+public import ReportModels.NovemberSupport
 
 @[expose] public section
 set_option autoImplicit false

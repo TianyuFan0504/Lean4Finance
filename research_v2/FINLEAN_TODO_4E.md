@@ -1,5 +1,7 @@
 # FinLean 研究待办 · P0-4e 评测后
 
+当前研报主线见 [P0-6 忠实性与完整性](FINLEAN_TODO_6.md)。下文保留 P0-4e 验收时的历史状态。
+
 [新报告验收](P0_4E.md) · [规格冻结](P0_4D.md) · [自由建模版](AGENT_PLAN.md) · [4c 历史快照](FINLEAN_TODO.md)
 
 > **当前验证规则**　后续所有验证、回归、端到端验收和盲评只使用 Claude Code 作为宿主，禁止调用 Codex 或以其作为备用验证端。保留既有双端记录供追溯。FinLean CLI 与 Lean 内核仍作为 Claude Code 的验证工具。

@@ -1,5 +1,7 @@
 module
-public import FinLean
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 set_option autoImplicit false

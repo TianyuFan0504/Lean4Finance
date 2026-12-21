@@ -1,5 +1,20 @@
 # 英伟达公司研报 Lean 工程
 
+## 当前版本 · 共享金融库 1.6
+
+[使用说明](research_v2/P0_10.md) · [原生工作台](http://127.0.0.1:8787/native.html)。默认由 Claude Code 按需检索、导入与复用。使用 `finlean library search "每股收益"` 查定义或定理，使用 `finlean global report.pdf --stdlib` 跳过共享库。普通审计不改写共享模块。
+
+## 默认入口 · 原生 Lean 1.5
+
+[原生 Lean 工作台](http://127.0.0.1:8787/native.html)直接接收英文 NVIDIA 公司原件。使用 `finlean global 原件` 生成定义与证明，或 `finlean audit 原件 --lean 文件.lean` 核验自带源码。历史金融 DSL 工作流已改为显式 `--dsl`，口径回放使用 `--basis`。下文旧版统计只描述对应版本。
+
+
+## FinLean 研报形式化工作台
+
+[使用说明](workbench/README.md) · [本机工作台](http://127.0.0.1:8787/) · [P0-6b.1 数据与复测](artifacts/adaptive/README.md)
+
+在 workbench 目录运行 python3 server.py，或双击 macOS 启动文件。工作台提供主线图、陈述网络、公式依赖与原文反查。新建拆解使用 Claude Code 默认模型，独立草稿不修改已封存结果。
+
 仅纳入直接分析NVIDIA公司业务、业绩、竞争、风险和估值的英文报告。界面和项目说明保留中文。
 
 [工作台](corpus/nvidia/review.html) · [金融本体与算子](corpus/nvidia/ontology.html) · [登记规范](research_v2/ontology/README.md) · [覆盖账本](corpus/nvidia/COVERAGE.md) · [项目计划](research_v2/PROJECT_PLAN.md) · [清理与核验记录](corpus/nvidia/verification/company_scope_summary.json)
