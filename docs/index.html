@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<link rel="canonical" href="https://tianyufan0504.github.io/Lean4Finance/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Lean4Finance 依托真实英文研报和财务模型，追溯投资观点的证据，用 Lean 4 检查计算、假设与推导。">
@@ -70,7 +71,8 @@ input,select{background:var(--panel);border:1px solid var(--edge);border-radius:
 @media(max-width:930px){.bar{height:68px}.mobile{display:block}nav{display:none;position:absolute;top:63px;left:0;right:0;background:var(--panel);padding:15px 20px;box-shadow:var(--shadow);border-radius:0}nav.open{display:grid;grid-template-columns:1fr 1fr;gap:6px}nav a.active{background:var(--soft)}.hero{grid-template-columns:1.6fr 1fr}.hero h1{font-size:29px}.hero p{font-size:16px}.hero .buttons{margin-top:18px}.actions{gap:19px}main,.footer{padding:0 28px}.tagline{font-size:10px}.pair{gap:16px}.card{padding:20px}.card>p{font-size:15px}.heading h2{font-size:23px}}
 @media(max-width:740px){.bar{height:63px;padding:0 19px}.brand{font-size:16px;letter-spacing:1.2px;gap:7px}.brand svg{width:26px}.smallbtn{font-size:12px;padding:7px 11px;gap:5px}.smallbtn .ico{width:14px}.actions{gap:15px}.pair,.hero{grid-template-columns:1fr}.pair{gap:18px}main,.footer{padding:0 20px}.hero{padding:30px 0 24px;gap:14px}.hero h1{font-size:clamp(23px,5.95vw,31px);margin-bottom:14px}.hero p{font:16px/1.9 var(--serif)}.hero .buttons{gap:22px}.illustration svg{height:206px}.tagline{margin-top:2px}.section{margin:31px 0}.section h2,.heading h2{font-size:22px}.section>p,.explain p{font-size:16px}.card{border-radius:16px}.links a{font-size:15px}.stats b{font-size:34px}.stats div{padding:0 10px}.stats span{font-size:12px}.read{padding-top:23px}.read h1{font-size:28px}.read h2{font-size:23px}.read .card{padding:19px}.read .intro{font-size:17px}.table{font-size:14px}td,th{padding:9px 6px;font-size:13px}.read .heading{align-items:start}.read .heading a{flex:none}.navrow{font-size:14px}.buttons .primary{font-size:14px;padding:11px 17px}.heading a{font-size:13px}.footer{gap:15px}.mode span{display:none}.smallbtn span{display:none}.smallbtn{border-radius:50%;padding:9px}.smallbtn .ico{height:17px;width:17px}.search input{flex-basis:100%}.bread{margin-bottom:18px}details{padding:13px}.read .links a{font-size:15px}.switch button{font-size:13px;padding:7px 10px}.formula{font-size:16px}.read p{font-size:15px}.axis{font-size:12px}.bars span{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{background:var(--soft)}.hero h1{white-space:normal}.hero .buttons{flex-wrap:wrap}</style>
+body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{background:var(--soft)}.hero h1{white-space:normal}.hero .buttons{flex-wrap:wrap}.footer .side{flex-wrap:wrap;gap:9px 16px;max-width:100%}.footer{min-width:0}.hero .buttons{flex-wrap:wrap;row-gap:12px}.hero .under{font-size:14px}.heading a{flex-shrink:0}@media(max-width:440px){.hero .buttons{column-gap:12px}.hero .buttons .primary{font-size:13px;padding:10px 13px}.hero .under{font-size:13px}}
+</style>
 </head>
 <body>
 <header>
@@ -89,7 +91,7 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 <div class="hero">
 <div><h1>金融研报形式化与投资论证核验</h1>
 <p>一份研报里，哪些判断有证据支持，哪些还差一步？<strong>Lean4Finance</strong> 对照英文研报和财务模型，把业务假设、盈利预测与估值之间的关系写成数学命题，再用 <strong class="nowrap">Lean 4</strong> 检查推导。每个案例都附有原文出处、成立条件和可复核的证明。</p>
-<div class="buttons"><a class="primary" href="#morning">看英伟达案例 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a class="under" href="#lean">Lean 是什么？</a></div></div>
+<div class="buttons"><a class="primary" href="#morning">看英伟达案例 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a class="under" href="compare.html">AI 查研报，谁来检查 AI？ →</a></div></div>
 <figure class="illustration">
 <svg viewBox="0 0 376 317" role="img" aria-label="蓝色水晶柱状图和放大镜，背景为精密刻度与金色折线" xmlns="http://www.w3.org/2000/svg"><defs>
  <radialGradient id="wash"><stop stop-color="#acdaf8" stop-opacity=".5"/><stop offset=".78" stop-color="#d9ecfc" stop-opacity=".3"/><stop offset="1" stop-color="#deebfa" stop-opacity="0"/></radialGradient>
@@ -132,6 +134,7 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 <a href="#proofs">从原文数字追溯到 Lean 证明 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
 <a href="#comparison">20 份研报，加入 Lean 多验证了什么？ <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div></div>
 </div>
+<div class="section card"><div class="heading"><h2 style="margin:0">AI 查研报，谁来检查 AI？</h2><a href="compare.html">进入对比页 →</a></div><p>同一份报告，正文的费用率为 9.3%，金额复算却只有 7.36%。切换到最宽松的舍入边界，看差额还在不在。</p><div class="pair explain"><div><h3>三组对照</h3><p>20 份新研报中，三种方法分别找出 76、73、66 项实质发现。Lean 组没有找到更多问题。</p></div><div><h3>证明检查</h3><p>5 份报告的首轮核验中，Lean 直接否定了 AI 提出的数学命题。打开案例查看原式和原因。</p></div></div></div>
 <div class="section"><h2>怎样看懂核验结果？</h2>
 <p>晨星写下了 29% 的数据中心收入年复合增长率。从第一年预测值开始算，却只得到 16.65%。差别来自哪里？</p>
 <div class="pair explain"><div><h3>数学证明</h3><p>把起点、终点和舍入范围写清楚。以 FY2026 为基期，即使给每个数字留出舍入空间，两年增速也达不到 29%。</p></div>
@@ -213,7 +216,7 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 </section>
 <section id="research" class="read" data-title="研究资料" hidden>
 <h1>研究资料</h1><p class="intro">从报告里的自然语言到数学证明，最容易出错的地方在中间。这里可以追溯我们选用了哪些关系、如何检查，以及哪些问题还没有答案。</p>
-<div class="links"><a href="#comparison">20 份新研报的三组独立对照 →</a><a href="#lean">认识 Lean　·　检查 AI 给出的理由 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#proofs">证明索引　·　从报告回到定理和回执 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#results">项目实测　·　12 组冲突与两种工作方式 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#library">金融库　·　检索 39 个模块中的 718 条声明 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#review">复核指南　·　同一条结论如何复查 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
+<div class="links"><a href="compare.html">三种验证方法与法律形式化对比 →</a><a href="#comparison">20 份新研报的三组独立对照 →</a><a href="#lean">认识 Lean　·　检查 AI 给出的理由 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#proofs">证明索引　·　从报告回到定理和回执 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#results">项目实测　·　12 组冲突与两种工作方式 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#library">金融库　·　检索 39 个模块中的 718 条声明 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#review">复核指南　·　同一条结论如何复查 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
 <h2>一条论证怎样进入 Lean？</h2>
 <h3>一、定位原文</h3><p>从英文公司研报或财务模型取出待查观点，保留页码、单元格、期间与单位。标记哪些是分析师的预测，哪些来自已经公布的财报。</p>
 <h3>二、明确前提</h3><p>让 Claude Code 根据证据写出变量、关系和待检验命题。遇到多个合理解释就分别列出。检验目标价时，不能先把它当输入倒推盈利，再声称盈利证实了目标价。</p>
@@ -240,7 +243,7 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 </section>
 <section id="comparison" class="read wide" data-title="20 份研报独立对照" hidden>
 <div class="eyebrow">公开实验　/　20 份英文研报　/　327 页</div>
-<h1>加入 Lean，多验证了什么？</h1>
+<h1>加入 Lean，多验证了什么？</h1><a class="inline" href="compare.html#study">按来源切换三组数据 →</a>
 <p class="intro">同一批英伟达研报，Claude Code 独立跑了三种流程。Lean 组没有发现更多实质问题。最明确的收获是，AI 自己写错的数学命题也能被发现。</p>
 <div class="table"><table><thead><tr><th>流程</th><th>实质发现</th><th>触及重点</th><th>程序通过</th></tr></thead><tbody>
 <tr><td>A　直接检查</td><td>76</td><td>18 / 20</td><td>20 / 20</td></tr>
@@ -626,7 +629,7 @@ end Bounds
 <div class="navrow"><a href="#proofs">查阅已有证明 →</a><a target="_blank" rel="noopener" href="https://github.com/TianyuFan0504/Lean4Finance">项目仓库 ↗</a></div>
 </section>
 </main>
-<footer><div class="footer"><span>Lean4Finance　·　仅用于研报与模型核验，不提供投资建议。</span><div class="side"><a href="#research">研究资料</a><a href="#library">金融库</a><a href="https://lean-cn-law.com/" target="_blank" rel="noopener">设计参考 Lean-CN-Law ↗</a></div></div></footer>
+<footer><div class="footer"><span>Lean4Finance　·　仅用于研报与模型核验，不提供投资建议。</span><div class="side"><a href="compare.html">三组对照</a><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/LICENSE">MIT</a><a href="#research">研究资料</a><a href="#library">金融库</a><a href="https://lean-cn-law.com/" target="_blank" rel="noopener">设计参考 Lean-CN-Law ↗</a></div></div></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));

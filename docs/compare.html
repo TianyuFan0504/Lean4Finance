@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 查研报，谁来检查 AI？｜Lean4Finance</title>
+<meta name="description" content="20 份真实英文 NVIDIA 研报、三种工作方式。亲手复算 9.3% 的费用率，比较 Claude Code、Python 与 Lean 4 所提供的证据。">
+<link rel="canonical" href="https://tianyufan0504.github.io/Lean4Finance/compare.html">
+<style>
+:root{--bg:#f5f8fd;--surface:#fff;--ink:#142444;--body:#354a70;--muted:#556c8d;--line:#cddcf2;--blue:#1854b8;--cyan:#087887;--gold:#966326;--soft:#edf3ff;--tint:#fdf6eb;--shadow:0 14px 42px #1d448709;--serif:"Songti SC",STSong,"Noto Serif CJK SC","Noto Serif SC",SimSun,serif;--sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:light}
+[data-theme="dark"]{--bg:#101929;--surface:#18263d;--ink:#edf3ff;--body:#ccd9f2;--muted:#a9bcde;--line:#364d70;--blue:#8bb8ff;--cyan:#63d8e0;--gold:#f4c781;--soft:#203556;--tint:#372f29;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:99px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+header{background:var(--surface);position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+.top,.row,nav,.links,.switch,.key,.meta,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top,.row,footer{justify-content:space-between}
+.top{max-width:1180px;padding:0 28px;height:76px;margin:auto}
+.logo{font:700 20px Georgia,serif;letter-spacing:1.6px;color:var(--ink);display:flex;align-items:center;gap:9px}
+.logo svg{width:31px}.logo em,em{font-style:normal;color:var(--blue)}
+nav{gap:2px;background:var(--soft);border:1px solid var(--line);padding:4px;border-radius:25px}
+nav a{font-size:14px;font-weight:550;padding:5px 15px;color:var(--body);border-radius:22px}
+nav a:hover,nav a[aria-current]{background:var(--surface);color:var(--blue);box-shadow:0 2px 5px #12234f0d}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:5px}.btn:hover,nav a:hover,.logo:hover{text-decoration:none}
+button,select{cursor:pointer;border:0;font:inherit;color:inherit;background:none}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.btn{background:#1553bc;color:#fff;padding:11px 21px;border-radius:28px;font:600 15px/1.5 var(--sans);display:inline-flex;gap:16px;align-items:center}
+.btn:hover{background:#0b419b}
+header .btn{padding:9px 18px;font-size:14px}
+#theme{color:var(--blue);font:23px/1 var(--sans);padding:4px}
+main,footer{width:min(1080px,91vw);margin:auto}
+section{margin:65px 0}h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:700 28px/1.45 var(--serif);letter-spacing:-.025em}h1{font-size:clamp(46px,4.4vw,68px);line-height:1.24;margin:15px 0 19px}h2{font-size:clamp(27px,2.6vw,36px);margin:7px 0 13px}h3{font-size:21px}
+p{color:var(--body);text-wrap:pretty}p+p{margin-top:12px}strong{color:var(--ink)}
+.lead{font:18px/1.95 var(--serif);max-width:780px}
+.small,small,figcaption{font:14px/1.75 var(--sans);color:var(--muted)}
+.eyebrow{display:flex;gap:10px;align-items:center;color:var(--blue);font:600 13px/1.5 var(--sans);letter-spacing:.1em}
+.eyebrow:before{content:'';width:23px;height:2px;background:var(--gold)}
+.hero{display:grid;grid-template-columns:1fr 1.03fr;gap:7%;align-items:center;margin:56px 0 0}
+.links{margin-top:23px;gap:20px;font-weight:600;font-size:15px}
+.board,.box,details{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.board{position:relative;padding:27px 30px 25px}.board:before{content:'';position:absolute;z-index:-1;inset:-26px;background-image:radial-gradient(var(--line) 1px,transparent 1.3px);background-size:13px 13px;mask-image:linear-gradient(95deg,transparent,#000)}
+.board .topline{font:600 12px/1.5 Georgia,serif;color:var(--muted);letter-spacing:.13em}
+.tally{display:grid;grid-template-columns:1fr 1fr;margin:22px 0 14px;gap:16px}
+.tally>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.value{display:block;font:600 clamp(34px,3.6vw,53px)/1.36 Georgia,serif;color:var(--blue)}
+.gold{color:var(--gold)}.teal{color:var(--cyan)}.big{color:var(--ink);font-size:18px}
+.plot{margin:20px 2px 14px}
+.axis{width:100%;position:relative;height:43px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 20%)}
+.block{position:absolute;height:18px;top:12px;border-radius:3px;background:var(--blue);min-width:2px}
+.reported{left:90%;width:4%;background:var(--gold)}
+#implied{left:13.55%;width:1.45%}
+.ticks{display:flex;justify-content:space-between;color:var(--muted);font:13px/2 var(--sans)}
+.axis .gap{position:absolute;top:20px;left:18%;width:70%;height:1px;border-top:1px dashed var(--muted)}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted)}.dot{width:9px;height:9px;border-radius:2px;background:var(--blue);display:inline-block;margin-right:6px}.dot.g{background:var(--gold)}
+#status{font-weight:600;font-size:15px;display:block;margin-top:12px;color:var(--blue)}.board .small{font-size:13px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 0;border-block:1px solid var(--line);margin:44px 0 0}
+.strip div{text-align:center;color:var(--muted);font-size:14px}.strip div+div{border-left:1px solid var(--line)}
+.strip b{color:var(--ink);font:600 27px Georgia;margin-right:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}
+.box{padding:25px 28px}.box p{margin-top:10px}.box ul{margin:14px 0 0;padding-left:18px;color:var(--body)}
+.num{font:italic 21px Georgia;color:var(--gold);margin-right:10px}
+.switch{margin:16px 0;gap:6px}.switch button,.pill,select{font-size:14px;font-weight:550;padding:6px 14px;border-radius:23px;border:1px solid var(--line);background:var(--surface);color:var(--body)}
+.switch button[aria-pressed="true"],.pill:hover{background:var(--blue);border-color:var(--blue);color:var(--surface)}
+select{max-width:100%;padding:8px 15px}
+dl{margin:16px 0}dt{color:var(--muted);font-size:14px}dd{margin:0;font:600 20px Georgia,var(--serif)}dl .row{padding:11px 0;gap:9px;border-block-end:1px solid var(--line)}
+.math{font:600 22px/1.5 Georgia,var(--serif);color:var(--blue);margin:10px 0;overflow-wrap:anywhere}
+.call{border-left:3px solid var(--blue);padding:10px 18px;margin:20px 0;background:var(--soft)}
+details{margin:14px 0;padding:16px 23px;border-radius:13px}
+summary{cursor:pointer;font-size:15px;font-weight:600}summary::marker{color:var(--blue)}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:17px;border-radius:10px;font:13px/1.65 Menlo,Consolas,monospace;background:var(--soft);overflow:auto}
+details p{margin-top:12px}.sectionhead{margin-bottom:20px}.box .eyebrow{margin-bottom:12px}
+.bars{display:grid;gap:23px;margin:23px 0}
+.bar{display:grid;grid-template-columns:205px 1fr 68px;gap:14px;align-items:center;font-size:15px}
+.track{background:var(--soft);height:18px;border-radius:4px;overflow:hidden}
+.fill{height:100%;transition:width .32s;border-radius:4px;background:var(--blue)}.bar:nth-child(2) .fill{background:var(--cyan)}.bar:nth-child(3) .fill{background:var(--gold)}
+.bar b{text-align:right;font:600 22px Georgia}
+.chartNote{padding-top:15px;border-top:1px solid var(--line)}
+.tbl{overflow:auto;margin:18px 0 0;border-radius:13px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65}
+th,td{padding:14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}th{font-weight:600;background:var(--soft)}td{background:var(--surface);color:var(--body)}td:first-child{color:var(--ink);font-weight:550}
+.factrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:20px 0}.factrow .box{padding:19px 22px}
+.factrow p{font-size:15px}
+.factrow b{font-size:34px}
+#work{background:#142e58;color:#fff;border-radius:23px;padding:36px 40px;display:grid;grid-template-columns:1fr .86fr;gap:32px;align-items:center}
+#work p,#work a{color:#d8e8ff}#work h2{font-size:29px}#work pre{background:#0b2143;color:#d2edff;font-size:14px;margin:0 0 10px}#work .pill{background:#fff;color:#1a498b;font-size:14px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:23px 0 36px}
+@media(max-width:1020px){nav a{padding:5px 10px}.top{padding:0 19px}.hero{gap:4%}.board{padding:21px}.board:before{inset:-14px}.strip b{display:block;margin:0}.bar{grid-template-columns:180px 1fr 57px}.box{padding:22px}.math{font-size:19px}}
+@media(max-width:840px){.top{height:auto;gap:10px;padding:13px 5% 8px}nav{order:3;width:100%;justify-content:space-between;padding:0;gap:3px;border:0;background:none}nav a{font-size:13px;padding:4px 6px}.logo{font-size:17px}.logo svg{width:26px}.hero,.grid,#work{grid-template-columns:1fr;gap:20px}.hero{margin-top:30px}.hero h1 br{display:none}h1{font-size:36px}.value{font-size:40px}.strip{margin-top:26px}.factrow{grid-template-columns:1fr;gap:11px}section{margin:40px 0}.factrow .value{display:inline;margin-right:12px;font-size:25px}.factrow p{margin-top:6px}.lead{font-size:17px}html{scroll-padding-top:124px}.board:before{display:none}.tally{margin:15px 0 10px}.board .plot{margin:14px 0 4px}}
+@media(max-width:540px){.logo{gap:4px;letter-spacing:.9px;font-size:16px}.top .key{gap:6px}header .btn{font-size:13px;padding:6px 13px}.hero h1 br{display:block}h1{font-size:38px}.strip div{font-size:12px}.strip b{font-size:24px}.bar{grid-template-columns:1fr 55px;gap:6px}.track{grid-area:2/1/3/3}.bar b{grid-area:1/2}.bars{gap:15px}.math{font-size:17px}.box,#work,details{padding:18px}.legend{font-size:12px}.box{border-radius:16px}.switch button{padding:5px 10px;font-size:13px}body{font-size:15px}th,td{font-size:13px;padding:10px 8px;min-width:85px}td:first-child,th:first-child{min-width:65px}header nav a{padding:4px;font-size:12px}#work h2{font-size:25px}.links{gap:14px}h3{font-size:19px}.board .topline{font-size:11px;letter-spacing:.06em}.tally .value{font-size:34px}.tally>div+div{padding-left:10px}.tally{gap:8px}.small{font-size:13px}.eyebrow{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<a class="logo" href="index.html"><svg aria-hidden="true" viewBox="0 0 32 34"><path d="M4 8V27H29M11 23V13M18 23V8M25 23V3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M1 13L11 19L30 6" stroke="var(--blue)" stroke-width="2.7" fill="none"/><path d="M18 10l4 4-4 4-4-4z" fill="#d6a54b"/></svg><span>LEAN<em>4</em>FINANCE</span></a>
+<nav aria-label="案例目录"><a href="#case">研报原文</a><a href="#proof">看证明</a><a href="#study">三组对照</a><a href="#law">法律与金融</a><a href="#work">自己复算</a></nav>
+<div class="key"><button id="theme" aria-label="切换明暗主题">☾</button><a class="btn" href="https://github.com/TianyuFan0504/Lean4Finance">GitHub ↗</a></div>
+</div></header>
+<main>
+<div class="hero">
+<div><div class="eyebrow">英文研报核验　/　NVIDIA</div>
+<h1>AI 查研报，<br><em>谁来检查 AI？</em></h1>
+<p class="lead">同一份英伟达研报，正文写着费用率 9.3%，用表里的金额却只算出 7.36%。究竟是数字取整、口径不同，还是报告写错了？</p>
+<div class="links"><a class="btn" href="#case">跟着原文算一次 <span>↓</span></a><a href="#study">看 20 份研报的对照 →</a></div></div>
+<figure class="board">
+<div class="row topline"><span>NVDA　·　Q2 FY2025</span><span>ZACKS　/　P.05</span></div>
+<div class="tally"><div><span class="small">从金额复算</span><b class="value">7.36%</b></div><div><span class="small">研报披露</span><b class="value gold">9.3%</b></div></div>
+<div class="plot" role="img" aria-label="即使考虑四舍五入，复算区间约为 7.34% 至 7.375%，披露区间为 9.25% 至 9.35%，两段没有交集。">
+<div class="axis"><span id="implied" class="block"></span><span class="gap"></span><span class="block reported"></span></div>
+<div class="ticks"><span>7%</span><span>7.5%</span><span>8%</span><span>8.5%</span><span>9%</span><span>9.5%</span></div></div>
+<div class="legend"><span><i class="dot"></i>复算范围</span><span><i class="dot g"></i>披露范围</span></div>
+<figcaption style="margin-top:14px">把费用调到允许的最高值、收入调到最低值，两段区间仍然不相交。</figcaption></figure>
+</div>
+<div class="strip"><div><b>20</b>真实研报</div><div><b>327</b>原文页数</div><div><b>60</b>独立任务</div><div><b>496</b>评审候选</div></div>
+<section id="case">
+<div class="eyebrow">01　/　从原文开始</div><h2>哪一个数字需要回查？</h2>
+<p class="lead">Zacks 在 2024 年 8 月 30 日发布的报告第 5 页列出了当季收入、非 GAAP 营业费用和费用率。切换下方的计算口径，看哪组数字能复现 9.3%。</p>
+<div class="grid">
+<article class="box"><h3>用哪组数字计算？</h3>
+<div class="switch" id="basis" role="group" aria-label="复算口径"><button aria-pressed="true" data-id="print">研报原值</button><button aria-pressed="false" data-id="round">最宽松边界</button><button aria-pressed="false" data-id="issuer">公司公告</button></div>
+<dl><div class="row"><dt>季度收入</dt><dd id="rev">300.4 亿美元</dd></div><div class="row"><dt>非 GAAP 营业费用</dt><dd id="cost">22.1 亿美元</dd></div><div class="row"><dt>原文披露的费用率</dt><dd class="gold">9.3%</dd></div></dl>
+<p class="small" id="basisNote">直接使用报告正文展示的数字。原文按十亿美元列示，这里统一换成亿美元。</p>
+</article>
+<article class="box" aria-live="polite"><div class="eyebrow">营业费用 ÷ 收入</div>
+<b id="ratio" class="value">7.357%</b><div class="math" id="expr"></div>
+<strong id="status"></strong><p id="explain"></p></article>
+</div>
+<div class="links"><a href="https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20240830&amp;feedID=7127&amp;versionTag=1#page=5">Zacks 原始研报 ↗</a><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025/">英伟达季度公告 ↗</a></div>
+</section>
+<section id="proof">
+<div class="eyebrow">02　/　证明覆盖的范围</div>
+<h2>能排除所有允许的舍入误差吗？</h2>
+<p class="lead">三种方法都找到了上面的差异。实验后，我们对同一问题追加定向核验。先把假设写清楚，才能检查结论对哪些数字都成立。</p>
+<div class="grid">
+<article class="box"><h3><i class="num">1.</i>按显示精度给数字留余量</h3><p>两笔金额在原文中都保留到 0.01 十亿美元。各放宽半个末位，收入最低为 300.35 亿美元，费用最高为 22.15 亿美元。若 9.3% 也按末位取整，真实费用率至少为 9.25%。</p></article>
+<article class="box"><h3><i class="num">2.</i>把最有利的两个端点放在一起</h3><p>即便只要求达到最低费用率，实际费用也至少需要这么多。</p><div class="math">300.35 × 9.25% = 27.782375 亿</div><p>这比允许的最高费用还多 <strong>5.632375 亿美元</strong>。取整无法填平差额。</p></article>
+</div>
+<div class="call"><p><strong>公司公告提供了另一类证据。</strong>公告披露的 27.92 亿美元能复现 9.3%。它和正文所列费用相差 5.82 亿美元。这个实际差额与上面的最小缺口有不同含义。</p></div>
+<details><summary>看完整的 Lean 证明与假设</summary><p>以十亿美元为单位。定理 <code>univ_no_reconcile</code> 对区间内所有有理数成立。模型允许两端取等号。代码和注释还明确区分了官方点值使用的百万美元单位。</p>
+<pre id="lean">import Std
+
+namespace RatAudit
+
+/- 单位：十亿美元（两位小数 → 半末位含端点）；比率一位小数百分数（含端点） -/
+
+theorem endpoint_gap :
+    (2215 / 1000 : Rat) &lt; (925 / 10000 : Rat) * (30035 / 1000) := by decide +kernel
+
+/-- 普遍界：盒内任意 E、R（含端点）都有 E ≤ 2.215 且 0.0925·R ≥ 0.0925·30.035 -/
+theorem univ_box_bound : ∀ E R : Rat,
+    2205 / 1000 ≤ E → E ≤ 2215 / 1000 →
+    30035 / 1000 ≤ R → R ≤ 30045 / 1000 →
+    E ≤ 2215 / 1000 ∧
+      (925 / 10000 : Rat) * (30035 / 1000) ≤ (925 / 10000 : Rat) * R := by
+  intro E R _ hE hRlo _
+  have hpos : (0 : Rat) ≤ 925 / 10000 := by decide +kernel
+  exact ⟨hE, Rat.mul_le_mul_of_nonneg_left hRlo hpos⟩
+
+/-- 普遍结论：盒内不存在任何 E、R 使 E ≥ 9.25%·R，故无金额可调和 9.3% -/
+theorem univ_no_reconcile : ∀ E R : Rat,
+    2205 / 1000 ≤ E → E ≤ 2215 / 1000 →
+    30035 / 1000 ≤ R → R ≤ 30045 / 1000 →
+    ¬ ((925 / 10000 : Rat) * R ≤ E) := by
+  intro E R _ hE hRlo _ hle
+  have hpos : (0 : Rat) ≤ 925 / 10000 := by decide +kernel
+  have hmono : (925 / 10000 : Rat) * (30035 / 1000) ≤ (925 / 10000 : Rat) * R :=
+    Rat.mul_le_mul_of_nonneg_left hRlo hpos
+  have hchain : (925 / 10000 : Rat) * (30035 / 1000) ≤ 2215 / 1000 :=
+    Rat.le_trans hmono (Rat.le_trans hle hE)
+  exact absurd hchain (by decide +kernel)
+
+/-- 官方点（百万美元）：2,792 落在 30,040 的 [9.25%, 9.35%] 带内 -/
+theorem official_point_consistent :
+    (925 / 10000 : Rat) * 30040 ≤ 2792 ∧ (2792 : Rat) ≤ (935 / 10000) * 30040 := by
+  exact ⟨by decide +kernel, by decide +kernel⟩
+
+/-- 中心点差：30,040 × 9.3% − 2,792 = 1.72（百万美元） -/
+theorem official_center_gap :
+    ((30040 : Rat) * (93 / 1000)) - 2792 = 172 / 100 := by decide +kernel
+
+/-- Zacks 中心点差：30.04 × 9.3% − 2.21 = 0.58372（十亿美元） -/
+theorem zacks_center_gap :
+    ((30040 / 1000 : Rat) * (93 / 1000)) - (2210 / 1000) = 58372 / 100000 := by decide +kernel
+
+end RatAudit
+</pre>
+<div class="row"><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/supplement/Zacks.lean">查看源文件 ↗</a><button class="pill" data-copy="lean">复制证明</button></div></details>
+<p class="small">Python 复核修正了百分数换算错误，也得出了相同判断。这份补充证明使用了额外反馈，不计入主实验。两份材料能否使用相同财务定义仍要核对，局部金额差异也无法直接推翻目标价。</p>
+</section>
+<section id="study">
+<div class="eyebrow">03　/　NVDA-20 独立对照</div>
+<h2>加入 Lean，真的找出了更多问题吗？</h2>
+<p class="lead"><strong>这轮实验没有显示出这种优势。</strong> 20 份原件分别交给三组独立会话。切换下面的指标，看看哪一种方法最擅长找到关键问题，哪一种更容易完成执行。</p>
+<div class="box" style="margin-top:22px">
+<div class="row"><h3 id="metricName">实质发现数</h3><select id="sample" aria-label="选择报告范围"><option value="all">全部来源</option><option value="m">仅 Morningstar</option><option value="z">仅 Zacks</option><option value="others">其余五个来源</option><option value="ok">三组均通过执行</option></select></div>
+<div class="switch" id="metrics" role="group" aria-label="选择指标"><button data-id="important" aria-pressed="true">实质发现</button><button data-id="focus" aria-pressed="false">重点覆盖</button><button data-id="ok" aria-pressed="false">最终执行</button><button data-id="time" aria-pressed="false">中位用时</button></div>
+<div aria-live="polite"><div class="bars">
+<div class="bar"><span>A　直接检查与 Python</span><div class="track"><div class="fill"></div></div><b></b></div>
+<div class="bar"><span>B　数学建模与 Python</span><div class="track"><div class="fill"></div></div><b></b></div>
+<div class="bar"><span>C　数学建模与 Lean</span><div class="track"><div class="fill"></div></div><b></b></div>
+</div>
+<p id="output" class="chartNote"></p></div>
+<p class="small" id="note"></p></div>
+<div class="factrow">
+<div class="box"><b class="value">5 份</b><strong>首轮出现判假诊断</strong><p>Lean 直接否定了 AI 编写的部分数学命题。程序拼写、超时等问题不算在内。</p></div>
+<div class="box"><b class="value teal">341 条</b><strong>已核验定理</strong><p>18 份通过的文件中包含辅助引理和定点算术。定理条数不能当作发现数量。</p></div>
+<div class="box"><b class="value gold">0 项</b><strong>达到严格新增标准</strong><p>对照组未发现、且证明能实质扩大有效范围。10 项初步独有发现中，没有一项同时满足两点。</p></div>
+</div>
+<details><summary>展开实验方法与局限</summary>
+<p>主实验采用 Claude Code 默认模型 MiniMax-M4。每组都看到同一份报告的逐页文本，独立选择论证和编写程序，允许一次执行反馈。C 组使用 Lean 4.36 的标准库。盲审把候选打散并遮去工具名，再按报告内的经济问题合并。技术审查另看定理能否支撑文字判断。</p>
+<p>“严格新增”来自后续非盲追溯。三组独立选题，生成长度和题目有差异。15 份来自晨星与 Zacks，同源报告的证据有重叠。每组每份只运行一次，评审来自相同模型的不同会话，尚无外部专家裁决。无法凭此估计总体错误率或投资收益。</p>
+<p>若按每份报告三组中最短清单的长度等量截取，实质发现数分别为 69、66、66。这是事后检查，主图保留完整清单。</p></details>
+<div class="links"><a href="index.html#comparison">逐份看原件和定理 →</a><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/research_v2/P0_11_13_RESULTS.md">完整实验记录 ↗</a></div>
+</section>
+<section id="value">
+<div class="eyebrow">04　/　两个相反的结果</div>
+<h2>一条证明被接受，一条被拒绝</h2>
+<div class="grid"><article class="box"><div class="eyebrow">Henry Fund　/　估值口径</div><h3>每股 12.90 美元的差异从哪里来？</h3>
+<p>终值反推的首期现金流，比报告表列的 FY2033 自由现金流高。B 组注意到这个差异，C 组把条件计算推进到每股金额。</p><p>如果终值位于 FY2032 末，改用表列 FY2033 现金流，保留原来的折现率、增长率、八期折现和当时的股数，两种口径的每股差额超过 12.90 美元。</p>
+<div class="call"><strong>要问分析师的下一句</strong><p>从明确预测期过渡到稳态时，再投资率为什么变化？如果作者有意调整，两个现金流可以不同。</p></div>
+<a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/hf-c2.lean#L52-L57">查看三条已核验不等式 ↗</a></article>
+<article class="box"><div class="eyebrow">Zacks　/　单位错配</div><h3>模型提交了一条不可能成立的不等式</h3>
+<p>在 2026 年 2 月的报告中，AI 把全年每股收益放大 1,000 倍，另一组跨年的季度数据却只放大 100 倍。它要求 Lean 接受下面的判断。</p>
+<div class="math gold">7,390 &lt; 175 + 192 + 208 + 217</div>
+<p>右边加起来只有 792。内核拒绝了证明。回到原文统一单位后，应比较 7,390 与 7,920。</p>
+<div class="call"><strong>问题出在 AI 的换算。</strong><p>修正算式后，仍须另外核实全年与跨年窗口是否适合比较。</p></div>
+<a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/diagnostics/z5-c2.lean.txt#L28">查看未通过的原始命题 ↗</a></article></div>
+</section>
+<section id="law"><div class="eyebrow">05　/　从法律到金融</div>
+<h2>法律条文与投资论证，哪些地方可以用同一种方法？</h2>
+<p class="lead"><a href="https://lean-cn-law.com/">Lean-CN-Law</a> 让人从生活中的问题走到法条和证明。金融研究也可以从读者最关心的一句话开始，再回到原文核对它依赖的条件。</p>
+<div class="tbl"><table><thead><tr><th>复核步骤</th><th>法律形式化</th><th>Lean4Finance</th></tr></thead>
+<tbody>
+<tr><td>原文</td><td>工资超过门槛，补偿年限怎样变化？</td><td>29% 的年复合增速从哪一年起算？</td></tr>
+<tr><td>数学问题</td><td>提高工资可能导致补偿减少吗？</td><td>哪一种基期能同时满足收入预测和增长率？</td></tr>
+<tr><td>验证边界</td><td>在给定规则下，找出触发倒挂的条件。</td><td>在给定精度下，排除无法成立的期间解释。</td></tr>
+<tr><td>重新检查</td><td>修改门槛后，倒挂还会出现吗？</td><td>明确基期后，原来的收入路径是否仍成立？</td></tr>
+<tr><td>留给人判断</td><td>法律解释、个案裁量和修法取舍。</td><td>作者原意、业务判断和未来兑现的可能性。</td></tr>
+</tbody></table></div>
+<div class="links"><a href="https://lean-cn-law.com/public/phase-1.html">阅读法律案例 ↗</a><a href="index.html#morning">试算晨星的 29% →</a></div>
+</section>
+<section id="work"><div><h2>从 496 条标签复算结果</h2><p>下载仓库后，在根目录运行这里的命令。只需要 Python 3.10 或以上版本。成绩、配对结果和文件哈希可以离线复查。</p><div class="links"><a href="https://github.com/TianyuFan0504/Lean4Finance">获取源码 ↗</a><a href="index.html#library">浏览金融库 →</a></div></div>
+<div><pre id="command">python3 experiments/nvda20/replay.py</pre><button class="pill" data-copy="command">复制命令</button></div></section>
+</main>
+<footer><span>Lean4Finance　·　用于研究核验，不提供投资建议。</span><div class="key"><a href="index.html">项目主页</a><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/LICENSE">MIT 许可</a><a href="https://github.com/TianyuFan0504/Lean4Finance/issues">提交复核意见 ↗</a></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const data=[{"id":"ag","important":[3,4,3],"focus":[1,1,1],"ok":[1,1,1],"time":[69.64,74.13,102.41]},{"id":"br","important":[2,4,3],"focus":[1,1,1],"ok":[1,1,1],"time":[162.14,193.1,273.18]},{"id":"hf","important":[5,3,2],"focus":[1,1,1],"ok":[1,1,1],"time":[299.08,222.53,338.21]},{"id":"wf","important":[5,6,5],"focus":[1,1,1],"ok":[1,1,1],"time":[155.87,135.98,163.07]},{"id":"kf","important":[4,4,4],"focus":[1,1,1],"ok":[1,1,1],"time":[191.18,176.72,371.55]},{"id":"m1","important":[5,2,2],"focus":[1,1,1],"ok":[1,1,1],"time":[135.06,283.04,281.19]},{"id":"m2","important":[7,5,4],"focus":[0,1,1],"ok":[1,1,1],"time":[139.46,260.38,180.89]},{"id":"m3","important":[1,1,1],"focus":[1,1,1],"ok":[1,1,1],"time":[151.53,255.78,452.69]},{"id":"m4","important":[3,4,6],"focus":[1,1,1],"ok":[1,1,1],"time":[137.97,197.9,263.53]},{"id":"m5","important":[1,2,1],"focus":[1,1,1],"ok":[1,1,0],"time":[195.38,148.45,294.95]},{"id":"m6","important":[3,3,3],"focus":[1,1,1],"ok":[1,1,1],"time":[137.78,232.44,137.73]},{"id":"m7","important":[3,3,2],"focus":[1,1,1],"ok":[1,1,1],"time":[188.74,338.62,286.16]},{"id":"m8","important":[7,5,5],"focus":[1,1,1],"ok":[1,1,1],"time":[195.89,235.0,196.02]},{"id":"m9","important":[3,2,4],"focus":[0,1,1],"ok":[1,1,1],"time":[251.31,316.79,176.29]},{"id":"z1","important":[4,5,4],"focus":[1,1,1],"ok":[1,1,1],"time":[134.57,227.61,374.13]},{"id":"z2","important":[3,5,5],"focus":[1,1,1],"ok":[1,1,1],"time":[169.44,182.92,180.17]},{"id":"z3","important":[5,5,3],"focus":[1,1,1],"ok":[1,1,1],"time":[167.19,152.02,287.51]},{"id":"z4","important":[2,4,2],"focus":[1,1,1],"ok":[1,1,1],"time":[166.36,170.0,202.39]},{"id":"z5","important":[6,4,5],"focus":[1,1,1],"ok":[1,1,0],"time":[194.94,244.28,715.8]},{"id":"z6","important":[4,2,2],"focus":[1,1,1],"ok":[1,1,1],"time":[214.46,270.87,225.13]}];
+function choices(id,fn){
+  const buttons=[...$(id).querySelectorAll('button')];
+  for(const b of buttons)b.onclick=()=>{for(const it of buttons)it.setAttribute('aria-pressed',String(b===it));fn(b.dataset.id)};
+  buttons[0].onclick();
+}
+const scenarios={
+  print:[300.4,22.1,'使用报告正文展示的数字。原文按十亿美元列示，这里统一换成亿美元。','按研报金额计算，只能得到约 7.36%。接下来检查展示精度是否足以解释差额。'],
+  round:[300.35,22.15,'在允许的舍入范围内，选收入最低值和费用最高值。这是对 9.3% 最有利的边界。','即便如此，复算值仍小于 9.25%。金额取整无法解释这项差异。'],
+  issuer:[300.4,27.92,'英伟达 2024 年 8 月 28 日公告，采用 FY2025 第二季度非 GAAP 表。','把公司公告的非 GAAP 营业费用换入，保留一位小数恰好得到 9.3%。']
+};
+choices('basis',key=>{
+  const [r,c,note,why]=scenarios[key],value=100*c/r;
+  $('rev').textContent=r+' 亿美元';$('cost').textContent=c+' 亿美元';
+  $('ratio').textContent=value.toFixed(4)+'%';$('expr').textContent=c+' ÷ '+r+' × 100%';
+  $('basisNote').textContent=note;$('status').textContent=value>=9.25&&value<=9.35?'可以复现报告费用率':'无法复现报告费用率';$('explain').textContent=why;
+});
+const configs={
+ important:['实质发现数','项','同一份报告内按经济问题去重，包含证据缺口和条件冲突。它们不全是研报错误。'],
+ focus:['触及独立重点的报告','份','独立会话只看原件，先选一个重要关系。按盲审意见统计各组是否检验了该关系。'],
+ ok:['最终程序通过的报告','份','记录首次执行或一次反馈后的通过情况。新程序通过不能保证原命题仍然保留。'],
+ time:['单份中位有效用时','秒','计算两轮有效模型回答与工具执行时间之和的中位数，不含排队、重试、休眠和评审。此项越短越快。']
+};
+let key='important';
+const median=v=>{v.sort((a,b)=>a-b);return (v[Math.floor((v.length-1)/2)]+v[Math.floor(v.length/2)])/2};
+function chart(){
+ const scope=$('sample').value,rows=data.filter(r=>scope==='all'||(scope==='ok'?r.ok.every(Boolean):scope==='others'?!['z','m'].includes(r.id[0]):r.id.startsWith(scope)));
+ const [title,unit,note]=configs[key];const values=[0,1,2].map(i=>{const v=rows.map(r=>r[key][i]);return key==='time'?Math.round(median(v)):v.reduce((x,y)=>x+y,0)});
+ const max=key==='ok'||key==='focus'?rows.length:Math.max(1,...values);
+ $('metricName').textContent=title+'（'+unit+'）';
+ document.querySelectorAll('.bar').forEach((b,i)=>{b.querySelector('.fill').style.width=(100*values[i]/max)+'%';b.querySelector('b').textContent=values[i]});
+ const delta=rows.map(r=>r[key][2]-r[key][1]),a=delta.filter(x=>x>0).length,b=delta.filter(x=>x<0).length;
+ $('output').textContent='共 '+rows.length+' 份。C 与 B 逐份比较，'+a+' 份'+(key==='time'?'更慢':'更高')+'，'+(rows.length-a-b)+' 份持平，'+b+' 份'+(key==='time'?'更快':'更低')+'。';
+ $('note').textContent=note;
+}
+choices('metrics',v=>{key=v;chart()});$('sample').onchange=chart;
+for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{
+ const el=$(b.dataset.copy),prev=b.textContent;
+ try{await navigator.clipboard.writeText(el.textContent);b.textContent='已复制'}
+ catch{const r=document.createRange();r.selectNodeContents(el);window.getSelection().removeAllRanges();window.getSelection().addRange(r);b.textContent='已选中，请手动复制'}
+ setTimeout(()=>b.textContent=prev,2100)
+};
+function setTheme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'☀':'☾';$('theme').setAttribute('aria-pressed',t==='dark'?'true':'false')}
+try{setTheme(localStorage.getItem('l4f-theme')==='dark'?'dark':'light')}catch{setTheme('light')}
+$('theme').onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(next);try{localStorage.setItem('l4f-theme',next)}catch{}};
+function highlight(){const links=[...document.querySelectorAll('nav a')];let last;for(const a of links){a.removeAttribute('aria-current');if($(a.hash.slice(1)).getBoundingClientRect().top<window.innerHeight*.42)last=a}
+ if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-4)last=links[links.length-1];if(last)last.setAttribute('aria-current','location')}
+addEventListener('scroll',highlight,{passive:true});highlight()
+</script></body></html>

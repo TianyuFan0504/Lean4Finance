@@ -34,6 +34,8 @@ def build():
         include(d/name)
  with zipfile.ZipFile(p,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as archive:
     archive.write(ROOT/'finlean-plugin-1.6/README.md','README.md')
+    for notice in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
+        archive.write(ROOT/notice, notice)
     for f in sorted(files):
         n=str(f).replace('artifacts/full/cases/','evidence/')
         archive.write(ROOT/f,n)
