@@ -1,11 +1,41 @@
 # Lean4Finance
 
-用 Claude Code 和 Lean 4 核对真实英文 NVIDIA 研究报告与财务模型。项目侧重原文证据、计算条件和投资论证是否自洽。不会生成新的投资建议。
+一份研报里的数字、假设和投资观点，能否相互支持？Lean4Finance 让 Claude Code 追溯英文公司研报与财务模型中的证据，把选定的推导交给 Lean 4 核验。当前研究对象为英伟达，不提供买卖建议。
+
+**[项目介绍与交互案例](docs/index.html) · [20 份研报的实验结果](research_v2/P0_11_13_RESULTS.md) · [FinLean 1.6 安装](finlean-plugin-1.6/README.md)**
+
+## 从一个真实问题开始
+
+Zacks 2024 年 8 月的报告列示当季收入 300.4 亿美元，非 GAAP 营业费用 22.1 亿美元，费用率 9.3%。即使给展示数字留出舍入空间，费用率也达不到 9.25%。[英伟达同期公告](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025/)披露费用 27.92 亿美元，与 9.3% 相符。[查看区间证明](experiments/nvda20/supplement/Zacks.lean)。
+
+三组都发现了这处差异。事后追加的区间证明明确了哪些取值都无法解释它。内核只检查形式命题，仍需读者确认财务口径和原文含义。
+
+## 加入 Lean，带来了什么？
+
+20 份此前未处理的英文公司研究报告，7 个来源，共 327 页。仅使用 Claude Code 默认模型在独立会话中生成与复核。
+
+| 方法 | 程序最终通过 | 实质发现 | 触及独立重点 |
+|---|---:|---:|---:|
+| 直接检查与 Python | 20 / 20 | 76 | 18 / 20 |
+| 显式建模与 Python | 20 / 20 | 73 | 20 / 20 |
+| 显式建模与 Lean | 18 / 20 | 66 | 20 / 20 |
+
+实质发现包括有证据的条件冲突、论证缺口和口径歧义，按同一报告内的经济问题去重。本轮没有观察到 Lean 组找出更多实质问题。首轮有 5 份报告出现 Lean 明确判定 AI 所写命题为假的诊断。评审使用同一模型的不同会话，尚无外部专家裁决。
+
+### 无需服务器即可查看的内容
+
+下载仓库后在浏览器打开 [docs/index.html](docs/index.html)，可阅读案例、切换估值口径、查看逐份对照与搜索金融库。使用 Python 标准库即可从 [496 条匿名标签](experiments/nvda20/labels.csv)复算主指标。
+
+```sh
+python3 experiments/nvda20/replay.py
+```
+
+[实验文件说明](experiments/nvda20/README.md) · [来源清单](experiments/nvda20/manifest.csv) · [通过的证明](experiments/nvda20/proofs/) · [未通过的样本](experiments/nvda20/diagnostics/)
 
 ## FinLean 1.6
 
 - [下载 1.6 安装包](releases/FinLean-Shared-1.6.zip) · [SHA-256 校验](releases/FinLean-Shared-1.6.zip.sha256) · [安装指南](finlean-plugin-1.6/README.md)
-- [研究计划](research_v2/FINLEAN_TODO_6.md) · [原生 Lean 工作流](research_v2/P0_9.md) · [共享库与实际复用结果](research_v2/P0_10.md)
+- [研究计划](research_v2/PROJECT_PLAN.md) · [原生 Lean 工作流](research_v2/P0_9.md) · [共享库与实际复用结果](research_v2/P0_10.md)
 - [ResearchCore](ResearchCore.lean) · [扩展模块](ResearchExtensions/) · [工作台](workbench/) · [验证管线](artifacts/full/)
 - [12 组冲突复核](research_v2/MUS_12_SOURCE_REVIEW.md) · [口径和精度验收](research_v2/P0_8.md) · [四组对照](research_v2/P0_6C_7B.md)
 

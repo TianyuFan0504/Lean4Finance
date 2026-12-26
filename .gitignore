@@ -75,3 +75,17 @@ node_modules/
 /releases/*
 !/releases/FinLean-Shared-1.6.zip
 !/releases/FinLean-Shared-1.6.zip.sha256
+
+# Keep local report copies, model sessions and machine-specific outputs private.
+/experiments/**/pool/
+/experiments/**/docs/
+/experiments/**/run/
+/experiments/**/logs/
+/experiments/**/sessions/
+/experiments/**/targeted/
+/experiments/**/private/
+/experiments/**/results.json
+/experiments/**/issues.csv
+/experiments/**/prior.json
+/research_v2/P0_11_13.html
+/research_v2/fieldnotes/
