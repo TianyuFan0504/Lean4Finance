@@ -231,7 +231,7 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 #review .guide-start{display:grid;grid-template-columns:1fr 1fr;gap:24px;border:1px solid var(--edge);background:var(--panel);padding:22px 25px;border-radius:16px}
 #review .guide-start>div+div{border-left:1px solid var(--edge);padding-left:24px}
 #review .guide-start p,#review .call p{font-size:15px;line-height:1.8;margin:5px 0 0}
-#review .guide-index{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--soft);border-radius:12px;padding:8px 12px;margin:20px 0 30px}
+#review .guide-index{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;background:var(--soft);border-radius:12px;padding:8px 12px;margin:20px 0 30px}
 #review .guide-index a{padding:6px 0;font-size:14px;font-weight:600;text-align:center}
 #review h2{font-size:25px;margin-top:42px;border-top:1px solid var(--edge);padding-top:24px}
 #review .guide-cmd{margin:17px 0;border:1px solid var(--edge);border-radius:13px;overflow:hidden;background:var(--panel)}
@@ -253,6 +253,22 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
  #review .guide-cmd pre{font-size:12px;padding:12px}
  #review .guide-cmd>div{padding:9px 12px}
  #review #prompt{font-size:14px}
+}
+#review .filing-lesson{border:1px solid var(--edge);background:var(--panel);border-radius:18px;padding:23px 25px 10px;margin:18px 0 25px}
+#review .filing-lesson h3{margin:10px 0 14px;font-size:22px}
+#review .filing-lesson p{font-size:15px;line-height:1.85}
+#review .lesson-links{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;font-size:14px;font-weight:600}
+#review .lesson-links a[download]{background:var(--blue);color:var(--panel);border-radius:25px;padding:7px 16px}
+#review .lesson-result{border-left:3px solid var(--blue);padding-left:14px}
+#review .lesson-result strong{color:var(--blue)}
+#review .example-prompt{font-size:14px;line-height:1.85;word-break:normal;overflow-wrap:anywhere}
+@media(max-width:720px){
+ #review .guide-index{grid-template-columns:1fr 1fr}
+ #review .guide-index a:last-child{grid-column:1/-1}
+ #review .filing-lesson{padding:16px 14px 5px}
+ #review .filing-lesson h3{font-size:19px}
+ #review .filing-lesson .eyebrow{letter-spacing:0}
+ #review .filing-lesson .guide-cmd>div{font-size:13px}
 }
 </style>
 </head>
@@ -1673,7 +1689,7 @@ end Bounds
 </div>
 <p class="small">没有验证端？可先<a href="#comparison/work">在本地运行一份独立的 Lean 证明</a>，只需 Lean 4.36.0 和示例文件。</p>
 <div class="guide-index" role="group" aria-label="使用指南目录">
-<a href="#review/install">01　安装插件</a><a href="#review/connect">02　连接验证端</a><a href="#review/run">03　首次核验</a><a href="#review/output">04　查看结果</a>
+<a href="#review/install">01　安装插件</a><a href="#review/connect">02　连接验证端</a><a href="#review/run">03　首次核验</a><a href="#review/output">04　查看结果</a><a href="#review/examples">05　财报示例</a>
 </div>
 
 <h2 id="install">01　安装插件</h2>
@@ -1723,7 +1739,7 @@ python finlean-plugin-1.6/install.py configure --host claude \
 <div class="guide-cmd"><div>Claude Code 输入示例<button class="copy" data-copy="prompt">复制提示词</button></div>
 <pre id="prompt">/finlean:global "/绝对路径/report.pdf"
 请核验这份研报中的一条关键投资论证。列出原句、页码或单元格，区分原文事实、预测和额外假设。检查前提能否同时成立，以及它们能否推出结论。说明舍入、期间和口径对结果的影响，给出 Lean 文件、核验状态和待确认的问题。不要新增目标价或投资建议。</pre></div>
-<p>已有完整的 Lean 代码时，可以用 <code>/finlean:audit</code> 同时指定原件和 <code>.lean</code> 文件，请插件直接检查现有证明。</p>
+<p>想用真实文件试一次？可直接跳到<a href="#review/examples">山西汾酒与 GlobalSCAPE 示例</a>。已有完整的 Lean 代码时，可以用 <code>/finlean:audit</code> 同时指定原件和 <code>.lean</code> 文件，请插件直接检查现有证明。</p>
 <details><summary>也可以直接在终端运行</summary>
 <p>按任务选择一行。第一行核验研报，第二行核验工作簿，第三行检查你已有的 Lean 文件。</p>
 <pre>~/.local/bin/finlean global "/绝对路径/report.pdf"
@@ -1745,6 +1761,36 @@ python finlean-plugin-1.6/install.py configure --host claude \
 <details><summary>找不到插件命令或无法连接？</summary>
 <p>若 <code>/finlean:global</code> 没有出现，重启 Claude Code，并在终端用 <code>claude plugin list</code> 查看是否有 <code>finlean@finlean-local</code>。如果客户端能显示版本但核验失败，运行 <code>~/.local/bin/finlean doctor --json</code>，检查 SSH 别名和两个远端目录。</p>
 </details>
+<h2 id="examples">05　跟着两份真实财报练习</h2>
+<p>先打开原文找到对应的行，再下载案例的 <code>.lean</code> 文件。两个例子都提供了已经通过 Lean 4.36.0 检查的证明，数字和前提已写进源码。重跑证明能检查推导，原文取数仍要逐项核对。</p>
+
+<p class="small">使用插件时，把原件与证明放在同一目录，从该目录启动 Claude Code，再复制对应提示词。FinLean 1.6 默认的自动建模面向英文英伟达研报。这里使用已有证明，跨文件的证据请另开上年报核对。</p>
+<article id="fen-example" class="filing-lesson">
+<div class="eyebrow">中文　/　山西汾酒　·　2024 年年报</div>
+<h3>同一份年报，为什么会有两个归母净资产？</h3>
+<p>打开<a href="https://static.cninfo.com.cn/finalpage/2025-04-30/1223414537.PDF#page=5" target="_blank" rel="noopener">年报第 5 页 ↗</a>，找到 2022 年末「调整后」一列。归母净资产为 262.14 亿元，总资产却只有 80.96 亿元。把这份年报保存为 <code>fenjiu.pdf</code>。</p>
+<p>翻到<a href="https://static.cninfo.com.cn/finalpage/2025-04-30/1223414537.PDF#page=62" target="_blank" rel="noopener">第 62 页 ↗</a>，将会计政策变更额加到调整前归母权益上。再用<a href="https://static.cninfo.com.cn/finalpage/2024-04-26/1219833278.PDF#page=55" target="_blank" rel="noopener">上年合并资产负债表 ↗</a>的负债和少数股东权益核对总资产。</p>
+<div class="lesson-links"><a download="fenjiu.lean">下载 fenjiu.lean ↓</a><a href="#home/filings/fenjiu">查看逐项对照 →</a></div>
+<div class="guide-cmd"><div>Claude Code · 核对权益变动<button class="copy" data-copy="fen-prompt">复制提示词</button></div>
+<pre id="fen-prompt" class="example-prompt">/finlean:audit 请核验当前目录的 fenjiu.pdf 和 fenjiu.lean。只检查 2022 年末调整后数据，按人民币分复算。请对照第 5 页和第 62 页，列出两处不一致的余额，标明哪些数字需要另查 2023 年年报。</pre></div>
+<p class="lesson-result"><strong>核对结果</strong>　归母净资产约为 <strong>213.21 亿元</strong>，总资产约为 <strong>366.91 亿元</strong>。前者可在本年报内复算，后者还用到上年报。这里展示的是跨表复算结果，未引用发行人更正公告。</p>
+</article>
+
+<article id="gs-example" class="filing-lesson">
+<div class="eyebrow">英文　/　GlobalSCAPE　·　2017 年一季报</div>
+<h3>五行金额都错了，合计为什么还对？</h3>
+<p>把 <a href="https://www.sec.gov/Archives/edgar/data/1112920/000118518517001133/globalscape10q033117.htm" target="_blank" rel="noopener">10-Q 原件 ↗</a>保存为 <code>globalscape.html</code>。看 2016 年 12 月 31 日比较列，从长期存单到固定资产净额共五行。固定其他资产 245 千美元，只允许这五行的金额互换。</p>
+<p>先用季报附注和流动性表确定长期存单、软件和递延税资产。剩下的 456 和 12,712 千美元该分别放在哪一行？查阅 <a href="https://www.sec.gov/Archives/edgar/data/1112920/000118518517000658/globalscape10k123116.htm" target="_blank" rel="noopener">2016 年 10-K 第 59 页 ↗</a>的同日商誉后再判断。</p>
+<div class="lesson-links"><a download="globalscape.lean">下载 globalscape.lean ↓</a><a href="#home/filings/globalscape">查看逐项对照 →</a></div>
+<div class="guide-cmd"><div>Claude Code · 核对资产错列<button class="copy" data-copy="gs-prompt">复制提示词</button></div>
+<pre id="gs-prompt" class="example-prompt">/finlean:audit 请核验当前目录的 globalscape.html 和 globalscape.lean。只看 2016 年末比较列，列出商誉和固定资产的两种候选填法。说明为什么合计无法区分它们，再指出证明使用了哪条年报证据。</pre></div>
+<p class="lesson-result"><strong>核对结果</strong>　两种填法的五行合计都是 <strong>30,632 千美元</strong>。加入年报商誉 12,712 千美元后，固定资产净额只能是 456 千美元，与<a href="https://www.sec.gov/Archives/edgar/data/1112920/000118518517001276/globalscape10qa033117.htm" target="_blank" rel="noopener">发行人更正表 ↗</a>一致。</p>
+</article>
+
+<div class="guide-cmd"><div>仅重跑证明 · 无需验证端<button class="copy" data-copy="examples-local">复制命令</button></div>
+<pre id="examples-local">lean +leanprover/lean4:v4.36.0 fenjiu.lean
+lean +leanprover/lean4:v4.36.0 globalscape.lean</pre></div>
+<p class="small">安装 elan 后，在存放两份证明的目录执行。首次运行可能需要下载工具链。成功时命令正常退出，无需下载财报即可检查数学推导。山西汾酒的金额以分计，GlobalSCAPE 的金额以千美元计。</p>
 <div class="navrow"><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/finlean-plugin-1.6/README.md">插件与金融库扩展文档 ↗</a><a href="#proofs">查阅已有证明 →</a></div>
 </section>
 </main>
@@ -1752,13 +1798,17 @@ python finlean-plugin-1.6/install.py configure --host claude \
 <script>
 'use strict';
 const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
+for(const link of all('#review a[download]')){
+ const source=$('filings').querySelector('a[download="'+link.download+'"]');
+ link.href=source.href;
+}
 const routes={morning:'reports',zacks:'reports',dbs:'reports',lean:'research',proofs:'research',results:'research'};
 function menu(open){$('nav').classList.toggle('open',open);$('menubtn').setAttribute('aria-expanded',String(open))}
 $('menubtn').onclick=()=>menu(!$('nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.target.closest('#menubtn'))menu(false);const l=e.target.closest('a[href^="#"]');if(l&&l.hash===location.hash){e.preventDefault();show()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 function show(){
- let [id,sub]=location.hash.slice(1).split('/');
+ let [id,sub,example]=location.hash.slice(1).split('/');
  if(!all('main>section').includes($(id)))id='home';
  for(let page of all('main>section')) page.hidden=page.id!==id;
  markNav(id==='comparison'?'home/experiments':routes[id]||id)
@@ -1772,8 +1822,11 @@ function show(){
    requestAnimationFrame(()=>$('case-'+sub).scrollIntoView({block:'center'}))
  }
  else if(id==='proofs'&&sub&&$(sub)?.matches('#proofs details')){const d=$(sub); d.open=true;requestAnimationFrame(()=>{d.scrollIntoView({behavior:'instant',block:'start'})})}
- else if(id==='review' && ['install','connect','run','output'].includes(sub)) requestAnimationFrame(()=>$(sub).scrollIntoView({block:'start'}));
- else if(id==='home' && ['method','experiments','filings'].includes(sub)) requestAnimationFrame(()=>$(sub).scrollIntoView({block:'start'}));
+ else if(id==='review' && ['install','connect','run','output','examples','fen-example','gs-example'].includes(sub)) requestAnimationFrame(()=>$(sub).scrollIntoView({block:'start'}));
+ else if(id==='home' && ['method','experiments','filings'].includes(sub)){
+   if(sub==='filings' && ['fenjiu','globalscape','trans'].includes(example)) $('ft-'+example).click();
+   requestAnimationFrame(()=>$(sub).scrollIntoView({block:'start'}));
+ }
  else window.scrollTo({top:0,behavior:'instant'});
  requestAnimationFrame(progress)
 }
