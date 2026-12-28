@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://tianyufan0504.github.io/Lean4Finance/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Lean4Finance 依托真实英文研报和财务模型，追溯投资观点的证据，用 Lean 4 检查计算、假设与推导。">
+<meta name="description" content="Lean4Finance 依托真实研报、财报和财务模型，追溯投资观点的证据，用 Lean 4 检查计算、假设与推导。">
 <title>Lean4Finance ｜ 金融研报形式化与投资论证核验</title>
 <style>
 *{box-sizing:border-box}html{scroll-padding-top:96px;scroll-behavior:auto}
@@ -72,6 +72,53 @@ input,select{background:var(--panel);border:1px solid var(--edge);border-radius:
 @media(max-width:740px){.bar{height:63px;padding:0 19px}.brand{font-size:16px;letter-spacing:1.2px;gap:7px}.brand svg{width:26px}.smallbtn{font-size:12px;padding:7px 11px;gap:5px}.smallbtn .ico{width:14px}.actions{gap:15px}.pair,.hero{grid-template-columns:1fr}.pair{gap:18px}main,.footer{padding:0 20px}.hero{padding:30px 0 24px;gap:14px}.hero h1{font-size:clamp(23px,5.95vw,31px);margin-bottom:14px}.hero p{font:16px/1.9 var(--serif)}.hero .buttons{gap:22px}.illustration svg{height:206px}.tagline{margin-top:2px}.section{margin:31px 0}.section h2,.heading h2{font-size:22px}.section>p,.explain p{font-size:16px}.card{border-radius:16px}.links a{font-size:15px}.stats b{font-size:34px}.stats div{padding:0 10px}.stats span{font-size:12px}.read{padding-top:23px}.read h1{font-size:28px}.read h2{font-size:23px}.read .card{padding:19px}.read .intro{font-size:17px}.table{font-size:14px}td,th{padding:9px 6px;font-size:13px}.read .heading{align-items:start}.read .heading a{flex:none}.navrow{font-size:14px}.buttons .primary{font-size:14px;padding:11px 17px}.heading a{font-size:13px}.footer{gap:15px}.mode span{display:none}.smallbtn span{display:none}.smallbtn{border-radius:50%;padding:9px}.smallbtn .ico{height:17px;width:17px}.search input{flex-basis:100%}.bread{margin-bottom:18px}details{padding:13px}.read .links a{font-size:15px}.switch button{font-size:13px;padding:7px 10px}.formula{font-size:16px}.read p{font-size:15px}.axis{font-size:12px}.bars span{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{background:var(--soft)}.hero h1{white-space:normal}.hero .buttons{flex-wrap:wrap}.footer .side{flex-wrap:wrap;gap:9px 16px;max-width:100%}.footer{min-width:0}.hero .buttons{flex-wrap:wrap;row-gap:12px}.hero .under{font-size:14px}.heading a{flex-shrink:0}@media(max-width:440px){.hero .buttons{column-gap:12px}.hero .buttons .primary{font-size:13px;padding:10px 13px}.hero .under{font-size:13px}}
+/* Filing exhibits */
+#filings{--fl:var(--edge,var(--line));--fbody:var(--fg,var(--body));--fp:var(--panel,var(--surface));--fok:#00756e;--famber:#9e540b;margin:0 0 28px;scroll-margin-top:12px;border:1px solid var(--fl);border-radius:21px;background:var(--fp);padding:26px 30px 16px;line-height:1.7;min-width:0}
+[data-theme=dark] #filings{--fok:#74dacc;--famber:#ffbe75}
+#filings *{min-width:0}
+#filings h2{font:700 clamp(23px,2.1vw,29px)/1.4 var(--serif);letter-spacing:-.025em;margin:0}
+#filings .fh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#filings .fk{font:600 13px/1.5 var(--sans);color:var(--blue);letter-spacing:.09em;display:flex;gap:9px;align-items:center}
+#filings .fk::before{display:block;content:"";height:2px;width:22px;background:var(--gold)}
+#filings .ft{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+#filings .ft button{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;gap:0 13px;padding:12px 16px;border:1px solid var(--fl);border-radius:12px;line-height:1.6;color:var(--ink)}
+#filings .ft i{font:italic 23px/1 Georgia,serif;grid-row:1/3;color:var(--muted)}
+#filings .ft b{font-size:16px;font-weight:650}
+#filings .ft span{font-size:13px;color:var(--muted)}
+#filings .ft button:hover{border-color:var(--blue)}
+#filings .ft button[aria-selected=true]{background:var(--soft);border-color:var(--blue);box-shadow:inset 0 0 0 .4px var(--blue)}
+#filings .ft button[aria-selected=true] :is(b,i){color:var(--blue)}
+#filings [hidden]{display:none!important}
+#filings .fg{display:grid;grid-template-columns:1fr 1.15fr;gap:4%;align-items:start;padding:4px 0 15px}
+#filings .fmeta,#filings caption{font-size:13px;color:var(--muted);line-height:1.6;letter-spacing:0;text-align:left}
+#filings h3{font:700 clamp(20px,1.78vw,25px)/1.46 var(--serif);margin:9px 0 11px;text-wrap:pretty}
+#filings p{font:15px/1.8 var(--sans);color:var(--fbody);margin:0 0 8px}
+#filings .finsight{border-left:3px solid var(--blue);padding-left:13px;margin-top:15px;font-size:14px}
+#filings .finsight strong{color:var(--blue)}
+#filings table{width:100%;border-collapse:collapse;white-space:normal;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+#filings caption{padding-bottom:10px}
+#filings :is(th,td){text-align:right;border:0;border-bottom:1px solid var(--fl);padding:9px 8px;color:var(--fbody);vertical-align:middle;font-weight:450}
+#filings :is(th,td):first-child{text-align:left;color:var(--ink)}
+#filings th{font-size:13px;background:var(--soft);font-weight:600}
+#filings td:not(:first-child){white-space:nowrap}
+#filings .fbad{color:var(--famber)}
+#filings .fgood{color:var(--fok);font-weight:650}
+#filings tr.fsum td{color:var(--ink);font-weight:650;background:color-mix(in srgb,var(--soft) 55%,transparent)}
+#filings .frefs{display:flex;align-items:center;flex-wrap:wrap;font-size:13px;gap:6px 17px;margin:0 0 15px;color:var(--muted)}
+#filings .frefs a{font-weight:550}
+#filings details{margin:0;padding:0;border:0;border-top:1px solid var(--fl);border-radius:0;box-shadow:none;background:transparent}
+#filings summary{padding:12px 0 8px;font-weight:550;font-size:14px;line-height:1.65;color:var(--ink);cursor:pointer}
+#filings details p{font-size:14px}
+#filings .feq{margin:10px 0 14px;padding:13px 16px;border-radius:9px;background:var(--soft);color:var(--blue);font-size:15px;font-weight:550;overflow-wrap:anywhere}
+#filings pre{max-height:360px;overflow:auto;font-size:12px;font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+#filings .fget{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 0 12px}
+#filings .fget a{font-weight:600}
+#filings .fget code{font-size:12px}
+@media(max-width:880px){#filings{padding:21px 22px 12px}#filings .ft button{gap:0 8px;padding:10px}#filings .ft i{font-size:19px}#filings .fg{grid-template-columns:1fr 1.1fr;gap:3%}#filings .ft span{font-size:12px}#filings table{font-size:13px}}
+@media(max-width:760px){#filings .fg{grid-template-columns:1fr;gap:12px}#filings .ft i{display:none}#filings .ft button{display:block;text-align:center}#filings .ft b,#filings .ft span{display:block}#filings .fk{order:-1}#filings .fh{display:grid;gap:7px}#filings .frefs{gap:4px 12px}}
+@media(max-width:570px){#filings{padding:17px 13px 10px;border-radius:16px}#filings .ft{margin:15px 0;gap:4px}#filings .ft button{padding:9px 0;border-radius:8px}#filings .ft b{font-size:clamp(11px,3.2vw,15px);letter-spacing:-.03em;white-space:nowrap}#filings .ft span{font-size:11px}#filings p{font-size:14px}#filings .fg{padding-top:0}#filings :is(th,td){padding:9px 3px;font-size:clamp(11px,3.28vw,14px)}#filings .fmeta,#filings caption{font-size:12px}#filings .frefs span{width:100%}#filings h2{font-size:21px}}
+@media(max-width:370px){#filings .ft b{font-size:10px}#filings .ft span{font-size:10px}#filings .ft button{letter-spacing:-.04em}#filings .ft{gap:2px}#filings h2{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -90,8 +137,8 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 <section id="home" data-title="金融研报形式化与投资论证核验">
 <div class="hero">
 <div><h1>金融研报形式化与投资论证核验</h1>
-<p>一份研报里，哪些判断有证据支持，哪些还差一步？<strong>Lean4Finance</strong> 对照英文研报和财务模型，把业务假设、盈利预测与估值之间的关系写成数学命题，再用 <strong class="nowrap">Lean 4</strong> 检查推导。每个案例都附有原文出处、成立条件和可复核的证明。</p>
-<div class="buttons"><a class="primary" href="#morning">看英伟达案例 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a class="under" href="compare.html">AI 查研报，谁来检查 AI？ →</a></div></div>
+<p>一份研报里，哪些判断有证据支持，哪些还差一步？<strong>Lean4Finance</strong> 对照研报、财报和财务模型，把业务假设、盈利预测与估值之间的关系写成数学命题，再用 <strong class="nowrap">Lean 4</strong> 检查推导。从一份研报到一张财报，你可以逐项核对原文、假设和证明。</p>
+<div class="buttons"><a class="primary" href="#home/filings">看三份财报 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a class="under" href="#morning">英伟达研报</a><a class="under" href="compare.html">AI 查研报，谁来检查 AI？ →</a></div></div>
 <figure class="illustration">
 <svg viewBox="0 0 376 317" role="img" aria-label="蓝色水晶柱状图和放大镜，背景为精密刻度与金色折线" xmlns="http://www.w3.org/2000/svg"><defs>
  <radialGradient id="wash"><stop stop-color="#acdaf8" stop-opacity=".5"/><stop offset=".78" stop-color="#d9ecfc" stop-opacity=".3"/><stop offset="1" stop-color="#deebfa" stop-opacity="0"/></radialGradient>
@@ -122,6 +169,742 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 <figcaption class="tagline"><span class="latin">Lean<em>4</em>Finance</span><i></i>研报与证明</figcaption>
 </figure>
 </div>
+<div id="filings" role="region" aria-labelledby="filingTitle"><div class="fh"><h2 id="filingTitle">财报里的数字，能互相印证吗？</h2><div class="fk">上市公司财报核验</div></div><div class="ft" role="tablist" aria-label="选择财报"><button id="ft-globalscape" type="button" role="tab" aria-controls="fp-globalscape" aria-selected="true" tabindex="0"><i>01</i><b>GlobalSCAPE</b><span>五项错列</span></button><button id="ft-trans" type="button" role="tab" aria-controls="fp-trans" aria-selected="false" tabindex="-1"><i>02</i><b>Trans Energy</b><span>负债少列</span></button><button id="ft-fenjiu" type="button" role="tab" aria-controls="fp-fenjiu" aria-selected="false" tabindex="-1"><i>03</i><b>山西汾酒</b><span>跨年冲突</span></button></div>
+<div id="fp-globalscape" role="tabpanel" aria-labelledby="ft-globalscape" >
+ <div class="fg">
+ <div><div class="fmeta">2017 年一季报 · 2016 年末比较列</div><h3>五项资产都填错了，为什么报表还能平？</h3><p>长期存单一栏写着 456，流动性表却写着 12,779。把五个数字放回正确的行，合计仍是 30,632 千美元，连总资产也没有变化。</p>
+ <p class="finsight"><strong>只看总额，120 种排列都能通过。</strong>只允许五项重排时，季报里的三处同日证据把答案缩小到两种。再查上一份年报的商誉，才剩一种。</p></div>
+ <div><table><caption>非流动资产明细 · 千美元</caption><thead><tr><th scope="col">科目</th><th scope="col">原表</th><th scope="col">更正后</th></tr></thead><tbody><tr class=""><td>长期存单</td><td class="fbad">456</td><td class="fgood">12,779</td></tr><tr class=""><td>资本化软件净额</td><td class="fbad">12,779</td><td class="fgood">3,743</td></tr><tr class=""><td>商誉</td><td class="fbad">3,743</td><td class="fgood">12,712</td></tr><tr class=""><td>递延所得税资产净额</td><td class="fbad">12,712</td><td class="fgood">942</td></tr><tr class=""><td>固定资产净额</td><td class="fbad">942</td><td class="fgood">456</td></tr><tr class="fsum"><td>五项合计</td><td class="">30,632</td><td class="">30,632</td></tr></tbody></table></div>
+ </div>
+ <div class="frefs"><span>发行人已更正</span><a href="https://www.sec.gov/Archives/edgar/data/1112920/000118518517001133/globalscape10q033117.htm" target="_blank" rel="noopener">季报原表 ↗</a><a href="https://www.sec.gov/Archives/edgar/data/1112920/000118518517000658/globalscape10k123116.htm" target="_blank" rel="noopener">2016 年报 · 第 59 页 ↗</a><a href="https://www.sec.gov/Archives/edgar/data/1112920/000118518517001276/globalscape10qa033117.htm" target="_blank" rel="noopener">更正对照表 ↗</a></div>
+ <details><summary>为什么能确定五行都要改，却还剩两种填法？</summary><p>固定其他科目，只重排这五个金额。季报流动性表、软件开发成本附注和递延税项附注分别给出 12,779、3,743 和 942。商誉和固定资产只剩 456 与 12,712 可分，两个数都与这两行原来的金额不同。</p><div class="feq">商誉 / 固定资产净额　　甲　456 / 12,712　　乙　12,712 / 456</div><p>两种填法都要改五格。此前已公布的年报将同一天的商誉列为 12,712，因此选乙。把其他资产 245 和流动资产 19,303 加回去，总资产仍为 50,180。这里只对照 2017 年 5 月的首次更正。</p></details>
+ <details><summary>查看 Lean 证明与前提</summary><p>以两种候选为前提，检查剩余两格的改动成本、权重对互换的敏感性和年报商誉约束。下方源码包含所用的共享定理，可以单独运行。</p>
+ <div class="fget"><span>Lean 4.36.0 已通过　<code>SHA-256 23f846ca0b14…</code></span><a download="globalscape.lean">下载证明 ↓</a></div>
+ <pre tabindex="0">import Std
+
+namespace FinLean.RowBalance
+
+/-- Reconciliation holds when signed fixed contributions plus `x` equal `total`. -/
+def reconciles (fixed : List Int) (total x : Int) : Prop :=
+  total = fixed.sum + x
+
+/-- The sole missing signed contribution is the difference between total and fixed sum. -/
+theorem reconciles_iff_missing (fixed : List Int) (total x : Int) :
+    reconciles fixed total x ↔ x = total - fixed.sum := by
+  unfold reconciles
+  omega
+
+/-- A missing signed contribution always exists and is uniquely determined. -/
+theorem missing_exists_unique (fixed : List Int) (total : Int) :
+    (∃ x, reconciles fixed total x) ∧
+      ∀ x y, reconciles fixed total x → reconciles fixed total y → x = y := by
+  refine ⟨⟨total - fixed.sum, ?_⟩, ?_⟩
+  · unfold reconciles
+    omega
+  · intro x y hx hy
+    unfold reconciles at hx hy
+    omega
+
+/-- Two missing signed contributions reconcile when one is parameterized by the other. -/
+def reconcilesPair (fixed : List Int) (total x y : Int) : Prop :=
+  total = fixed.sum + x + y
+
+/-- Choosing `y` freely determines the other missing contribution. -/
+theorem pair_parameterization (fixed : List Int) (total x y : Int) :
+    reconcilesPair fixed total x y ↔ x = total - fixed.sum - y := by
+  unfold reconcilesPair
+  omega
+
+/-- Fixing one missing contribution as an anchor determines both contributions. -/
+theorem anchor_determines_both
+    (fixed : List Int) (total anchor x y : Int) :
+    reconcilesPair fixed total x y ∧ x = anchor ↔
+      x = anchor ∧ y = total - fixed.sum - anchor := by
+  constructor
+  · rintro ⟨h, hx⟩
+    refine ⟨hx, ?_⟩
+    unfold reconcilesPair at h
+    omega
+  · rintro ⟨hx, hy⟩
+    refine ⟨?_, hx⟩
+    unfold reconcilesPair
+    omega
+
+/-- A positive remainder admits distinct nonnegative pairs, so two missing
+contributions are not unique under a nonnegativity restriction. -/
+theorem nonneg_pair_not_unique
+    (fixed : List Int) (total : Int)
+    (hremainder : 0 &lt; total - fixed.sum) :
+    ∃ x y x' y',
+      0 ≤ x ∧ 0 ≤ y ∧ 0 ≤ x' ∧ 0 ≤ y' ∧
+      reconcilesPair fixed total x y ∧
+      reconcilesPair fixed total x' y' ∧
+      (x, y) ≠ (x', y') := by
+  refine ⟨total - fixed.sum, 0, 0, total - fixed.sum,
+    by omega, by omega, by omega, by omega, ?_, ?_, ?_⟩
+  · unfold reconcilesPair
+    omega
+  · unfold reconcilesPair
+    omega
+  · intro h
+    injection h with hx hy
+    omega
+
+/-- If total and fixed contributions are unchanged, adjusted contribution
+lists must have equal sums and therefore offset exactly. -/
+theorem adjusted_offset
+    (fixed : List Int) (total : Int) (xs ys : List Int)
+    (hx : total = fixed.sum + xs.sum)
+    (hy : total = fixed.sum + ys.sum) :
+    xs.sum = ys.sum := by
+  omega
+
+/-- A broken pair over unrestricted signed contributions admits two distinct
+one-cell repairs, each replacing exactly one of the missing contributions. -/
+theorem one_edit_ambiguous
+    (fixed : List Int) (total x y : Int)
+    (h : ¬ reconcilesPair fixed total x y) :
+    ∃ a b, a ≠ x ∧ b ≠ y ∧
+      reconcilesPair fixed total a y ∧
+      reconcilesPair fixed total x b := by
+  unfold reconcilesPair at h
+  refine ⟨total - fixed.sum - y, total - fixed.sum - x, ?_, ?_, ?_, ?_⟩
+  · intro hax
+    exact h (by omega)
+  · intro hby
+    exact h (by omega)
+  · unfold reconcilesPair
+    omega
+  · unfold reconcilesPair
+    omega
+
+end FinLean.RowBalance
+
+namespace FinLean.RowImpact
+
+/-- Every permutation of an integer list of any length preserves its sum. -/
+theorem listSum_perm {a b : List Int} (h : List.Perm a b) : List.sum a = List.sum b := by
+  induction h with
+  | nil =&gt; rfl
+  | cons x _ ih =&gt; simp only [List.sum_cons]; omega
+  | swap x y l =&gt; simp only [List.sum_cons]; omega
+  | trans _ _ ih₁ ih₂ =&gt; exact ih₁.trans ih₂
+
+/-- Integer lists with different sums cannot be permutations of one another. -/
+theorem no_perm_of_listSum_ne {a b : List Int} (h : List.sum a ≠ List.sum b) : ¬ List.Perm a b :=
+  fun hp =&gt; h (listSum_perm hp)
+
+/-- Reading of two weighted rows plus `r`, the total of all unchanged rows. -/
+def pairReading (u v x y r : Int) : Int := u * x + v * y + r
+
+/-- The same reading after exchanging the two values, with `r` unchanged. -/
+def swappedReading (u v x y r : Int) : Int := u * y + v * x + r
+
+/-- Exchanging the two values changes the reading by `(u - v) * (x - y)`. -/
+theorem pairReading_sub_swapped (u v x y r : Int) :
+    pairReading u v x y r - swappedReading u v x y r = (u - v) * (x - y) := by
+  simp only [pairReading, swappedReading, Int.sub_mul, Int.mul_sub]; omega
+
+/-- Assuming `x ≠ y`, the readings agree exactly when the weights agree. -/
+theorem pairReading_eq_swapped_iff (u v x y r : Int) (hxy : x ≠ y) :
+    pairReading u v x y r = swappedReading u v x y r ↔ u = v := by
+  constructor
+  · intro h
+    have hd : (u - v) * (x - y) = 0 := by
+      have h2 := pairReading_sub_swapped u v x y r
+      omega
+    rcases Int.mul_eq_zero.mp hd with huv | hx
+    · omega
+    · exact absurd (by omega : x = y) hxy
+  · intro huv
+    rw [huv]
+    simp only [pairReading, swappedReading]
+    omega
+
+/-- Invariance under every such swap, for all values and remainders, holds iff `u = v`. -/
+theorem universal_swap_invariance_iff (u v : Int) :
+    (∀ x y r : Int, x ≠ y → pairReading u v x y r = swappedReading u v x y r) ↔ u = v := by
+  constructor
+  · intro h
+    exact (pairReading_eq_swapped_iff u v 0 1 0 (by omega)).mp (h 0 1 0 (by omega))
+  · intro huv x y r hxy
+    exact (pairReading_eq_swapped_iff u v x y r hxy).mpr huv
+
+/-- Reading of a ledger of any number of weighted rows. -/
+def rowSum : List (Int × Int) → Int
+  | [] =&gt; 0
+  | (w, x) :: ps =&gt; w * x + rowSum ps
+
+/-- Two rows with their values exchanged, where `rest` holds every unchanged row. -/
+def swappedRows (u v x y : Int) (rest : List (Int × Int)) : List (Int × Int) :=
+  (u, y) :: (v, x) :: rest
+
+/-- Row order does not change the ledger reading. -/
+theorem rowSum_perm {a b : List (Int × Int)} (h : List.Perm a b) : rowSum a = rowSum b := by
+  induction h with
+  | nil =&gt; rfl
+  | cons p _ ih =&gt; cases p; simp only [rowSum]; omega
+  | swap p q l =&gt; cases p; cases q; simp only [rowSum]; omega
+  | trans _ _ ih₁ ih₂ =&gt; exact ih₁.trans ih₂
+
+/-- Swapping a pair amid unchanged rows changes the reading by `(u - v) * (x - y)`. -/
+theorem rowSum_pair_sub_swapped (u v x y : Int) (rest : List (Int × Int)) :
+    rowSum ((u, x) :: (v, y) :: rest) - rowSum (swappedRows u v x y rest)
+      = (u - v) * (x - y) := by
+  simp only [rowSum, swappedRows, Int.sub_mul, Int.mul_sub]; omega
+
+/-- The same for a pair anywhere in a ledger, exposed by a reordering `h`. -/
+theorem rowSum_any_pair_sub_swapped {l : List (Int × Int)} (u v x y : Int)
+    (rest : List (Int × Int)) (h : List.Perm l ((u, x) :: (v, y) :: rest)) :
+    rowSum l - rowSum (swappedRows u v x y rest) = (u - v) * (x - y) := by
+  rw [rowSum_perm h, rowSum_pair_sub_swapped]
+
+end FinLean.RowImpact
+
+namespace FinLean.RowRepair
+
+/-- The feasible set consists of exactly the two candidate repairs. -/
+def Feasible {α : Type u} (a b x : α) : Prop := x = a ∨ x = b
+
+/-- Optimality minimizes a user-supplied `Nat` cost over both candidates. -/
+def Optimal {α : Type u} (a b : α) (c : α → Nat) (x : α) : Prop :=
+  Feasible a b x ∧ ∀ y, Feasible a b y → c x ≤ c y
+
+/-- Sole optimality: `x` is optimal and every optimal candidate equals `x`. -/
+def SoleOptimal {α : Type u} (a b : α) (c : α → Nat) (x : α) : Prop :=
+  Optimal a b c x ∧ ∀ y, Optimal a b c y → y = x
+
+/-- Both candidates are optimal exactly when their costs are equal. -/
+theorem equal_cost_iff_both_optimal {α : Type u} (a b : α) (c : α → Nat) :
+    c a = c b ↔ Optimal a b c a ∧ Optimal a b c b := by
+  constructor
+  · intro h
+    refine ⟨⟨Or.inl rfl, ?_⟩, ⟨Or.inr rfl, ?_⟩⟩
+    · rintro y (rfl | rfl)
+      · exact Nat.le_refl _
+      · exact Nat.le_of_eq h
+    · rintro y (rfl | rfl)
+      · exact Nat.le_of_eq h.symm
+      · exact Nat.le_refl _
+  · rintro ⟨ha, hb⟩
+    exact Nat.le_antisymm (ha.2 b (Or.inr rfl)) (hb.2 a (Or.inl rfl))
+
+/-- For distinct candidates, the first is the sole optimum exactly when its
+cost is strictly smaller; this also witnesses existence of a sole optimum. -/
+theorem first_sole_optimal_iff {α : Type u} {a b : α} (hab : a ≠ b) (c : α → Nat) :
+    SoleOptimal a b c a ↔ c a &lt; c b := by
+  constructor
+  · rintro ⟨ha, hu⟩
+    have hle : c a ≤ c b := ha.2 b (Or.inr rfl)
+    have hne : c a ≠ c b := fun h =&gt;
+      hab (hu b ((equal_cost_iff_both_optimal a b c).mp h).2).symm
+    exact Nat.lt_of_le_of_ne hle hne
+  · intro hlt
+    refine ⟨⟨Or.inl rfl, ?_⟩, ?_⟩
+    · rintro y (rfl | rfl)
+      · exact Nat.le_refl _
+      · exact Nat.le_of_lt hlt
+    · rintro y hy
+      rcases hy.1 with hya | hyb
+      · exact hya
+      · have hcb : c y ≤ c a := hy.2 a (Or.inl rfl)
+        rw [hyb] at hcb
+        exact False.elim (Nat.not_le_of_gt hlt hcb)
+
+/-- A projected coordinate is forced to change at the reference data. -/
+def ForcedAt {α : Type u} {β : Type v} (ref : α) (p : α → β) (a b : α) : Prop :=
+  ∀ x, Feasible a b x → p x ≠ p ref
+
+/-- Forced change holds exactly when each candidate differs from the reference. -/
+theorem forcedAt_iff {α : Type u} {β : Type v} (ref : α) (p : α → β) (a b : α) :
+    ForcedAt ref p a b ↔ p a ≠ p ref ∧ p b ≠ p ref := by
+  constructor
+  · exact fun h =&gt; ⟨h a (Or.inl rfl), h b (Or.inr rfl)⟩
+  · rintro ⟨ha, hb⟩ x (rfl | rfl)
+    · exact ha
+    · exact hb
+
+/-- Swap the two integer coordinates. -/
+def swapPair (p : Int × Int) : Int × Int := (p.2, p.1)
+
+/-- Assuming distinct original coordinates, swapping changes both coordinates. -/
+theorem swapPair_changes_both {p : Int × Int} (h : p.1 ≠ p.2) :
+    (swapPair p).1 ≠ p.1 ∧ (swapPair p).2 ≠ p.2 :=
+  ⟨h.symm, h⟩
+
+/-- With nonnegative magnitudes `r`, `s` and tolerance `t`, the first candidate
+is solely feasible when it is within tolerance and the second exceeds it. -/
+def FirstSoleFeasible (r s t : Nat) : Prop := r ≤ t ∧ ¬ s ≤ t
+
+/-- Sole feasibility of the first magnitude is equivalent to `r ≤ t ∧ t &lt; s`. -/
+theorem first_sole_feasible_iff (r s t : Nat) :
+    FirstSoleFeasible r s t ↔ r ≤ t ∧ t &lt; s := by
+  constructor
+  · rintro ⟨hr, hs⟩
+    exact ⟨hr, Nat.lt_of_not_ge hs⟩
+  · rintro ⟨hr, hs⟩
+    exact ⟨hr, Nat.not_le_of_gt hs⟩
+
+end FinLean.RowRepair
+
+open FinLean.RowBalance
+open FinLean.RowImpact
+open FinLean.RowRepair
+
+namespace Casef14
+
+-- Source: GlobalSCAPE condensed consolidated balance sheet, column December 31, 2016
+-- (Audited). Unit: USD thousands, scaled Int (no commas). Assumption: the two
+-- candidate residual assignments alpha/beta are inherited from P0-16; this file
+-- makes no claim of a unique error location from a single balance.
+
+-- Same-date anchors: CD 12779 (L1275), software 3743 (L637), tax 942 (L811).
+-- L139 Other assets 245 is always fixed; only L134-L138 are editable.
+def fixed : List Int := [12779, 3743, 942, 245]
+def total : Int := 50180 - 19303   -- L140 less L132: noncurrent assets, Dec 31 2016
+
+-- Printed remaining pair (L136 goodwill, L138 property and equipment).
+def printed : Int × Int := (3743, 942)
+def alpha : Int × Int := (456, 12712)
+def beta : Int × Int := (12712, 456)
+
+-- Anchor L1927 (earlier annual filing, same date): goodwill 2016 = 12712.
+theorem anchor_forces_pair (g p : Int) :
+    reconcilesPair fixed total g p ∧ g = 12712 ↔
+      g = 12712 ∧ p = total - fixed.sum - 12712 :=
+  anchor_determines_both fixed total 12712 g p
+
+theorem residual_value : total - fixed.sum - 12712 = 456 := by decide
+
+-- Pure reordering of the residual pair: swap sensitivity is exactly the
+-- equal-weight condition, for arbitrary weights and offset.
+theorem weights_iff (u v r : Int) :
+    pairReading u v 456 12712 r = swappedReading u v 456 12712 r ↔ u = v :=
+  pairReading_eq_swapped_iff u v 456 12712 r (by decide)
+
+-- Hamming cost measured only against the printed pair (no distance sums).
+def hamming (ref x : Int × Int) : Nat :=
+  (if x.1 = ref.1 then 0 else 1) + (if x.2 = ref.2 then 0 else 1)
+
+theorem hamming_tie :
+    Optimal alpha beta (hamming printed) alpha ∧
+      Optimal alpha beta (hamming printed) beta :=
+  (equal_cost_iff_both_optimal alpha beta (hamming printed)).mp (by decide)
+
+-- Both candidate coordinates differ from the printed coordinate, for each
+-- projection; conditional on alpha/beta being the only feasible options.
+theorem forced_first : ForcedAt printed Prod.fst alpha beta :=
+  (forcedAt_iff printed Prod.fst alpha beta).mpr (by decide)
+
+theorem forced_second : ForcedAt printed Prod.snd alpha beta :=
+  (forcedAt_iff printed Prod.snd alpha beta).mpr (by decide)
+
+-- Five rows, USD thousands. Both candidate orders preserve the total.
+theorem five_sums :
+    ([456,12779,3743,12712,942] : List Int).sum = 30632 ∧
+    ([12779,3743,456,942,12712] : List Int).sum = 30632 ∧
+    ([12779,3743,12712,942,456] : List Int).sum = 30632 := by decide +kernel
+end Casef14
+</pre></details>
+</div>
+<div id="fp-trans" role="tabpanel" aria-labelledby="ft-trans" hidden>
+ <div class="fg">
+ <div><div class="fmeta">2014 年三季报 · 9 月 30 日</div><h3>流动负债 1.26 亿美元，总负债却只有 391 万？</h3><p>原表把 3,909,662 美元列为总负债。逐项加总后发现，这恰好是长期负债，流动负债还没算进去。</p>
+ <p class="finsight"><strong>总负债少列约 1.26 亿美元。</strong>从负债明细相加，或从资产减去股东权益，两条路径都得到 130,219,718 美元。</p></div>
+ <div><table><caption>合并资产负债表 · 美元</caption><thead><tr><th scope="col">科目</th><th scope="col">原表</th><th scope="col">更正后</th></tr></thead><tbody><tr class=""><td>流动负债</td><td class="">126,310,056</td><td class="">126,310,056</td></tr><tr class=""><td>长期负债</td><td class="fbad">108,227,177</td><td class="fgood">3,909,662</td></tr><tr class=""><td>总负债</td><td class="fbad">3,909,662</td><td class="fgood">130,219,718</td></tr><tr class=""><td>股东权益</td><td class="">−26,607,638</td><td class="">−26,607,638</td></tr><tr class=""><td>总资产</td><td class="">103,612,080</td><td class="">103,612,080</td></tr></tbody></table></div>
+ </div>
+ <div class="frefs"><span>发行人已更正</span><a href="https://www.sec.gov/Archives/edgar/data/919721/000119312514418671/d810803d10q.htm" target="_blank" rel="noopener">季报原表 ↗</a><a href="https://www.sec.gov/Archives/edgar/data/919721/000119312515006364/d848574d10qa.htm" target="_blank" rel="noopener">10-Q/A 更正说明 ↗</a></div>
+ <details><summary>两条独立路径怎样得到同一个总负债？</summary><p>先看负债明细。长期负债四项分别为 0、3,000,000、78,556 和 831,106 美元，合计 3,909,662 美元。再加流动负债。</p><div class="feq">126,310,056 + 3,909,662 = 130,219,718<br>103,612,080 − (−26,607,638) = 130,219,718</div><p>第二行直接从总资产和股东权益倒推。股东权益为负，所以总负债高于总资产。只把原来的两项合计交换位置，两项金额的和不会改变，无法得到更正表。</p></details>
+ <details><summary>查看 Lean 证明与前提</summary><p>固定资产总额和股东权益，检查唯一负债额，并排除只交换两个原金额的修复方式。下方源码包含所用的共享定理，可以单独运行。</p>
+ <div class="fget"><span>Lean 4.36.0 已通过　<code>SHA-256 3d76ec7f7faa…</code></span><a download="trans.lean">下载证明 ↓</a></div>
+ <pre tabindex="0">import Std
+
+namespace FinLean.RowBalance
+
+/-- Reconciliation holds when signed fixed contributions plus `x` equal `total`. -/
+def reconciles (fixed : List Int) (total x : Int) : Prop :=
+  total = fixed.sum + x
+
+/-- The sole missing signed contribution is the difference between total and fixed sum. -/
+theorem reconciles_iff_missing (fixed : List Int) (total x : Int) :
+    reconciles fixed total x ↔ x = total - fixed.sum := by
+  unfold reconciles
+  omega
+
+/-- A missing signed contribution always exists and is uniquely determined. -/
+theorem missing_exists_unique (fixed : List Int) (total : Int) :
+    (∃ x, reconciles fixed total x) ∧
+      ∀ x y, reconciles fixed total x → reconciles fixed total y → x = y := by
+  refine ⟨⟨total - fixed.sum, ?_⟩, ?_⟩
+  · unfold reconciles
+    omega
+  · intro x y hx hy
+    unfold reconciles at hx hy
+    omega
+
+/-- Two missing signed contributions reconcile when one is parameterized by the other. -/
+def reconcilesPair (fixed : List Int) (total x y : Int) : Prop :=
+  total = fixed.sum + x + y
+
+/-- Choosing `y` freely determines the other missing contribution. -/
+theorem pair_parameterization (fixed : List Int) (total x y : Int) :
+    reconcilesPair fixed total x y ↔ x = total - fixed.sum - y := by
+  unfold reconcilesPair
+  omega
+
+/-- Fixing one missing contribution as an anchor determines both contributions. -/
+theorem anchor_determines_both
+    (fixed : List Int) (total anchor x y : Int) :
+    reconcilesPair fixed total x y ∧ x = anchor ↔
+      x = anchor ∧ y = total - fixed.sum - anchor := by
+  constructor
+  · rintro ⟨h, hx⟩
+    refine ⟨hx, ?_⟩
+    unfold reconcilesPair at h
+    omega
+  · rintro ⟨hx, hy⟩
+    refine ⟨?_, hx⟩
+    unfold reconcilesPair
+    omega
+
+/-- A positive remainder admits distinct nonnegative pairs, so two missing
+contributions are not unique under a nonnegativity restriction. -/
+theorem nonneg_pair_not_unique
+    (fixed : List Int) (total : Int)
+    (hremainder : 0 &lt; total - fixed.sum) :
+    ∃ x y x' y',
+      0 ≤ x ∧ 0 ≤ y ∧ 0 ≤ x' ∧ 0 ≤ y' ∧
+      reconcilesPair fixed total x y ∧
+      reconcilesPair fixed total x' y' ∧
+      (x, y) ≠ (x', y') := by
+  refine ⟨total - fixed.sum, 0, 0, total - fixed.sum,
+    by omega, by omega, by omega, by omega, ?_, ?_, ?_⟩
+  · unfold reconcilesPair
+    omega
+  · unfold reconcilesPair
+    omega
+  · intro h
+    injection h with hx hy
+    omega
+
+/-- If total and fixed contributions are unchanged, adjusted contribution
+lists must have equal sums and therefore offset exactly. -/
+theorem adjusted_offset
+    (fixed : List Int) (total : Int) (xs ys : List Int)
+    (hx : total = fixed.sum + xs.sum)
+    (hy : total = fixed.sum + ys.sum) :
+    xs.sum = ys.sum := by
+  omega
+
+/-- A broken pair over unrestricted signed contributions admits two distinct
+one-cell repairs, each replacing exactly one of the missing contributions. -/
+theorem one_edit_ambiguous
+    (fixed : List Int) (total x y : Int)
+    (h : ¬ reconcilesPair fixed total x y) :
+    ∃ a b, a ≠ x ∧ b ≠ y ∧
+      reconcilesPair fixed total a y ∧
+      reconcilesPair fixed total x b := by
+  unfold reconcilesPair at h
+  refine ⟨total - fixed.sum - y, total - fixed.sum - x, ?_, ?_, ?_, ?_⟩
+  · intro hax
+    exact h (by omega)
+  · intro hby
+    exact h (by omega)
+  · unfold reconcilesPair
+    omega
+  · unfold reconcilesPair
+    omega
+
+end FinLean.RowBalance
+
+namespace FinLean.RowImpact
+
+/-- Every permutation of an integer list of any length preserves its sum. -/
+theorem listSum_perm {a b : List Int} (h : List.Perm a b) : List.sum a = List.sum b := by
+  induction h with
+  | nil =&gt; rfl
+  | cons x _ ih =&gt; simp only [List.sum_cons]; omega
+  | swap x y l =&gt; simp only [List.sum_cons]; omega
+  | trans _ _ ih₁ ih₂ =&gt; exact ih₁.trans ih₂
+
+/-- Integer lists with different sums cannot be permutations of one another. -/
+theorem no_perm_of_listSum_ne {a b : List Int} (h : List.sum a ≠ List.sum b) : ¬ List.Perm a b :=
+  fun hp =&gt; h (listSum_perm hp)
+
+/-- Reading of two weighted rows plus `r`, the total of all unchanged rows. -/
+def pairReading (u v x y r : Int) : Int := u * x + v * y + r
+
+/-- The same reading after exchanging the two values, with `r` unchanged. -/
+def swappedReading (u v x y r : Int) : Int := u * y + v * x + r
+
+/-- Exchanging the two values changes the reading by `(u - v) * (x - y)`. -/
+theorem pairReading_sub_swapped (u v x y r : Int) :
+    pairReading u v x y r - swappedReading u v x y r = (u - v) * (x - y) := by
+  simp only [pairReading, swappedReading, Int.sub_mul, Int.mul_sub]; omega
+
+/-- Assuming `x ≠ y`, the readings agree exactly when the weights agree. -/
+theorem pairReading_eq_swapped_iff (u v x y r : Int) (hxy : x ≠ y) :
+    pairReading u v x y r = swappedReading u v x y r ↔ u = v := by
+  constructor
+  · intro h
+    have hd : (u - v) * (x - y) = 0 := by
+      have h2 := pairReading_sub_swapped u v x y r
+      omega
+    rcases Int.mul_eq_zero.mp hd with huv | hx
+    · omega
+    · exact absurd (by omega : x = y) hxy
+  · intro huv
+    rw [huv]
+    simp only [pairReading, swappedReading]
+    omega
+
+/-- Invariance under every such swap, for all values and remainders, holds iff `u = v`. -/
+theorem universal_swap_invariance_iff (u v : Int) :
+    (∀ x y r : Int, x ≠ y → pairReading u v x y r = swappedReading u v x y r) ↔ u = v := by
+  constructor
+  · intro h
+    exact (pairReading_eq_swapped_iff u v 0 1 0 (by omega)).mp (h 0 1 0 (by omega))
+  · intro huv x y r hxy
+    exact (pairReading_eq_swapped_iff u v x y r hxy).mpr huv
+
+/-- Reading of a ledger of any number of weighted rows. -/
+def rowSum : List (Int × Int) → Int
+  | [] =&gt; 0
+  | (w, x) :: ps =&gt; w * x + rowSum ps
+
+/-- Two rows with their values exchanged, where `rest` holds every unchanged row. -/
+def swappedRows (u v x y : Int) (rest : List (Int × Int)) : List (Int × Int) :=
+  (u, y) :: (v, x) :: rest
+
+/-- Row order does not change the ledger reading. -/
+theorem rowSum_perm {a b : List (Int × Int)} (h : List.Perm a b) : rowSum a = rowSum b := by
+  induction h with
+  | nil =&gt; rfl
+  | cons p _ ih =&gt; cases p; simp only [rowSum]; omega
+  | swap p q l =&gt; cases p; cases q; simp only [rowSum]; omega
+  | trans _ _ ih₁ ih₂ =&gt; exact ih₁.trans ih₂
+
+/-- Swapping a pair amid unchanged rows changes the reading by `(u - v) * (x - y)`. -/
+theorem rowSum_pair_sub_swapped (u v x y : Int) (rest : List (Int × Int)) :
+    rowSum ((u, x) :: (v, y) :: rest) - rowSum (swappedRows u v x y rest)
+      = (u - v) * (x - y) := by
+  simp only [rowSum, swappedRows, Int.sub_mul, Int.mul_sub]; omega
+
+/-- The same for a pair anywhere in a ledger, exposed by a reordering `h`. -/
+theorem rowSum_any_pair_sub_swapped {l : List (Int × Int)} (u v x y : Int)
+    (rest : List (Int × Int)) (h : List.Perm l ((u, x) :: (v, y) :: rest)) :
+    rowSum l - rowSum (swappedRows u v x y rest) = (u - v) * (x - y) := by
+  rw [rowSum_perm h, rowSum_pair_sub_swapped]
+
+end FinLean.RowImpact
+
+open FinLean.RowBalance
+open FinLean.RowImpact
+
+namespace Casef11
+
+-- Source: Trans Energy, Inc. and Subsidiaries, Condensed Consolidated Balance Sheets.
+-- Period: September 30, 2014 (unaudited). Unit: USD, whole dollars, as scaled Int.
+-- Assumptions: no mathlib, closed arithmetic only. L194's lone 205,314 is read as the
+-- Dec-31-2013 column (conditional: L196 reconciles for Sep only without it). We claim no
+-- unique location for the transcription error, only the rebuilt totals.
+
+def cur : List Int := [359836, 6382401, 1500, 4418063, 6959817, 3600000, 45284, 217451, 104325704] -- L185-L193
+def ltl : List Int := [0, 3000000, 78556, 831106]          -- L198-L201 (four lines)
+def eqty : List Int := [-26607638]                          -- L214, signed equity (deficit)
+def badTotals : List Int := [108227177, 3909662]            -- L203, L205 as printed
+def goodTotals : List Int := [3909662, 130219718]           -- rebuilt L203, L205
+
+theorem liab_iff : ∀ x, reconciles eqty 103612080 x ↔ x = 130219718 := by  -- L162 = L214 + liabilities
+  intro x
+  rw [reconciles_iff_missing]
+  have h : 103612080 - eqty.sum = 130219718 := by decide
+  rw [h]
+
+theorem ltl_iff : ∀ x, reconciles cur 130219718 x ↔ x = 3909662 := by   -- L205 = L196 + L203
+  intro x
+  rw [reconciles_iff_missing]
+  have h : 130219718 - cur.sum = 3909662 := by decide
+  rw [h]
+
+theorem lines_connect : cur.sum + ltl.sum = 130219718 := by decide
+theorem printed_gap_L203 : 108227177 - 3909662 = 104317515 := by decide
+theorem printed_gap_L205 : 130219718 - 3909662 = 126310056 := by decide
+
+theorem no_perm_lines_to_L203 : ¬ List.Perm ltl [108227177] :=
+  no_perm_of_listSum_ne (by decide)
+
+theorem no_perm_repairs_totals : ¬ List.Perm badTotals goodTotals :=
+  no_perm_of_listSum_ne (by decide)
+
+end Casef11
+</pre></details>
+</div>
+<div id="fp-fenjiu" role="tabpanel" aria-labelledby="ft-fenjiu" hidden>
+ <div class="fg">
+ <div><div class="fmeta">2024 年年报 · 2022 年末调整后</div><h3>归母净资产 262 亿元，总资产只有 81 亿元？</h3><p>年报第 5 页和摘要第 3 页都出现了同样的数字。归母净资产与营业收入相同，总资产与归母净利润相同，两组都精确到分。</p>
+ <p class="finsight"><strong>同一份年报给出两个归母权益数。</strong>第 62 页的权益变动表可以复算出 213.21 亿元，与上一年年报一致。下表用上一年年报核对同一日期。</p></div>
+ <div><table><caption>历史数据汇总 · 亿元，保留两位小数</caption><thead><tr><th scope="col">科目</th><th scope="col">原表</th><th scope="col">上年报对照</th></tr></thead><tbody><tr class=""><td>营业收入</td><td class="">262.14</td><td class="">262.14</td></tr><tr class=""><td>归母净利润</td><td class="">80.96</td><td class="">80.96</td></tr><tr class=""><td>归母净资产</td><td class="fbad">262.14</td><td class="fgood">213.21</td></tr><tr class=""><td>总资产</td><td class="fbad">80.96</td><td class="fgood">366.91</td></tr></tbody></table></div>
+ </div>
+ <div class="frefs"><span>原文交叉核对</span><a href="https://static.cninfo.com.cn/finalpage/2025-04-30/1223414537.PDF#page=5" target="_blank" rel="noopener">年报第 5 页 ↗</a><a href="https://static.cninfo.com.cn/finalpage/2025-04-30/1223414564.PDF#page=3" target="_blank" rel="noopener">摘要第 3 页 ↗</a><a href="https://static.cninfo.com.cn/finalpage/2025-04-30/1223414537.PDF#page=62" target="_blank" rel="noopener">权益变动表第 62 页 ↗</a><a href="https://static.cninfo.com.cn/finalpage/2024-04-26/1219833278.PDF#page=5" target="_blank" rel="noopener">2023 年报第 5 页 ↗</a><a href="https://static.cninfo.com.cn/finalpage/2024-04-26/1219833278.PDF#page=55" target="_blank" rel="noopener">合并报表第 55–56 页 ↗</a></div>
+ <details><summary>精确到分，怎样核对两处历史余额？</summary><p>2024 年年报第 5 页列示的归母净资产为 26,213,860,718.30 元，总资产为 8,095,872,133.44 元。先按第 62 页将会计政策调整加回原归母权益，再用上年合并报表中的负债、归母权益和少数股东权益核对总资产。</p><div class="feq">归母权益（元）<br>21,320,842,517.33 + 131,016.89 = 21,320,973,534.22<br>总资产（元）<br>14,944,976,111.70 + 21,320,973,534.22 + 424,632,580.73 = 36,690,582,226.65</div><p>差异出现在 2022 年调整后比较列。对照数取自 2023 年年报，并非发行人更正公告。现有证据无法确定填表原因，也不能据此推断财务造假。</p></details>
+ <details><summary>查看 Lean 证明与前提</summary><p>按人民币分计算，检查权益变动、资产负债恒等式和两项披露差异。下方源码包含所用的共享定理，可以单独运行。</p>
+ <div class="fget"><span>Lean 4.36.0 已通过　<code>SHA-256 1634b4eb337f…</code></span><a download="fenjiu.lean">下载证明 ↓</a></div>
+ <pre tabindex="0">import Std
+
+namespace FinLean.RowBalance
+
+/-- Reconciliation holds when signed fixed contributions plus `x` equal `total`. -/
+def reconciles (fixed : List Int) (total x : Int) : Prop :=
+  total = fixed.sum + x
+
+/-- The sole missing signed contribution is the difference between total and fixed sum. -/
+theorem reconciles_iff_missing (fixed : List Int) (total x : Int) :
+    reconciles fixed total x ↔ x = total - fixed.sum := by
+  unfold reconciles
+  omega
+
+/-- A missing signed contribution always exists and is uniquely determined. -/
+theorem missing_exists_unique (fixed : List Int) (total : Int) :
+    (∃ x, reconciles fixed total x) ∧
+      ∀ x y, reconciles fixed total x → reconciles fixed total y → x = y := by
+  refine ⟨⟨total - fixed.sum, ?_⟩, ?_⟩
+  · unfold reconciles
+    omega
+  · intro x y hx hy
+    unfold reconciles at hx hy
+    omega
+
+/-- Two missing signed contributions reconcile when one is parameterized by the other. -/
+def reconcilesPair (fixed : List Int) (total x y : Int) : Prop :=
+  total = fixed.sum + x + y
+
+/-- Choosing `y` freely determines the other missing contribution. -/
+theorem pair_parameterization (fixed : List Int) (total x y : Int) :
+    reconcilesPair fixed total x y ↔ x = total - fixed.sum - y := by
+  unfold reconcilesPair
+  omega
+
+/-- Fixing one missing contribution as an anchor determines both contributions. -/
+theorem anchor_determines_both
+    (fixed : List Int) (total anchor x y : Int) :
+    reconcilesPair fixed total x y ∧ x = anchor ↔
+      x = anchor ∧ y = total - fixed.sum - anchor := by
+  constructor
+  · rintro ⟨h, hx⟩
+    refine ⟨hx, ?_⟩
+    unfold reconcilesPair at h
+    omega
+  · rintro ⟨hx, hy⟩
+    refine ⟨?_, hx⟩
+    unfold reconcilesPair
+    omega
+
+/-- A positive remainder admits distinct nonnegative pairs, so two missing
+contributions are not unique under a nonnegativity restriction. -/
+theorem nonneg_pair_not_unique
+    (fixed : List Int) (total : Int)
+    (hremainder : 0 &lt; total - fixed.sum) :
+    ∃ x y x' y',
+      0 ≤ x ∧ 0 ≤ y ∧ 0 ≤ x' ∧ 0 ≤ y' ∧
+      reconcilesPair fixed total x y ∧
+      reconcilesPair fixed total x' y' ∧
+      (x, y) ≠ (x', y') := by
+  refine ⟨total - fixed.sum, 0, 0, total - fixed.sum,
+    by omega, by omega, by omega, by omega, ?_, ?_, ?_⟩
+  · unfold reconcilesPair
+    omega
+  · unfold reconcilesPair
+    omega
+  · intro h
+    injection h with hx hy
+    omega
+
+/-- If total and fixed contributions are unchanged, adjusted contribution
+lists must have equal sums and therefore offset exactly. -/
+theorem adjusted_offset
+    (fixed : List Int) (total : Int) (xs ys : List Int)
+    (hx : total = fixed.sum + xs.sum)
+    (hy : total = fixed.sum + ys.sum) :
+    xs.sum = ys.sum := by
+  omega
+
+/-- A broken pair over unrestricted signed contributions admits two distinct
+one-cell repairs, each replacing exactly one of the missing contributions. -/
+theorem one_edit_ambiguous
+    (fixed : List Int) (total x y : Int)
+    (h : ¬ reconcilesPair fixed total x y) :
+    ∃ a b, a ≠ x ∧ b ≠ y ∧
+      reconcilesPair fixed total a y ∧
+      reconcilesPair fixed total x b := by
+  unfold reconcilesPair at h
+  refine ⟨total - fixed.sum - y, total - fixed.sum - x, ?_, ?_, ?_, ?_⟩
+  · intro hax
+    exact h (by omega)
+  · intro hby
+    exact h (by omega)
+  · unfold reconcilesPair
+    omega
+  · unfold reconcilesPair
+    omega
+
+end FinLean.RowBalance
+
+open FinLean.RowBalance
+namespace Fenjiu
+def unadjEquity : Int := 2132084251733 -- 2024年报p.62期初
+def policyChange : Int := 13101689 -- 政策变更
+def adjEquity : Int := 2132097353422 -- 2023年报pp.5、55-56调整后
+def liab : Int := 1494497611170
+def mino : Int := 42463258073
+def assets : Int := 3669058222665
+def p5Equity : Int := 2621386071830 -- 2024年报p.5、摘要p.3
+def p5Assets : Int := 809587213344 -- 同上列示
+theorem bridge_ok : reconciles [policyChange] adjEquity unadjEquity := by
+  rw [reconciles_iff_missing]
+  have h : adjEquity - ([policyChange] : List Int).sum = unadjEquity := by decide +kernel
+  rw [h]
+theorem balance_ok : reconciles [liab, mino] assets adjEquity := by
+  rw [reconciles_iff_missing]
+  have h : assets - ([liab, mino] : List Int).sum = adjEquity := by decide +kernel
+  rw [h]
+theorem unique_equity (x : Int) :
+    reconciles [liab, mino] assets x ↔ x = adjEquity := by
+  rw [reconciles_iff_missing]
+  have h : assets - ([liab, mino] : List Int).sum = adjEquity := by decide +kernel
+  rw [h]
+theorem p5_equity_diff : p5Equity ≠ adjEquity := by decide +kernel
+theorem p5_assets_diff : p5Assets ≠ assets := by decide +kernel
+theorem p5_column_diff : p5Assets ≠ liab + p5Equity + mino := by decide +kernel
+end Fenjiu
+</pre></details>
+</div></div>
+<script>
+(() => {
+ const root = document.getElementById('filings');
+ const tabs = [...root.querySelectorAll('[role=tab]')];
+ const choose = (tab, focus=false) => {
+  for (const t of tabs) {
+   const active = t === tab;
+   t.setAttribute('aria-selected',String(active));
+   t.tabIndex = active ? 0 : -1;
+   document.getElementById(t.getAttribute('aria-controls')).hidden = !active;
+  }
+  if(focus) tab.focus({preventScroll:true});
+ };
+ tabs.forEach((t,i) => {
+  t.addEventListener('click',()=>choose(t));
+  t.addEventListener('keydown',e=>{
+   const key = {ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
+   if(Number.isInteger(key)){e.preventDefault();choose(tabs[key],true)}
+  });
+ });
+ for (const link of root.querySelectorAll('a[download]')) {
+  const code=link.closest('details').querySelector('pre').textContent;
+  link.href=URL.createObjectURL(new Blob([code],{type:'text/plain;charset=utf-8'}));
+ }
+})();
+</script>
 <div class="pair">
 <div class="card"><div class="heading"><h2>研报案例</h2><a href="#reports">查看全部 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
 <p>跟着英伟达研报里的数字一步步算。</p>
@@ -646,6 +1429,7 @@ function show(){
  document.title=$(id).dataset.title+' ｜ Lean4Finance';menu(false);
  if(id==='comparison' && sub && $('case-'+sub)?.matches('#comparison tr')){const row=$('case-'+sub);requestAnimationFrame(()=>row.scrollIntoView({behavior:'instant',block:'center'}))}
  else if(id==='proofs'&&sub&&$(sub)?.matches('#proofs details')){const d=$(sub); d.open=true;requestAnimationFrame(()=>{d.scrollIntoView({behavior:'instant',block:'start'})})}
+ else if(id==='home' && sub==='filings') requestAnimationFrame(()=>$('filings').scrollIntoView({block:'start'}));
  else window.scrollTo({top:0,behavior:'instant'});
  requestAnimationFrame(progress)
 }
