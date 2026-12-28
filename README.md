@@ -4,9 +4,9 @@
 
 Lean4Finance 是一个用 Lean 4 核验金融研报和财务模型的开源项目。给出一条投资判断，你可以沿着它回到原文、检查计算，并区分哪些结论从前提必然成立，哪些还需要分析师提供证据。当前案例聚焦英文 NVIDIA 公司研究。
 
-[**项目主页**](https://tianyufan0504.github.io/Lean4Finance/) · [**交互对比**](https://tianyufan0504.github.io/Lean4Finance/compare.html) · [**实验报告**](research_v2/P0_11_13_RESULTS.md) · [**FinLean 1.6**](finlean-plugin-1.6/README.md) · [MIT](LICENSE)
+[**项目主页**](https://tianyufan0504.github.io/Lean4Finance/) · [**对照实验**](https://tianyufan0504.github.io/Lean4Finance/#comparison) · [**实验报告**](research_v2/P0_11_13_RESULTS.md) · [**FinLean 1.6**](finlean-plugin-1.6/README.md) · [MIT](LICENSE)
 
-[![Lean4Finance · 从研报原文到数学证明](docs/cover.svg)](https://tianyufan0504.github.io/Lean4Finance/compare.html)
+[![Lean4Finance · 从研报原文到数学证明](docs/cover.svg)](https://tianyufan0504.github.io/Lean4Finance/#comparison)
 
 [English overview](#english-overview) · [快速开始](#快速开始) · [三组对照](#三组对照) · [工作原理](#工作原理) · [安装插件](#安装插件) · [参与复核](#参与复核)
 
@@ -34,7 +34,7 @@ Lean4Finance 是一个用 Lean 4 核验金融研报和财务模型的开源项�
 
 ### 1. 阅读与交互
 
-直接访问[演示站](https://tianyufan0504.github.io/Lean4Finance/)，或下载仓库后用浏览器打开 [docs/index.html](docs/index.html) 和 [docs/compare.html](docs/compare.html)。案例、图表、对照数据和金融库检索可离线使用。查看发行方原件及 GitHub 文件需联网。
+直接访问[演示站](https://tianyufan0504.github.io/Lean4Finance/)，或下载仓库后用浏览器打开 [docs/index.html](docs/index.html)。所有内容均已整合到同一页面。案例、图表、对照数据和金融库检索可离线使用。查看发行方原件及 GitHub 文件需联网。
 
 ### 2. 复算 20 份报告的实验成绩
 
@@ -182,7 +182,7 @@ python finlean-plugin-1.6/install.py configure --host claude \
 
 Lean4Finance uses Claude Code to turn selected claims from equity research into Lean 4 propositions. A reviewer can trace a number to its source, inspect assumptions and replay a proof. The project currently studies English-language NVIDIA company reports.
 
-[Explore the case studies](https://tianyufan0504.github.io/Lean4Finance/) or [compare three workflows](https://tianyufan0504.github.io/Lean4Finance/compare.html). Run `python3 experiments/nvda20/replay.py` to recompute the published counts offline. The 20-report comparison found no increase in substantive findings from adding Lean. Its clearest contribution was rejecting false mathematical claims written by the model. Full plugin audits require a separately configured Linux verifier.
+[Explore the case studies](https://tianyufan0504.github.io/Lean4Finance/) or [compare three workflows](https://tianyufan0504.github.io/Lean4Finance/#comparison). Run `python3 experiments/nvda20/replay.py` to recompute the published counts offline. The 20-report comparison found no increase in substantive findings from adding Lean. Its clearest contribution was rejecting false mathematical claims written by the model. Full plugin audits require a separately configured Linux verifier.
 
 ## License
 
