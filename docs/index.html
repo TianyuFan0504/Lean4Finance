@@ -227,6 +227,33 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
  #home .chapter-block h3{font-size:19px}
 }
 
+/* FinLean usage guide */
+#review .guide-start{display:grid;grid-template-columns:1fr 1fr;gap:24px;border:1px solid var(--edge);background:var(--panel);padding:22px 25px;border-radius:16px}
+#review .guide-start>div+div{border-left:1px solid var(--edge);padding-left:24px}
+#review .guide-start p,#review .call p{font-size:15px;line-height:1.8;margin:5px 0 0}
+#review .guide-index{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--soft);border-radius:12px;padding:8px 12px;margin:20px 0 30px}
+#review .guide-index a{padding:6px 0;font-size:14px;font-weight:600;text-align:center}
+#review h2{font-size:25px;margin-top:42px;border-top:1px solid var(--edge);padding-top:24px}
+#review .guide-cmd{margin:17px 0;border:1px solid var(--edge);border-radius:13px;overflow:hidden;background:var(--panel)}
+#review .guide-cmd>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;font-weight:600;font-size:14px;flex-wrap:wrap}
+#review .guide-cmd pre{background:var(--soft);padding:16px 18px;margin:0;border-radius:0}
+#review .copy{padding:4px 13px;font-size:13px;font-weight:500}
+#review .guide-fields{margin:16px 0 21px}
+#review .guide-fields>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--edge)}
+#review dd{margin:0;color:var(--fg);font-size:15px;line-height:1.8}
+#review dt code{font-weight:650}
+#review #prompt{font-size:15px;line-height:1.85;word-break:normal;overflow-wrap:anywhere}
+@media(max-width:640px){
+ #review .guide-start,#review .guide-fields>div{grid-template-columns:1fr;gap:4px}
+ #review .guide-start{padding:17px;gap:12px}
+ #review .guide-start>div+div{border-left:0;border-top:1px solid var(--edge);padding:13px 0 0}
+ #review .guide-index{grid-template-columns:1fr 1fr;gap:3px;padding:9px 5px}
+ #review .guide-index a{font-size:13px}
+ #review h2{font-size:21px;margin-top:28px;padding-top:21px}
+ #review .guide-cmd pre{font-size:12px;padding:12px}
+ #review .guide-cmd>div{padding:9px 12px}
+ #review #prompt{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -235,7 +262,7 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 <div class="bar">
 <a class="brand" href="#home" aria-label="Lean4Finance 首页"><svg viewBox="0 0 32 34" aria-hidden="true"><path d="M4 8V27H29M11 23V13M18 23V8M25 23V3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M1 13L11 19L30 6" stroke="var(--bright)" stroke-width="2.7" fill="none"/><path d="M18 10l4 4-4 4-4-4z" fill="#d6a54b"/></svg><span>LEAN<span>4</span>FINANCE</span></a>
 <nav id="nav" aria-label="主要导航">
-<a href="#home">研究动机</a><a href="#home/method">核验方法</a><a href="#home/experiments">实验结果</a><a href="#reports">研报案例</a><a href="#research">研究资料</a><a href="#library">金融库</a><a href="#review">复核指南</a>
+<a href="#home">研究动机</a><a href="#home/method">核验方法</a><a href="#home/experiments">实验结果</a><a href="#reports">研报案例</a><a href="#research">研究资料</a><a href="#library">金融库</a><a href="#review">使用指南</a>
 </nav>
 <div class="actions"><button class="mode" id="theme" type="button" aria-label="切换阅读主题"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3A9.5 9.5 0 1 0 21 14Z"/></svg><span>夜间</span></button>
 <a href="https://github.com/TianyuFan0504/Lean4Finance" class="primary smallbtn" target="_blank" rel="noopener" aria-label="GitHub 项目仓库" title="访问 GitHub 仓库"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 22v-4.2c-3 .9-3.7-.9-4.6-2.2M15 22v-3.9c0-1.1-.4-1.8-1-2.3 3.5-.4 6.4-1.8 6.4-6a5 5 0 0 0-1.5-3.7c.3-1 .3-2.3-.2-3.6-1.6-.1-3.2.9-4.3 1.6a15 15 0 0 0-5 0C8.3 3.4 6.7 2.4 5.2 2.5c-.5 1.3-.5 2.6-.2 3.6a5 5 0 0 0-1.5 3.7c0 4.2 2.8 5.6 6.4 6-.6.5-.9 1.1-.9 2.3"/></svg><span>GitHub</span></a>
@@ -1058,7 +1085,7 @@ end Fenjiu
 <a href="#comparison/study">20 份研报的 Lean 核验记录 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div></div>
 </div>
 <div class="section card"><div class="heading"><h2 style="margin:0">共享金融库</h2><a href="#library">检索金融库 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div><div class="stats"><div><b>39</b><span>Lean 模块</span></div><div><b>292</b><span>可复用定理</span></div><div><b>718</b><span>公开声明总数</span></div></div><div class="small">FinLean 1.6 版本快照。声明包括定义、结构、归纳类型和定理。数量反映代码规模，不能用来衡量核实了多少条研报观点。</div></div>
-<div class="section"><h2>用 FinLean 核验自己的报告</h2><p>在 Claude Code 中附上英文研报或 Excel 模型，使用复核提示词检查其中一条关键论证。</p><a class="inline" style="margin-top:16px" href="#review">查看复核提示词 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
+<div class="section"><h2>用 FinLean 核验自己的报告</h2><p>从安装 Claude Code 插件、连接验证端，到核验第一份研报或 Excel 模型，按步骤查看命令和示例。</p><a class="inline" style="margin-top:16px" href="#review">打开使用指南 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
 </section>
 <section id="reports" class="read" data-title="研报案例" hidden>
 <h1>研报案例</h1><p class="intro">同一家公司，三个不同的问题。我们保留研报发布时的数字，逐项说明证据可以支持到哪一步。</p>
@@ -1133,7 +1160,7 @@ end Fenjiu
 </section>
 <section id="research" class="read" data-title="研究资料" hidden>
 <h1>研究资料</h1><p class="intro">从报告里的自然语言到数学证明，最容易出错的地方在中间。这里可以追溯我们选用了哪些关系、如何检查，以及哪些问题还没有答案。</p>
-<div class="links"><a href="#comparison/study">20 份研报的核验记录 →</a><a href="#lean">认识 Lean　·　检查 AI 给出的理由 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#proofs">证明索引　·　从报告回到定理和回执 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#results">项目实测　·　12 组冲突的复核 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#library">金融库　·　检索 39 个模块中的 718 条声明 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#review">复核指南　·　同一条结论如何复查 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
+<div class="links"><a href="#comparison/study">20 份研报的核验记录 →</a><a href="#lean">认识 Lean　·　检查 AI 给出的理由 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#proofs">证明索引　·　从报告回到定理和回执 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#results">项目实测　·　12 组冲突的复核 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#library">金融库　·　检索 39 个模块中的 718 条声明 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#review">使用指南　·　安装和使用 FinLean 插件 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
 <h2>一条论证怎样进入 Lean？</h2>
 <h3>一、定位原文</h3><p>从英文公司研报或财务模型取出待查观点，保留页码、单元格、期间与单位。标记哪些是分析师的预测，哪些来自已经公布的财报。</p>
 <h3>二、明确前提</h3><p>让 Claude Code 根据证据写出变量、关系和待检验命题。遇到多个合理解释就分别列出。检验目标价时，不能先把它当输入倒推盈利，再声称盈利证实了目标价。</p>
@@ -1636,12 +1663,89 @@ end Bounds
 <div class="pager"><button id="prev">上一页</button><span id="pg" class="small"></span><button id="next">下一页</button></div>
 <p class="small">此处展示本地版本快照，含 316 条定义、68 个结构、42 个归纳类型和 292 条定理。应用到新研报前，应检查变量是否同一口径。源码片段依赖原模块的导入和命名空间。</p>
 </section>
-<section id="review" class="read" data-title="复核指南" hidden>
-<div class="proofline" style="flex-wrap:wrap"><h1 style="margin:0">交给 Claude Code 试一次</h1><button class="copy" data-copy="prompt">复制提示词</button></div>
-<p>在已安装 FinLean 且配置好验证环境的 Claude Code 中，附上有权使用的英文研报或 Excel 模型，粘贴下面的要求。</p>
-<pre id="prompt">请用 FinLean 核验我提供的原件。只使用原件中的真实资料，不补造业务情景。选取一条影响投资判断的关键论证，保留原句、页码或单元格，区分事实、预测、定义、待证结论和额外解释。先检查前提能否同时成立，再让 Lean 检查在这些前提下能推出什么。分别记录舍入、期间或口径变化是否改变结论。输出可复核的证明与未解决事项，说明局部差异是否影响最终估值。不要新增目标价或投资建议。</pre>
-<p class="small">这里是项目介绍和案例阅读页。实际核验需另行配置 Claude Code 与 Lean 环境。打开本页不会上传文件或启动验证服务。</p>
-<div class="navrow"><a href="#proofs">查阅已有证明 →</a><a target="_blank" rel="noopener" href="https://github.com/TianyuFan0504/Lean4Finance">项目仓库 ↗</a></div>
+<section id="review" class="read" data-title="使用指南" hidden>
+<div class="eyebrow">FINLEAN 1.6　/　CLAUDE CODE</div>
+<h1>使用指南</h1>
+<p class="intro">在 Claude Code 中指定一份英文研报或 Excel 模型，FinLean 会提取证据、生成 Lean 代码并核验推导。你可以在本机工作台查看原文、证明和未解决的问题。</p>
+<div class="guide-start">
+<div><strong>本机准备</strong><p>macOS、Claude Code、Python 3.12。先在终端运行 <code>claude</code>，确认能正常使用。</p></div>
+<div><strong>完整核验需要验证端</strong><p>使用已部署的 Linux 验证端和 SSH 连接。安装包不含公共算力、服务端环境或登录凭证。</p></div>
+</div>
+<p class="small">没有验证端？可先<a href="#comparison/work">在本地运行一份独立的 Lean 证明</a>，只需 Lean 4.36.0 和示例文件。</p>
+<div class="guide-index" role="group" aria-label="使用指南目录">
+<a href="#review/install">01　安装插件</a><a href="#review/connect">02　连接验证端</a><a href="#review/run">03　首次核验</a><a href="#review/output">04　查看结果</a>
+</div>
+
+<h2 id="install">01　安装插件</h2>
+<p>下载 <a href="https://raw.githubusercontent.com/TianyuFan0504/Lean4Finance/main/releases/FinLean-Shared-1.6.zip">FinLean 1.6 安装包 ↓</a> 和<a href="https://raw.githubusercontent.com/TianyuFan0504/Lean4Finance/main/releases/FinLean-Shared-1.6.zip.sha256">校验文件</a>。把两个文件放在同一目录，在该目录打开终端。已克隆仓库的读者可直接进入仓库根目录，从创建虚拟环境开始。</p>
+<div class="guide-cmd"><div>校验并解压<button class="copy" data-copy="guideZip">复制命令</button></div>
+<pre id="guideZip">shasum -a 256 -c FinLean-Shared-1.6.zip.sha256 &amp;&amp; \
+  unzip FinLean-Shared-1.6.zip -d FinLean-1.6 &amp;&amp; \
+  cd FinLean-1.6</pre></div>
+<p>确认校验结果为 <code>OK</code>。在包含 <code>finlean-plugin-1.6</code> 和 <code>artifacts</code> 的根目录中继续执行。</p>
+<div class="guide-cmd"><div>创建虚拟环境并安装<button class="copy" data-copy="guideInstall">复制命令</button></div>
+<pre id="guideInstall">python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install pymupdf openpyxl lxml
+python finlean-plugin-1.6/install.py install --host claude
+~/.local/bin/finlean --version</pre></div>
+<p>最后一行应输出 <code>1.6.0</code>。安装器会向当前用户的 Claude Code 注册插件。请保留安装目录和 <code>.venv</code>，后续运行仍会使用它们。</p>
+
+<h2 id="connect">02　连接验证端</h2>
+<p>已有有效配置时，安装器会自动检查连接并构建金融库，可跳到<a href="#review/run">首次核验</a>。首次配置时，请向验证端维护者确认以下三项，运行配置命令时按提示逐项输入。请保持虚拟环境已激活。</p>
+<dl class="guide-fields">
+<div><dt><code>FINLEAN_SSH_HOST</code></dt><dd>本机已有的 SSH 别名，需能通过已确认主机身份的非交互式连接访问服务器。</dd></div>
+<div><dt><code>FINLEAN_PROJECT</code></dt><dd>服务器上的项目根目录绝对路径，包含 <code>research_pipeline</code>。</dd></div>
+<div><dt><code>FINLEAN_ENV</code></dt><dd>服务器上的运行环境绝对路径，包含 <code>env.sh</code> 和 <code>pipeline-venv</code>。</dd></div>
+</dl>
+<div class="guide-cmd"><div>写入连接配置<button class="copy" data-copy="guideConfig">复制命令</button></div>
+<pre id="guideConfig">(
+printf 'SSH 别名 > '
+read -r FINLEAN_SSH_HOST
+printf '远端项目绝对路径 > '
+read -r FINLEAN_PROJECT
+printf '远端环境绝对路径 > '
+read -r FINLEAN_ENV
+python finlean-plugin-1.6/install.py configure --host claude \
+  --alias "${FINLEAN_SSH_HOST}" \
+  --project "${FINLEAN_PROJECT}" \
+  --env "${FINLEAN_ENV}"
+)</pre></div>
+<div class="guide-cmd"><div>检查连接并构建金融库<button class="copy" data-copy="guideDoctor">复制命令</button></div>
+<pre id="guideDoctor">~/.local/bin/finlean doctor --json &amp;&amp; \
+  ~/.local/bin/finlean library build &amp;&amp; \
+  ~/.local/bin/finlean library stats</pre></div>
+<p>看到金融库的版本、模块和声明数量后即可开始。<code>configure</code> 只保存连接参数。自行部署还需 Lean 4.36.0、匹配的 Mathlib 缓存、隔离运行账户、Landlock 和 libseccomp。<a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/artifacts/full/native_runner.py">查看验证端代码 ↗</a></p>
+
+<h2 id="run">03　用 Claude Code 核验一份报告</h2>
+<p>重启 Claude Code，在输入框键入 <code>/finlean:global</code>，接着写出文件的绝对路径和要核验的问题。支持 PDF、HTML、XLSX，单个文件不超过 24 MiB。将下面的路径替换为你自己的文件。</p>
+<div class="call"><strong>提交前确认资料权限</strong><p>Claude Code 配置的模型服务会收到原文或选段。验证端会收到 Lean 源码，其中可能包含原文引句和财务数字。</p></div>
+<div class="guide-cmd"><div>Claude Code 输入示例<button class="copy" data-copy="prompt">复制提示词</button></div>
+<pre id="prompt">/finlean:global "/绝对路径/report.pdf"
+请核验这份研报中的一条关键投资论证。列出原句、页码或单元格，区分原文事实、预测和额外假设。检查前提能否同时成立，以及它们能否推出结论。说明舍入、期间和口径对结果的影响，给出 Lean 文件、核验状态和待确认的问题。不要新增目标价或投资建议。</pre></div>
+<p>已有完整的 Lean 代码时，可以用 <code>/finlean:audit</code> 同时指定原件和 <code>.lean</code> 文件，请插件直接检查现有证明。</p>
+<details><summary>也可以直接在终端运行</summary>
+<p>按任务选择一行。第一行核验研报，第二行核验工作簿，第三行检查你已有的 Lean 文件。</p>
+<pre>~/.local/bin/finlean global "/绝对路径/report.pdf"
+~/.local/bin/finlean global "/绝对路径/model.xlsx"
+~/.local/bin/finlean audit "/绝对路径/report.pdf" --lean "/绝对路径/Audit.lean"</pre>
+<p>添加 <code>--stdlib</code> 可跳过共享库检索，仍需连接验证端。</p></details>
+
+<h2 id="output">04　查看核验结果</h2>
+<p>任务完成后，按返回的路径查看 <code>Audit.lean</code> 和 <code>native.json</code>。要同时阅读原文和证明，在终端启动本机工作台。</p>
+<div class="guide-cmd"><div>启动工作台<button class="copy" data-copy="guideServe">复制命令</button></div>
+<pre id="guideServe">~/.local/bin/finlean global --serve</pre></div>
+<p>保持终端运行，打开<a href="http://127.0.0.1:8787/native.html" target="_blank" rel="noopener">本机工作台 ↗</a>，或打开任务返回的 <code>url</code> 直达本次结果。使用完后在终端按 <code>Control + C</code> 停止服务。</p>
+<dl class="guide-fields">
+<div><dt><code>checked</code></dt><dd>提交的证明通过检查。仍需核对原文取数、假设和证明范围。</dd></div>
+<div><dt><code>partial</code></dt><dd>仍有目标没有证明，查看未解决事项。</dd></div>
+<div><dt><code>compiled</code></dt><dd>源码可编译，但未检测到已证明的定理。</dd></div>
+<div><dt><code>failed</code></dt><dd>编译或可信性检查未通过。先查看诊断记录，不能仅凭失败判定报告有错。</dd></div>
+</dl>
+<details><summary>找不到插件命令或无法连接？</summary>
+<p>若 <code>/finlean:global</code> 没有出现，重启 Claude Code，并在终端用 <code>claude plugin list</code> 查看是否有 <code>finlean@finlean-local</code>。如果客户端能显示版本但核验失败，运行 <code>~/.local/bin/finlean doctor --json</code>，检查 SSH 别名和两个远端目录。</p>
+</details>
+<div class="navrow"><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/finlean-plugin-1.6/README.md">插件与金融库扩展文档 ↗</a><a href="#proofs">查阅已有证明 →</a></div>
 </section>
 </main>
 <footer><div class="footer"><span>Lean4Finance　·　仅用于研报与模型核验，不提供投资建议。</span><div class="side"><a href="#comparison/study">核验记录</a><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/LICENSE">MIT</a><a href="#research">研究资料</a><a href="#library">金融库</a></div></div></footer>
@@ -1668,6 +1772,7 @@ function show(){
    requestAnimationFrame(()=>$('case-'+sub).scrollIntoView({block:'center'}))
  }
  else if(id==='proofs'&&sub&&$(sub)?.matches('#proofs details')){const d=$(sub); d.open=true;requestAnimationFrame(()=>{d.scrollIntoView({behavior:'instant',block:'start'})})}
+ else if(id==='review' && ['install','connect','run','output'].includes(sub)) requestAnimationFrame(()=>$(sub).scrollIntoView({block:'start'}));
  else if(id==='home' && ['method','experiments','filings'].includes(sub)) requestAnimationFrame(()=>$(sub).scrollIntoView({block:'start'}));
  else window.scrollTo({top:0,behavior:'instant'});
  requestAnimationFrame(progress)
