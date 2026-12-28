@@ -4,11 +4,11 @@
 
 Lean4Finance 是一个用 Lean 4 核验金融研报和财务模型的开源项目。给出一条投资判断，你可以沿着它回到原文、检查计算，并区分哪些结论从前提必然成立，哪些还需要分析师提供证据。当前案例聚焦英文 NVIDIA 公司研究。
 
-[**项目主页**](https://tianyufan0504.github.io/Lean4Finance/) · [**对照实验**](https://tianyufan0504.github.io/Lean4Finance/#comparison) · [**实验报告**](research_v2/P0_11_13_RESULTS.md) · [**FinLean 1.6**](finlean-plugin-1.6/README.md) · [MIT](LICENSE)
+[**项目主页**](https://tianyufan0504.github.io/Lean4Finance/) · [**核验实例**](https://tianyufan0504.github.io/Lean4Finance/#comparison) · [**实验报告**](research_v2/P0_11_13_RESULTS.md) · [**FinLean 1.6**](finlean-plugin-1.6/README.md) · [MIT](LICENSE)
 
 [![Lean4Finance · 从研报原文到数学证明](docs/cover.svg)](https://tianyufan0504.github.io/Lean4Finance/#comparison)
 
-[English overview](#english-overview) · [快速开始](#快速开始) · [三组对照](#三组对照) · [工作原理](#工作原理) · [安装插件](#安装插件) · [参与复核](#参与复核)
+[English overview](#english-overview) · [快速开始](#快速开始) · [核验记录](#核验记录) · [工作原理](#工作原理) · [安装插件](#安装插件) · [参与复核](#参与复核)
 
 ## 22.1 亿美元，怎么会占 300.4 亿的 9.3%？
 
@@ -22,7 +22,7 @@ Lean4Finance 是一个用 Lean 4 核验金融研报和财务模型的开源项�
 
 **差额能用四舍五入解释吗？** 假设金额和百分比分别允许最后一位的半个单位误差，且两端都算在内。把费用取到最高、收入取到最低，费用率仍低于 7.375%。而要显示成 9.3%，至少需要 9.25%。
 
-[六条 Lean 定理](experiments/nvda20/supplement/Zacks.lean)检查了有理数区间和官方点值。[公司公告的非 GAAP 表](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025/)提供了判断错误归属的依据。三组都发现了这处差异，区间证明是事后追加的同题复核。它不能单独否定报告的目标价或评级。
+[六条 Lean 定理](experiments/nvda20/supplement/Zacks.lean)检查了有理数区间和官方点值。[公司公告的非 GAAP 表](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025/)提供了判断错误归属的依据。区间证明是针对这一问题补充的核验。它不能单独否定报告的目标价或评级。
 
 其他案例也可以直接在浏览器里复核。
 
@@ -36,19 +36,7 @@ Lean4Finance 是一个用 Lean 4 核验金融研报和财务模型的开源项�
 
 直接访问[演示站](https://tianyufan0504.github.io/Lean4Finance/)，或下载仓库后用浏览器打开 [docs/index.html](docs/index.html)。所有内容均已整合到同一页面。案例、图表、对照数据和金融库检索可离线使用。查看发行方原件及 GitHub 文件需联网。
 
-### 2. 复算 20 份报告的实验成绩
-
-只需 Git 和 Python 3.10 以上版本的标准库。
-
-```sh
-git clone https://github.com/TianyuFan0504/Lean4Finance.git
-cd Lean4Finance
-python3 experiments/nvda20/replay.py
-```
-
-程序从 [496 条匿名评审标签](experiments/nvda20/labels.csv)重新计算组内去重、逐份配对和主要指标，核对 Lean 文件哈希。预期实质发现数依次为 **76、73、66**。此步骤不会请求模型、上传材料、执行模型生成的代码或重新评判语义。
-
-### 3. 自己检查一份证明
+### 2. 自己检查一份证明
 
 安装 [elan](https://github.com/leanprover/elan) 和固定版本的 Lean 后，在仓库根目录运行以下命令。两个示例只依赖 Lean 标准库，不需要插件、Mathlib 或远程服务器。
 
@@ -60,7 +48,7 @@ lean experiments/nvda20/proofs/hf-c2.lean
 
 要看失败是什么样子，可直接阅读[被拒绝的 Zacks 程序](experiments/nvda20/diagnostics/z5-c2.lean.txt)和[诊断记录](experiments/nvda20/runs.json)。它把每股收益分别放大 1,000 倍和 100 倍，要求证明 `7390 < 792`。Lean 拒绝了这条命题。回到原表才能识别单位混用。
 
-### 4. 构建共享金融库
+### 3. 构建共享金融库
 
 完整项目使用 [Lean 4.36.0](lean-toolchain) 和 [Mathlib v4.36.0](lakefile.toml)。首次构建需要下载依赖和编译缓存。
 
@@ -72,30 +60,13 @@ lake build
 
 [共享库目录](https://tianyufan0504.github.io/Lean4Finance/#library)包含 39 个模块、718 条公开声明，其中有 292 条定理。可搜索 EPS、增长、现金流、会计口径和估值。这个数字统计的是可复用的代码，与实验中生成的定理数分开。
 
-## 三组对照
+## 核验记录
 
-**直接用 Claude Code 检查研报，加入 Lean 多得到了什么？**
+[20 份英文研报的原文与 Lean 文件](https://tianyufan0504.github.io/Lean4Finance/#comparison/rows)可以逐份查阅。18 份文件通过检查，2 份未通过。通过的文件中包含 341 条定理，覆盖具体计算、辅助引理和条件推导。
 
-我们在 20 份此前未处理过的英文英伟达公司研报上，用 Claude Code 当时的默认模型 MiniMax-M4 运行了 60 个独立任务。三组得到相同的逐页文本，自主选择问题，各有一轮程序执行反馈和一次修复机会。
+核验时，先确认财务指标、单位和期间，再看定理的前提与结论。证明通过并不保证研报里的全部判断成立。遇到被判假的命题，还应检查提取的数据与模型定义。
 
-| 指标 | A · 直接检查与 Python | B · 数学建模与 Python | C · 数学建模与 Lean |
-|---|---:|---:|---:|
-| 首轮程序通过 | 18 / 20 | 18 / 20 | 12 / 20 |
-| 最终程序通过 | 20 / 20 | 20 / 20 | 18 / 20 |
-| 提交候选 | 184 | 171 | 141 |
-| 盲评接受的实质发现 | 76 | 73 | 66 |
-| 触及独立重点的报告 | 18 / 20 | 20 / 20 | 20 / 20 |
-| 单份中位有效耗时 | 167 秒 | 225 秒 | 268 秒 |
-
-实质发现包含错误候选、条件冲突、关键假设、具体推导缺口和口径歧义。按每份报告内的经济问题去重。相同问题可以被多组发现。耗时不含排队、休眠、传输重试和后续审阅。
-
-- **发现能力**。C 与 B 逐份对照，3 份发现更多、7 份持平、10 份更少。未观察到加入 Lean 后能发现更多实质问题。
-- **证明价值**。首轮有 5 份出现内核直接否定 AI 所写数学命题的诊断。18 份通过检查的文件共有 341 条公开定理，含辅助引理。文件通过不等于整份研报已获证明。
-- **独有发现**。C 有 10 项初步独有的实质发现。事后再核对其他组的代码和实际证明范围，没有一项同时满足“对照未发现”和“证明覆盖范围实质扩大”。
-
-7 个来源中，晨星与 Zacks 共占 15 份。每份每种方法只运行一次。评审由同一模型的独立会话完成，尚无外部金融专家裁决。选题、口径和生成波动均会影响差异。本实验未评测股价走势或投资收益。
-
-[实验设计](research_v2/P0_11_13.md) · [来源和版本](experiments/nvda20/manifest.csv) · [公开数据说明](experiments/nvda20/README.md) · [逐份结果](https://tianyufan0504.github.io/Lean4Finance/#comparison) · [完整报告](research_v2/P0_11_13_RESULTS.md)
+[来源和版本](experiments/nvda20/manifest.csv) · [核验源码](experiments/nvda20/proofs/) · [历史实验记录与复现说明](experiments/nvda20/README.md)
 
 ## 工作原理
 
@@ -106,7 +77,7 @@ lake build
 | 核验 | 默认原生工作流冻结可编译规格，随后追加证明，保存失败与诊断 | 已证、已证否定、仅实例、未解决等结果 |
 | 复核 | 另一个会话对照原文和实际证明，检查单位、时间、舍入及结论范围 | 语义审阅、证据与可复查源码 |
 
-上表描述插件默认流程。NVDA-20 的 C 组独立编写标准库 Lean 程序，允许一次修复，未强制冻结每条原命题。实验保留了修复时改题的风险。
+上表描述插件默认流程。NVDA-20 实验使用 Lean 标准库编写核验程序，允许一次修复，未强制冻结每条原命题。实验保留了修复时改题的风险。
 
 **Lean 能检查给定假设是否足以推出写下的命题。** 数字是否来自正确行、两个 EPS 是否使用同一个预测窗口、客户是否会兑现订单，都需要原文或外部证据。没有找到证明也不能据此认定结论为假。
 
@@ -182,7 +153,7 @@ python finlean-plugin-1.6/install.py configure --host claude \
 
 Lean4Finance uses Claude Code to turn selected claims from equity research into Lean 4 propositions. A reviewer can trace a number to its source, inspect assumptions and replay a proof. The project currently studies English-language NVIDIA company reports.
 
-[Explore the case studies](https://tianyufan0504.github.io/Lean4Finance/) or [compare three workflows](https://tianyufan0504.github.io/Lean4Finance/#comparison). Run `python3 experiments/nvda20/replay.py` to recompute the published counts offline. The 20-report comparison found no increase in substantive findings from adding Lean. Its clearest contribution was rejecting false mathematical claims written by the model. Full plugin audits require a separately configured Linux verifier.
+[Explore the case studies](https://tianyufan0504.github.io/Lean4Finance/) or [inspect the Lean files for 20 reports](https://tianyufan0504.github.io/Lean4Finance/#comparison/rows). Run `lean experiments/nvda20/supplement/Zacks.lean` with Lean 4.36.0 to check the rounding proof locally. Full plugin audits require a separately configured Linux verifier.
 
 ## License
 

@@ -119,8 +119,8 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 @media(max-width:570px){#filings{padding:17px 13px 10px;border-radius:16px}#filings .ft{margin:15px 0;gap:4px}#filings .ft button{padding:9px 0;border-radius:8px}#filings .ft b{font-size:clamp(11px,3.2vw,15px);letter-spacing:-.03em;white-space:nowrap}#filings .ft span{font-size:11px}#filings p{font-size:14px}#filings .fg{padding-top:0}#filings :is(th,td){padding:9px 3px;font-size:clamp(11px,3.28vw,14px)}#filings .fmeta,#filings caption{font-size:12px}#filings .frefs span{width:100%}#filings h2{font-size:21px}}
 @media(max-width:370px){#filings .ft b{font-size:10px}#filings .ft span{font-size:10px}#filings .ft button{letter-spacing:-.04em}#filings .ft{gap:2px}#filings h2{font-size:19px}}
 
-/* Interactive comparison */
-#comparison .trial-hero{display:grid;grid-template-columns:1fr 1.03fr;gap:7%;align-items:center;margin:12px 0 0}#comparison .trial-links{margin-top:23px;gap:20px;font-weight:600;font-size:15px}#comparison .board,#comparison .box,#comparison details{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}#comparison .board{position:relative;padding:27px 30px 25px}#comparison .board:before{content:'';position:absolute;z-index:-1;inset:-26px;background-image:radial-gradient(var(--line) 1px,transparent 1.3px);background-size:13px 13px;mask-image:linear-gradient(95deg,transparent,#000)}#comparison .board .topline{font:600 12px/1.5 Georgia,serif;color:var(--muted);letter-spacing:.13em}#comparison .tally{display:grid;grid-template-columns:1fr 1fr;margin:22px 0 14px;gap:16px}#comparison .tally>div+div{padding-left:20px;border-left:1px solid var(--line)}#comparison .value{display:block;font:600 clamp(34px,3.6vw,53px)/1.36 Georgia,serif;color:var(--blue)}#comparison .gold{color:var(--gold)}#comparison .teal{color:var(--cyan)}#comparison .big{color:var(--ink);font-size:18px}#comparison .plot{margin:20px 2px 14px}#comparison .trial-axis{width:100%;position:relative;height:43px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 20%)}#comparison .block{position:absolute;height:18px;top:12px;border-radius:3px;background:var(--blue);min-width:2px}#comparison .reported{left:90%;width:4%;background:var(--gold)}#comparison #implied{left:13.55%;width:1.45%}#comparison .ticks{display:flex;justify-content:space-between;color:var(--muted);font:13px/2 var(--sans)}#comparison .trial-axis .gap{position:absolute;top:20px;left:18%;width:70%;height:1px;border-top:1px dashed var(--muted)}#comparison .legend{display:flex;gap:18px;font-size:13px;color:var(--muted)}#comparison .dot{width:9px;height:9px;border-radius:2px;background:var(--blue);display:inline-block;margin-right:6px}#comparison .dot.g{background:var(--gold)}#comparison #status{font-weight:600;font-size:15px;display:block;margin-top:12px;color:var(--blue)}#comparison .board .small{font-size:13px}#comparison .strip{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 0;border-block:1px solid var(--line);margin:44px 0 0}#comparison .strip div{text-align:center;color:var(--muted);font-size:14px}#comparison .strip div+div{border-left:1px solid var(--line)}#comparison .strip b{color:var(--ink);font:600 27px Georgia;margin-right:10px}#comparison .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}#comparison .box{padding:25px 28px}#comparison .box p{margin-top:10px}#comparison .box ul{margin:14px 0 0;padding-left:18px;color:var(--body)}#comparison .num{font:italic 21px Georgia;color:var(--gold);margin-right:10px}#comparison .switch{margin:16px 0;gap:6px}#comparison .switch button,#comparison .pill,#comparison select{font-size:14px;font-weight:550;padding:6px 14px;border-radius:23px;border:1px solid var(--line);background:var(--surface);color:var(--body)}#comparison .switch button[aria-pressed="true"],#comparison .pill:hover{background:var(--blue);border-color:var(--blue);color:var(--surface)}#comparison select{max-width:100%;padding:8px 15px}#comparison dl{margin:16px 0}#comparison dt{color:var(--muted);font-size:14px}#comparison dd{margin:0;font:600 20px Georgia,var(--serif)}#comparison dl .row{padding:11px 0;gap:9px;border-block-end:1px solid var(--line)}#comparison .math{font:600 22px/1.5 Georgia,var(--serif);color:var(--blue);margin:10px 0;overflow-wrap:anywhere}#comparison .call{border-left:3px solid var(--blue);padding:10px 18px;margin:20px 0;background:var(--soft)}#comparison .trial-bars{display:grid;gap:23px;margin:23px 0}#comparison .trial-bar{display:grid;grid-template-columns:205px 1fr 68px;gap:14px;align-items:center;font-size:15px}#comparison .track{background:var(--soft);height:18px;border-radius:4px;overflow:hidden}#comparison .fill{height:100%;transition:width .32s;border-radius:4px;background:var(--blue)}#comparison .trial-bar:nth-child(2) .fill{background:var(--cyan)}#comparison .trial-bar:nth-child(3) .fill{background:var(--gold)}#comparison .trial-bar b{text-align:right;font:600 22px Georgia}#comparison .chartNote{padding-top:15px;border-top:1px solid var(--line)}#comparison .tbl{overflow:auto;margin:18px 0 0;border-radius:13px;border:1px solid var(--line)}#comparison .factrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:20px 0}#comparison .factrow .box{padding:19px 22px}#comparison .factrow p{font-size:15px}#comparison .factrow b{font-size:34px}#comparison #work{background:#142e58;color:#fff;border-radius:23px;padding:36px 40px;display:grid;grid-template-columns:1fr .86fr;gap:32px;align-items:center}#comparison #work p,#comparison #work a{color:#d8e8ff}#comparison #work h2{font-size:29px}#comparison #work pre{background:#0b2143;color:#d2edff;font-size:14px;margin:0 0 10px}#comparison #work .pill{background:#fff;color:#1a498b;font-size:14px}
+/* Interactive Lean examples. Keep legacy comparison links valid. */
+#comparison .trial-hero{display:grid;grid-template-columns:1fr 1.03fr;gap:7%;align-items:center;margin:12px 0 0}#comparison .trial-links{margin-top:23px;gap:20px;font-weight:600;font-size:15px}#comparison .board,#comparison .box,#comparison details{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}#comparison .board{position:relative;padding:27px 30px 25px}#comparison .board:before{content:'';position:absolute;z-index:-1;inset:-26px;background-image:radial-gradient(var(--line) 1px,transparent 1.3px);background-size:13px 13px;mask-image:linear-gradient(95deg,transparent,#000)}#comparison .board .topline{font:600 12px/1.5 Georgia,serif;color:var(--muted);letter-spacing:.13em}#comparison .tally{display:grid;grid-template-columns:1fr 1fr;margin:22px 0 14px;gap:16px}#comparison .tally>div+div{padding-left:20px;border-left:1px solid var(--line)}#comparison .value{display:block;font:600 clamp(34px,3.6vw,53px)/1.36 Georgia,serif;color:var(--blue)}#comparison .gold{color:var(--gold)}#comparison .teal{color:var(--cyan)}#comparison .big{color:var(--ink);font-size:18px}#comparison .plot{margin:20px 2px 14px}#comparison .trial-axis{width:100%;position:relative;height:43px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 20%)}#comparison .block{position:absolute;height:18px;top:12px;border-radius:3px;background:var(--blue);min-width:2px}#comparison .reported{left:90%;width:4%;background:var(--gold)}#comparison #implied{left:13.55%;width:1.45%}#comparison .ticks{display:flex;justify-content:space-between;color:var(--muted);font:13px/2 var(--sans)}#comparison .trial-axis .gap{position:absolute;top:20px;left:18%;width:70%;height:1px;border-top:1px dashed var(--muted)}#comparison .legend{display:flex;gap:18px;font-size:13px;color:var(--muted)}#comparison .dot{width:9px;height:9px;border-radius:2px;background:var(--blue);display:inline-block;margin-right:6px}#comparison .dot.g{background:var(--gold)}#comparison #status{font-weight:600;font-size:15px;display:block;margin-top:12px;color:var(--blue)}#comparison .board .small{font-size:13px}#comparison .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}#comparison .box{padding:25px 28px}#comparison .box p{margin-top:10px}#comparison .box ul{margin:14px 0 0;padding-left:18px;color:var(--body)}#comparison .num{font:italic 21px Georgia;color:var(--gold);margin-right:10px}#comparison .switch{margin:16px 0;gap:6px}#comparison .switch button,#comparison .pill,#comparison select{font-size:14px;font-weight:550;padding:6px 14px;border-radius:23px;border:1px solid var(--line);background:var(--surface);color:var(--body)}#comparison .switch button[aria-pressed="true"],#comparison .pill:hover{background:var(--blue);border-color:var(--blue);color:var(--surface)}#comparison select{max-width:100%;padding:8px 15px}#comparison dl{margin:16px 0}#comparison dt{color:var(--muted);font-size:14px}#comparison dd{margin:0;font:600 20px Georgia,var(--serif)}#comparison dl .row{padding:11px 0;gap:9px;border-block-end:1px solid var(--line)}#comparison .math{font:600 22px/1.5 Georgia,var(--serif);color:var(--blue);margin:10px 0;overflow-wrap:anywhere}#comparison .call{border-left:3px solid var(--blue);padding:10px 18px;margin:20px 0;background:var(--soft)}#comparison .tbl{overflow:auto;margin:18px 0 0;border-radius:13px;border:1px solid var(--line)}#comparison .factrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:20px 0}#comparison .factrow .box{padding:19px 22px}#comparison .factrow p{font-size:15px}#comparison .factrow b{font-size:34px}#comparison #work{background:#142e58;color:#fff;border-radius:23px;padding:36px 40px;display:grid;grid-template-columns:1fr .86fr;gap:32px;align-items:center}#comparison #work p,#comparison #work a{color:#d8e8ff}#comparison #work h2{font-size:29px}#comparison #work pre{background:#0b2143;color:#d2edff;font-size:14px;margin:0 0 10px}#comparison #work .pill{background:#fff;color:#1a498b;font-size:14px}
 #comparison{--body:var(--fg);--line:var(--edge);--surface:var(--panel);--cyan:#087889;max-width:1050px}
 [data-theme=dark] #comparison{--cyan:#68dbe1}
 #comparison :is(.row,.trial-links,.jump){display:flex;align-items:center;gap:12px 17px;flex-wrap:wrap}
@@ -132,10 +132,10 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 #comparison .btn{color:white;background:#1954bd;padding:10px 18px;border-radius:24px;text-decoration:none}
 #comparison .trial-axis{display:block;text-align:left}
 #comparison .board figcaption,#comparison .small{font:14px/1.75 var(--sans);color:var(--muted)}
-#comparison .trial-bars{height:auto;overflow:visible}
-#comparison .trial-bar{max-width:none;margin:0;padding:0;height:auto}
-#comparison .trial-bar span{display:block;color:var(--fg);background:none;font:15px/1.65 var(--sans)}
-#comparison .jump{padding-top:18px;justify-content:center;font-size:14px;font-weight:600;gap:8px 24px}
+
+
+
+#comparison .jump{margin-top:34px;border-top:1px solid var(--edge);padding-top:18px;justify-content:center;font-size:14px;font-weight:600;gap:8px 24px}
 #comparison section{margin:52px 0}
 #comparison h2{margin:5px 0 10px;font-size:clamp(23px,2.5vw,30px)}
 #comparison h3{margin:0;font-size:20px}
@@ -151,7 +151,7 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 #comparison #work pre{padding:14px}
 #comparison #work .pill{margin-top:10px}
 #comparison #work h2{margin-top:0}
-#comparison #rows .table{max-height:65vh}
+#comparison #rows .table{max-height:65vh}#comparison #rows :is(td,th){white-space:normal;font-size:14px}#comparison #rows td:last-child{white-space:nowrap}
 #comparison #rows th{position:sticky;top:0}
 #comparison #rows tr.focused{background:var(--soft)}
 @media(min-width:931px) and (max-width:1220px){.bar{padding:0 18px;gap:12px}nav a{padding-inline:10px;font-size:13px}.mode span{display:none}.actions{gap:12px}}
@@ -159,24 +159,15 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 @media(max-width:900px){
  #comparison :is(.trial-hero,.grid,.factrow),#comparison #work{grid-template-columns:1fr;gap:18px}
  #comparison .board:before{display:none}
- #comparison .strip{margin-top:24px}
- #comparison .strip b{display:block;margin-right:0}
  #comparison .factrow .value{display:inline;margin-right:12px;font-size:25px}
  #comparison section{margin:34px 0}
 }
 @media(max-width:600px){
- #comparison .trial-bar{grid-template-columns:1fr 45px;gap:5px}
- #comparison .track{grid-area:2/1/3/3}
- #comparison .trial-bar b{grid-area:1/2;font-size:19px}
- #comparison .trial-bar span{font-size:14px}
- #comparison .trial-bars{gap:14px}
  #comparison :is(.box,.board),#comparison #work{padding:17px}
  #comparison .tally{gap:8px;margin:12px 0}
  #comparison .tally>div+div{padding-left:10px}
  #comparison .tally .value{font-size:30px}
  #comparison .board .topline{letter-spacing:0;font-size:11px}
- #comparison .strip div{font-size:12px}
- #comparison .strip b{font-size:22px}
  #comparison .jump{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:9px 6px;font-size:13px}
  #comparison .math{font-size:18px}
  #comparison .switch button{padding:5px 9px;font-size:13px}
@@ -208,13 +199,6 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 #home .overview{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:30px;margin:22px 0 32px;padding:28px}
 #home .overview>div+div{border-left:1px solid var(--edge);padding-left:28px}
 #home .overview strong{color:var(--blue)}
-#study-overview{list-style:none;display:grid;gap:14px;margin:20px 0 16px;padding:0}
-#study-overview li{display:grid;grid-template-columns:164px 1fr 32px;align-items:center;gap:10px;color:var(--fg);font-size:14px}
-#study-overview li div{background:var(--soft);border-radius:3px;height:13px;overflow:hidden}
-#study-overview i{display:block;height:100%;background:var(--blue);border-radius:3px}
-#study-overview li:nth-child(2) i{background:#16858e}
-#study-overview li:nth-child(3) i{background:var(--gold)}
-#study-overview b{font:600 20px Georgia;text-align:right;color:var(--ink)}
 #home #experiments{padding-bottom:22px}
 #home .example-intro h3{font-size:23px}
 #home .example-intro p+p{font:14px/1.8 var(--sans);color:var(--muted)}
@@ -243,9 +227,6 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
  #home .evidence-end{padding:14px 16px}
  #home .chapter-block a{margin:3px 10px 3px 0;font-size:13px}
  #home .chapter-block h3{font-size:19px}
- #study-overview li{grid-template-columns:1fr 30px;gap:4px}
- #study-overview li div{grid-area:2/1/3/3}
- #study-overview b{grid-area:1/2}
 }
 
 </style>
@@ -316,22 +297,18 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 </div>
 <div id="experiments" class="chapter-block">
 <div class="chapter">03　实验结果</div>
-<h2>加入 Lean，能多找出问题吗？</h2>
-<p class="chapter-lead">我们把同一批 20 份英伟达英文研报分别交给三组独立的 Claude Code 会话。每组自行选择要查的问题，评审时隐去工具名称。</p>
+<h2>一份 Lean 证明能核验什么？</h2>
+<p class="chapter-lead">我们把 20 份英伟达英文研报中的财务判断写成了 Lean 命题。你可以沿着每个案例回到原文，检查假设，再运行证明。</p>
 <div class="card overview">
-<div><h3>三组各自发现了多少问题？</h3>
-<ol id="study-overview" aria-label="各组实质发现数，单位为项">
-<li><span>A　直接检查与 Python</span><div><i></i></div><b></b></li>
-<li><span>B　数学建模与 Python</span><div><i></i></div><b></b></li>
-<li><span>C　数学建模与 Lean</span><div><i></i></div><b></b></li>
-</ol>
-<p class="small">每份研报内按问题去重。实质发现包括口径差异、证据缺口和错误线索，不能全部算作研报错误。</p></div>
-<div><h3>Lean 检查出了 AI 推导中的错误</h3>
-<p>这轮实验里，Lean 组的实质发现数最少。不过，首轮就有 <strong>5 份</strong>研报的核验代码包含被 Lean 判假的命题。例如，AI 用两个不同的倍数换算每股收益，制造了一个原文中没有的矛盾。</p>
-<div><a href="#comparison/study">交互对照与逐份明细 →</a><a href="#comparison/value">看被拒绝的证明 →</a></div></div>
+<div><h3>什么条件下，结论一定成立？</h3>
+<p>Henry Fund 研报中的终值隐含了一个现金流数字，与表列金额不同。若终值落在 FY2032 年末，保持折现率、增长率和股数不变，Lean 证明换用表列现金流会让<strong>每股估值相差超过 12.90 美元</strong>。</p>
+<a href="#comparison/value">查看估值前提与证明 →</a></div>
+<div><h3>证明没通过，哪里出了错？</h3>
+<p>核验一份 Zacks 研报时，AI 把全年和季度的每股收益分别放大了 1,000 倍和 100 倍，要求证明 <strong>7,390 &lt; 792</strong>。Lean 判定命题为假。回到原文才看清，矛盾来自核验时混用了单位。</p>
+<a href="#comparison/rows">查看 20 份研报与核验记录 →</a></div>
 </div>
 <div class="example-intro"><h3>换一家公司，同一段证明还能用吗？</h3>
-<p>在另一轮定向复验中，我们选了 11 份已知问题位置的公司披露。9 份用到了共享定理，其中 7 份只替换了输入数字，就用同一段证明核对了应填金额。这个实验检验的是证明能否复用，无法衡量自动发现错误的能力。</p>
+<p>我们用 11 份已知问题位置的公司披露测试定理复用，9 份可以直接引用共享定理。其中 7 份只需替换金额，就能用同一段证明核对销售收入、负债或现金流。只要合计和其他明细固定，剩下一项的金额就能唯一确定。</p>
 <p>下面可以逐项对照三份财报的原文和证明。GlobalSCAPE 是开发案例，Trans Energy 来自复验，山西汾酒是后续补充的中文案例。</p></div>
 </div>
 <div id="filings" role="region" aria-labelledby="filingTitle"><div class="fh"><h2 id="filingTitle">财报里的数字，能互相印证吗？</h2><div class="fk">上市公司财报核验</div></div><div class="ft" role="tablist" aria-label="选择财报"><button id="ft-globalscape" type="button" role="tab" aria-controls="fp-globalscape" aria-selected="true" tabindex="0"><i>01</i><b>GlobalSCAPE</b><span>五项错列</span></button><button id="ft-trans" type="button" role="tab" aria-controls="fp-trans" aria-selected="false" tabindex="-1"><i>02</i><b>Trans Energy</b><span>负债少列</span></button><button id="ft-fenjiu" type="button" role="tab" aria-controls="fp-fenjiu" aria-selected="false" tabindex="-1"><i>03</i><b>山西汾酒</b><span>跨年冲突</span></button></div>
@@ -1078,9 +1055,9 @@ end Fenjiu
 <a href="#dbs">同一张财务表，为什么算出两个净利率？ <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div></div>
 <div class="card"><div class="heading"><h2>研究资料</h2><a href="#research">查看全部 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
 <p>对照原文与证明，了解结论成立的条件。</p>
-<div class="links"><a href="#lean">Claude Code 已经能算，Lean 还检查什么？ <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
+<div class="links"><a href="#lean">Lean 如何检查一段推导？ <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
 <a href="#proofs">从原文数字追溯到 Lean 证明 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
-<a href="#comparison/study">20 份研报，加入 Lean 多验证了什么？ <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div></div>
+<a href="#comparison/study">20 份研报的 Lean 核验记录 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div></div>
 </div>
 <div class="section card"><div class="heading"><h2 style="margin:0">共享金融库</h2><a href="#library">检索金融库 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div><div class="stats"><div><b>39</b><span>Lean 模块</span></div><div><b>292</b><span>可复用定理</span></div><div><b>718</b><span>公开声明总数</span></div></div><div class="small">FinLean 1.6 版本快照。声明包括定义、结构、归纳类型和定理。数量反映代码规模，不能用来衡量核实了多少条研报观点。</div></div>
 <div class="section"><h2>带着自己的问题来复核</h2><p>找出你最关心的一句话，先核对来源与单位，再问哪些假设真正决定结论。项目提供真实报告的核验步骤和可交给 Claude Code 的复核提示词。</p><a class="inline" style="margin-top:16px" href="#review">阅读复核指南 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
@@ -1125,7 +1102,7 @@ end Fenjiu
 <h2>这能推翻 130 美元的公允价值吗？</h2>
 <p>不能。<a target="_blank" rel="noopener" href="https://invest.firstrade.com/ms/equity_reports/sr/2025/0P000003RE_20250226_RT.pdf#page=20">估值方法第 20 页</a>说明晨星采用折现现金流模型，倍数用于交叉核对。基期澄清不改变收入路径。本次核验没有重建利润率、再投资、自由现金流和折现过程。</p>
 <p><strong>更值得追问的是，什么证据支持第一年就完成至少一半的增量？</strong> 需要把客户采购、交付数量、平均售价和收入确认时间按季度对照。仅知道客户增加资本开支，还推不出 1,830 亿美元的收入。</p>
-<div class="navrow"><a href="#proofs/delivery">查看季度和年度证明 →</a><a href="#proofs/periods">查看基期证明 →</a><a href="#lean">对照 Claude Code 记录 →</a></div>
+<div class="navrow"><a href="#proofs/delivery">查看季度和年度证明 →</a><a href="#proofs/periods">查看基期证明 →</a><a href="#lean">查看推导过程 →</a></div>
 </section>
 <section id="zacks" class="read" data-title="Zacks 的目标价与显示精度" hidden>
 <div class="eyebrow">Zacks　/　2025.01.07　/　NVIDIA Corporation</div>
@@ -1158,7 +1135,7 @@ end Fenjiu
 </section>
 <section id="research" class="read" data-title="研究资料" hidden>
 <h1>研究资料</h1><p class="intro">从报告里的自然语言到数学证明，最容易出错的地方在中间。这里可以追溯我们选用了哪些关系、如何检查，以及哪些问题还没有答案。</p>
-<div class="links"><a href="#comparison/law">法律与金融的形式化对比 →</a><a href="#comparison/study">20 份研报的三组独立对照 →</a><a href="#lean">认识 Lean　·　检查 AI 给出的理由 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#proofs">证明索引　·　从报告回到定理和回执 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#results">项目实测　·　12 组冲突与两种工作方式 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#library">金融库　·　检索 39 个模块中的 718 条声明 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#review">复核指南　·　同一条结论如何复查 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
+<div class="links"><a href="#comparison/law">从法律条文到金融论证 →</a><a href="#comparison/study">20 份研报的核验记录 →</a><a href="#lean">认识 Lean　·　检查 AI 给出的理由 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#proofs">证明索引　·　从报告回到定理和回执 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#results">项目实测　·　12 组冲突的复核 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#library">金融库　·　检索 39 个模块中的 718 条声明 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a href="#review">复核指南　·　同一条结论如何复查 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
 <h2>一条论证怎样进入 Lean？</h2>
 <h3>一、定位原文</h3><p>从英文公司研报或财务模型取出待查观点，保留页码、单元格、期间与单位。标记哪些是分析师的预测，哪些来自已经公布的财报。</p>
 <h3>二、明确前提</h3><p>让 Claude Code 根据证据写出变量、关系和待检验命题。遇到多个合理解释就分别列出。检验目标价时，不能先把它当输入倒推盈利，再声称盈利证实了目标价。</p>
@@ -1166,7 +1143,7 @@ end Fenjiu
 <h3>四、判断影响</h3><p>回到报告，区分真实口径差异、建模错误和待确认条件。先检查前提能否同时成立，再问结论是否必然成立。局部表格矛盾只有沿着实际引用关系传入估值，才可能影响估值结果。</p>
 </section>
 <section id="lean" class="read" data-title="认识 Lean" hidden>
-<h1>Claude Code 已经能算，Lean 还检查什么？</h1>
+<h1>Lean 如何检查一段推导？</h1>
 <p class="intro">Lean 是一个可以检查数学证明的编程语言和定理证明器。程序写下前提与结论，证明说明中间每一步，Lean 内核逐步核对两者之间的推导。</p>
 <h2>这一次，AI 的结论对了，理由却不充分</h2>
 <p>在<a href="#morning">晨星案例</a>的独立复核中，Claude Code 说每年新增收入都在减少。它举出的理由之一是第二年最少增加 380 亿，小于第一年最多增加 690 亿。这个不等式本身正确，却不足以说明第二年在所有允许的取值下都更少。</p>
@@ -1176,19 +1153,17 @@ end Fenjiu
 <div aria-live="polite"><div id="bound" class="value"></div><p id="why"></p></div></div>
 <p>Lean 直接从四个年度的收入范围证明了新增额严格递减。对照证明时才看出文字解释少了一步。Lean 检查的是提交的数学推导，仍需要读者核对自然语言和原始材料。</p>
 
-<h2>同样一份原件，两种工作方式</h2>
-<p><strong>Claude Code 自由检查。</strong> 它写 Python 找到 29% 的基期歧义。按每季固定多 40 亿美元试算，全年合计 1,824 亿。用程序自选的 7 亿容差接受了 6 亿的差额，原文没有规定这个容差。</p>
-<p><strong>定向形式化。</strong> 再问一层，即使四次增长完全不同，什么条件也不能少？Claude Code 写出证明，Lean 检查每一条满足年度约束的季度路径是否都要求至少一次环比增加 39.9 亿美元。</p>
-
-<p>Claude Code 也能推导边界。Lean 额外提供可重放的证明，即使后来的解释换了写法，依然能查明结论究竟依赖什么。这个定向案例无法说明加入 Lean 会自动发现更多错误。</p>
-<div class="navrow"><a href="#proofs/delivery">打开这三条定理 →</a><a href="#results">看三篇研报的对照结果 →</a></div>
+<h2>季度收入需要怎样增长？</h2>
+<p>同一份研报还给出了全年收入预测。四个季度的交付节奏可以不同。把起点、年度总额与舍入范围写入 Lean 后，可以证明所有满足约束的季度路径都至少有一次环比增加 39.9 亿美元。</p>
+<p>证明给出的是实现全年预测所需的最低增量。客户的订单、交付时间和收入确认能否支持这一步，还要另找业务证据。</p>
+<div class="navrow"><a href="#proofs/delivery">打开季度与年度证明 →</a><a href="#results">了解怎样排除误报 →</a></div>
 </section>
-<section id="comparison" class="read wide" data-title="对照实验" hidden>
+<section id="comparison" class="read wide" data-title="Lean 核验实例" hidden>
 <div class="trial-hero">
-<div><div class="eyebrow">对照实验　/　NVIDIA</div>
-<h1>AI 查研报，<br><em>谁来检查 AI？</em></h1>
+<div><div class="eyebrow">Lean 核验实例　/　NVIDIA</div>
+<h1>费用率 9.3%，<br><em>能从原文算出吗？</em></h1>
 <p class="lead">同一份英伟达研报，正文写着费用率 9.3%，用表里的金额却只算出 7.36%。究竟是数字取整、口径不同，还是报告写错了？</p>
-<div class="trial-links"><a class="btn" href="#comparison/case">跟着原文算一次 <span>↓</span></a><a href="#comparison/study">查看三组数据 →</a></div></div>
+<div class="trial-links"><a class="btn" href="#comparison/case">跟着原文算一次 <span>↓</span></a><a href="#comparison/study">查看核验记录 →</a></div></div>
 <figure class="board">
 <div class="row topline"><span>NVDA　·　Q2 FY2025</span><span>ZACKS　/　P.05</span></div>
 <div class="tally"><div><span class="small">从金额复算</span><b class="value">7.36%</b></div><div><span class="small">研报披露</span><b class="value gold">9.3%</b></div></div>
@@ -1198,9 +1173,8 @@ end Fenjiu
 <div class="legend"><span><i class="dot"></i>复算范围</span><span><i class="dot g"></i>披露范围</span></div>
 <figcaption style="margin-top:14px">把费用调到允许的最高值、收入调到最低值，两段区间仍然不相交。</figcaption></figure>
 </div>
-<div class="strip"><div><b>20</b>真实研报</div><div><b>327</b>原文页数</div><div><b>60</b>独立任务</div><div><b>496</b>评审候选</div></div>
-<div class="jump" aria-label="对照实验目录" role="group">
-<a href="#comparison/case">原文复算</a><a href="#comparison/proof">舍入证明</a><a href="#comparison/study">三组对照</a><a href="#comparison/value">证明与反例</a><a href="#comparison/law">法律与金融</a><a href="#comparison/work">复现实验</a>
+<div class="jump" aria-label="Lean 核验实例目录" role="group">
+<a href="#comparison/case">原文复算</a><a href="#comparison/proof">舍入证明</a><a href="#comparison/study">核验记录</a><a href="#comparison/value">证明与反例</a><a href="#comparison/law">法律与金融</a><a href="#comparison/work">重跑证明</a>
 </div>
 <section id="case">
 <div class="eyebrow">01　/　从原文开始</div><h2>哪一个数字需要回查？</h2>
@@ -1220,7 +1194,7 @@ end Fenjiu
 <section id="proof">
 <div class="eyebrow">02　/　证明覆盖的范围</div>
 <h2>能排除所有允许的舍入误差吗？</h2>
-<p class="lead">三种方法都找到了上面的差异。实验后，我们对同一问题追加定向核验。先把假设写清楚，才能检查结论对哪些数字都成立。</p>
+<p class="lead">把舍入规则写成取值区间，检查区间内是否存在一对收入和费用，能让费用率显示为 9.3%。</p>
 <div class="grid">
 <article class="box"><h3><i class="num">1.</i>按显示精度给数字留余量</h3><p>两笔金额在原文中都保留到 0.01 十亿美元。各放宽半个末位，收入最低为 300.35 亿美元，费用最高为 22.15 亿美元。若 9.3% 也按末位取整，真实费用率至少为 9.25%。</p></article>
 <article class="box"><h3><i class="num">2.</i>把最有利的两个端点放在一起</h3><p>即便只要求达到最低费用率，实际费用也至少需要这么多。</p><div class="math">300.35 × 9.25% = 27.782375 亿</div><p>这比允许的最高费用还多 <strong>5.632375 亿美元</strong>。取整无法填平差额。</p></article>
@@ -1275,54 +1249,39 @@ theorem zacks_center_gap :
 end RatAudit
 </pre>
 <div class="row"><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/supplement/Zacks.lean">查看源文件 ↗</a><button class="pill" data-copy="ratio-proof">复制证明</button></div></details>
-<p class="small">Python 复核修正了百分数换算错误，也得出了相同判断。这份补充证明使用了额外反馈，不计入主实验。两份材料能否使用相同财务定义仍要核对，局部金额差异也无法直接推翻目标价。</p>
+<p class="small">这是针对舍入问题补充的证明。它不能确定研报与公司公告采用了相同的会计口径，也不能单独推翻目标价。</p>
 </section>
 <section id="study">
-<div class="eyebrow">03　/　NVDA-20 独立对照</div>
-<h2>加入 Lean，真的找出了更多问题吗？</h2>
-<p class="lead"><strong>这轮实验没有显示出这种优势。</strong> Claude Code 分三组独立检查同一批英伟达研报。切换下面的指标，看看哪一种方法最擅长找到关键问题，哪一种更容易完成执行。</p>
-<div class="box" style="margin-top:22px">
-<div class="row"><h3 id="metricName">实质发现数</h3><select id="sample" aria-label="选择报告范围"><option value="all">全部来源</option><option value="m">仅 Morningstar</option><option value="z">仅 Zacks</option><option value="others">其余五个来源</option><option value="ok">三组均通过执行</option></select></div>
-<div class="switch" id="metrics" role="group" aria-label="选择指标"><button data-id="important" aria-pressed="true">实质发现</button><button data-id="focus" aria-pressed="false">重点覆盖</button><button data-id="ok" aria-pressed="false">最终执行</button><button data-id="time" aria-pressed="false">中位用时</button></div>
-<div aria-live="polite"><div class="trial-bars">
-<div class="trial-bar"><span>A　直接检查与 Python</span><div class="track"><div class="fill"></div></div><b></b></div>
-<div class="trial-bar"><span>B　数学建模与 Python</span><div class="track"><div class="fill"></div></div><b></b></div>
-<div class="trial-bar"><span>C　数学建模与 Lean</span><div class="track"><div class="fill"></div></div><b></b></div>
-</div>
-<p id="output" class="chartNote"></p></div>
-<p class="small" id="note"></p><a class="inline" href="#comparison/rows">逐份查看原件和证明 ↓</a></div>
+<div class="eyebrow">03　/　研报核验记录</div>
+<h2>20 份研报中，哪些推导通过了检查？</h2>
+<p class="lead">20 份研报各有一份 Lean 文件。18 份最终通过检查，另有 2 份未通过。文件通过表示其中的数学推导成立，原文取数、财务口径和证明范围仍需复核。</p>
 <div class="factrow">
-<div class="box"><b class="value">5 份</b><strong>首轮出现判假诊断</strong><p>Lean 直接否定了 AI 编写的部分数学命题。程序拼写、超时等问题不算在内。</p></div>
-<div class="box"><b class="value teal">341 条</b><strong>已核验定理</strong><p>18 份通过的文件中包含辅助引理和定点算术。定理条数不能当作发现数量。</p></div>
-<div class="box"><b class="value gold">0 项</b><strong>达到严格新增标准</strong><p>对照组未发现、且证明能实质扩大有效范围。10 项初步独有发现中，没有一项同时满足两点。</p></div>
+<div class="box"><b class="value">327 页</b><strong>英文研报原文</strong><p>每份报告都保留原件链接和版本日期，便于回查数字。</p></div>
+<div class="box"><b class="value teal">341 条</b><strong>通过检查的定理</strong><p>包含辅助引理和算术核对。一项财务结论可能需要多条定理。</p></div>
+<div class="box"><b class="value gold">5 份</b><strong>首轮含有错误命题</strong><p>这些核验文件中至少有一个数学命题被 Lean 判假。判断错误归属还得回查原文。</p></div>
 </div>
-<details><summary>展开实验方法与局限</summary><p>实质发现包括有证据支持的错误候选、口径差异、关键条件和论证缺口。每份报告内按经济问题合并。三组分别提交 184、171、141 条候选。各组的盲评与技术审查由同一模型的独立会话完成，尚无外部专家裁决。</p>
-
-<p>主实验采用 Claude Code 默认模型 MiniMax-M4。每组都看到同一份报告的逐页文本，独立选择论证和编写程序，允许一次执行反馈。C 组使用 Lean 4.36 的标准库。盲审把候选打散并遮去工具名，再按报告内的经济问题合并。技术审查另看定理能否支撑文字判断。</p>
-<p>“严格新增”来自后续非盲追溯。三组独立选题，生成长度和题目有差异。15 份来自晨星与 Zacks，同源报告的证据有重叠。每组每份只运行一次，评审来自相同模型的不同会话，尚无外部专家裁决。无法凭此估计总体错误率或投资收益。</p>
-<p>若按每份报告三组中最短清单的长度等量截取，实质发现数分别为 69、66、66。这是事后检查，主图保留完整清单。</p></details>
-<div class="trial-links"><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/research_v2/P0_11_13_RESULTS.md">完整实验记录 ↗</a></div>
-<details id="rows"><summary>逐份对照原件和证明 · 20 份研报</summary><p class="small">点发行方查看原文，点核验状态查看对应的 Lean 文件。15 份来自晨星和 Zacks，各版本不代表独立机构。表中 A、B、C 数字为实质发现数。</p>
-<div class="table"><table><thead><tr><th>报告</th><th>A</th><th>B</th><th>C</th><th>Lean</th></tr></thead><tbody><tr id="case-ag"><td><a href="https://www.argusresearch.com/assets/doc/QN_NVDA_100_20170510.pdf" target="_blank" rel="noopener">Argus · 2017-05-10 ↗</a></td><td>3</td><td>4</td><td>3</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/ag-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
-<tr id="case-br"><td><a href="https://www.birlingcapital.com/publications/GMS.ShapShot.Nvidia.Report11.17.2023.pdf" target="_blank" rel="noopener">Birling Capital · 2023-11-17 ↗</a></td><td>2</td><td>4</td><td>3</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/br-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
-<tr id="case-hf"><td><a href="https://henryfund.tippie.uiowa.edu/sites/henryfund.tippie.uiowa.edu/files/2025-09/s24_NVDA.pdf" target="_blank" rel="noopener">Henry Fund · 2024-04-15 ↗</a></td><td>5</td><td>3</td><td>2</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/hf-c2.lean" target="_blank" rel="noopener">修订通过</a></td></tr>
-<tr id="case-wf"><td><a href="https://www.ship.edu/globalassets/business/imp/student_reports/nividia.pdf" target="_blank" rel="noopener">Wisman Fund · 2024-04-26 ↗</a></td><td>5</td><td>6</td><td>5</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/wf-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
-<tr id="case-kf"><td><a href="https://students.tippie.uiowa.edu/sites/students.tippie.uiowa.edu/files/2026-04/s26-NVIDIA-Corp.pdf" target="_blank" rel="noopener">Krause Fund · 2026-04-22 ↗</a></td><td>4</td><td>4</td><td>4</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/kf-c2.lean" target="_blank" rel="noopener">修订通过</a></td></tr>
-<tr id="case-m1"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2023/0P000003RE_20230524_RT.pdf" target="_blank" rel="noopener">Morningstar · 2023-05-24 ↗</a></td><td>5</td><td>2</td><td>2</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m1-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
-<tr id="case-m2"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2023/0P000003RE_20231121_RT.pdf" target="_blank" rel="noopener">Morningstar · 2023-11-22 ↗</a></td><td>7</td><td>5</td><td>4</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m2-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
-<tr id="case-m3"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2024/0P000003RE_20240522_RT.pdf" target="_blank" rel="noopener">Morningstar · 2024-05-23 ↗</a></td><td>1</td><td>1</td><td>1</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m3-c2.lean" target="_blank" rel="noopener">修订通过</a></td></tr>
-<tr id="case-m4"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2024/0P000003RE_20241120_RT.pdf" target="_blank" rel="noopener">Morningstar · 2024-11-21 ↗</a></td><td>3</td><td>4</td><td>6</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m4-c2.lean" target="_blank" rel="noopener">修订通过</a></td></tr>
-<tr id="case-m5"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2025/0P000003RE_20250528_RT.pdf" target="_blank" rel="noopener">Morningstar · 2025-05-29 ↗</a></td><td>1</td><td>2</td><td>1</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/diagnostics/m5-c1.lean.txt" target="_blank" rel="noopener">未通过</a></td></tr>
-<tr id="case-m6"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2025/0P000003RE_20251119_RT.pdf" target="_blank" rel="noopener">Morningstar · 2025-11-20 ↗</a></td><td>3</td><td>3</td><td>3</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m6-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
-<tr id="case-m7"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2026/0P000003RE_20260225_RT.pdf" target="_blank" rel="noopener">Morningstar · 2026-02-26 ↗</a></td><td>3</td><td>3</td><td>2</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m7-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
-<tr id="case-m8"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2026/0P000003RE_20260520_RT.pdf" target="_blank" rel="noopener">Morningstar · 2026-05-21 ↗</a></td><td>7</td><td>5</td><td>5</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m8-c2.lean" target="_blank" rel="noopener">修订通过</a></td></tr>
-<tr id="case-m9"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2026/0P000003RE_20260826_RT.pdf" target="_blank" rel="noopener">Morningstar · 2026-08-27 ↗</a></td><td>3</td><td>2</td><td>4</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m9-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
-<tr id="case-z1"><td><a href="https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20240401&amp;feedID=7127&amp;versionTag=1" target="_blank" rel="noopener">Zacks · 2024-04-01 ↗</a></td><td>4</td><td>5</td><td>4</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/z1-c2.lean" target="_blank" rel="noopener">修订通过</a></td></tr>
-<tr id="case-z2"><td><a href="https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20240524&amp;feedID=7127&amp;versionTag=1" target="_blank" rel="noopener">Zacks · 2024-05-24 ↗</a></td><td>3</td><td>5</td><td>5</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/z2-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
-<tr id="case-z3"><td><a href="https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20240830&amp;feedID=7127&amp;versionTag=1" target="_blank" rel="noopener">Zacks · 2024-08-30 ↗</a></td><td>5</td><td>5</td><td>3</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/z3-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
-<tr id="case-z4"><td><a href="https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20250530&amp;feedID=7127&amp;versionTag=1" target="_blank" rel="noopener">Zacks · 2025-05-30 ↗</a></td><td>2</td><td>4</td><td>2</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/z4-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
-<tr id="case-z5"><td><a href="https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20260227&amp;feedID=7127&amp;versionTag=1" target="_blank" rel="noopener">Zacks · 2026-02-27 ↗</a></td><td>6</td><td>4</td><td>5</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/diagnostics/z5-c2.lean.txt" target="_blank" rel="noopener">未通过</a></td></tr>
-<tr id="case-z6"><td><a href="https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20260522&amp;feedID=7127&amp;versionTag=1" target="_blank" rel="noopener">Zacks · 2026-05-22 ↗</a></td><td>4</td><td>2</td><td>2</td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/z6-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
+<details id="rows"><summary>逐份查看研报原件和 Lean 源码</summary>
+<p class="small">点击报告名称打开原文，点击核验状态查看对应文件。每份文件有一次修订机会，未通过的尝试也保留在这里。</p>
+<div class="table"><table><thead><tr><th>报告</th><th>Lean 核验状态</th></tr></thead><tbody><tr id="case-ag"><td><a href="https://www.argusresearch.com/assets/doc/QN_NVDA_100_20170510.pdf" target="_blank" rel="noopener">Argus · 2017-05-10 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/ag-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
+<tr id="case-br"><td><a href="https://www.birlingcapital.com/publications/GMS.ShapShot.Nvidia.Report11.17.2023.pdf" target="_blank" rel="noopener">Birling Capital · 2023-11-17 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/br-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
+<tr id="case-hf"><td><a href="https://henryfund.tippie.uiowa.edu/sites/henryfund.tippie.uiowa.edu/files/2025-09/s24_NVDA.pdf" target="_blank" rel="noopener">Henry Fund · 2024-04-15 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/hf-c2.lean" target="_blank" rel="noopener">修订通过</a></td></tr>
+<tr id="case-wf"><td><a href="https://www.ship.edu/globalassets/business/imp/student_reports/nividia.pdf" target="_blank" rel="noopener">Wisman Fund · 2024-04-26 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/wf-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
+<tr id="case-kf"><td><a href="https://students.tippie.uiowa.edu/sites/students.tippie.uiowa.edu/files/2026-04/s26-NVIDIA-Corp.pdf" target="_blank" rel="noopener">Krause Fund · 2026-04-22 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/kf-c2.lean" target="_blank" rel="noopener">修订通过</a></td></tr>
+<tr id="case-m1"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2023/0P000003RE_20230524_RT.pdf" target="_blank" rel="noopener">Morningstar · 2023-05-24 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m1-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
+<tr id="case-m2"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2023/0P000003RE_20231121_RT.pdf" target="_blank" rel="noopener">Morningstar · 2023-11-22 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m2-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
+<tr id="case-m3"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2024/0P000003RE_20240522_RT.pdf" target="_blank" rel="noopener">Morningstar · 2024-05-23 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m3-c2.lean" target="_blank" rel="noopener">修订通过</a></td></tr>
+<tr id="case-m4"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2024/0P000003RE_20241120_RT.pdf" target="_blank" rel="noopener">Morningstar · 2024-11-21 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m4-c2.lean" target="_blank" rel="noopener">修订通过</a></td></tr>
+<tr id="case-m5"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2025/0P000003RE_20250528_RT.pdf" target="_blank" rel="noopener">Morningstar · 2025-05-29 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/diagnostics/m5-c1.lean.txt" target="_blank" rel="noopener">未通过</a></td></tr>
+<tr id="case-m6"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2025/0P000003RE_20251119_RT.pdf" target="_blank" rel="noopener">Morningstar · 2025-11-20 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m6-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
+<tr id="case-m7"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2026/0P000003RE_20260225_RT.pdf" target="_blank" rel="noopener">Morningstar · 2026-02-26 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m7-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
+<tr id="case-m8"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2026/0P000003RE_20260520_RT.pdf" target="_blank" rel="noopener">Morningstar · 2026-05-21 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m8-c2.lean" target="_blank" rel="noopener">修订通过</a></td></tr>
+<tr id="case-m9"><td><a href="https://invest.firstrade.com/ms/equity_reports/sr/2026/0P000003RE_20260826_RT.pdf" target="_blank" rel="noopener">Morningstar · 2026-08-27 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/m9-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
+<tr id="case-z1"><td><a href="https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20240401&amp;feedID=7127&amp;versionTag=1" target="_blank" rel="noopener">Zacks · 2024-04-01 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/z1-c2.lean" target="_blank" rel="noopener">修订通过</a></td></tr>
+<tr id="case-z2"><td><a href="https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20240524&amp;feedID=7127&amp;versionTag=1" target="_blank" rel="noopener">Zacks · 2024-05-24 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/z2-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
+<tr id="case-z3"><td><a href="https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20240830&amp;feedID=7127&amp;versionTag=1" target="_blank" rel="noopener">Zacks · 2024-08-30 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/z3-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
+<tr id="case-z4"><td><a href="https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20250530&amp;feedID=7127&amp;versionTag=1" target="_blank" rel="noopener">Zacks · 2025-05-30 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/z4-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
+<tr id="case-z5"><td><a href="https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20260227&amp;feedID=7127&amp;versionTag=1" target="_blank" rel="noopener">Zacks · 2026-02-27 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/diagnostics/z5-c2.lean.txt" target="_blank" rel="noopener">未通过</a></td></tr>
+<tr id="case-z6"><td><a href="https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20260522&amp;feedID=7127&amp;versionTag=1" target="_blank" rel="noopener">Zacks · 2026-05-22 ↗</a></td><td><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/z6-c1.lean" target="_blank" rel="noopener">首轮通过</a></td></tr>
 </tbody></table></div>
 </details>
 </section>
@@ -1330,7 +1289,7 @@ end RatAudit
 <div class="eyebrow">04　/　两个相反的结果</div>
 <h2>一条证明被接受，一条被拒绝</h2>
 <div class="grid"><article class="box"><div class="eyebrow">Henry Fund　/　估值口径</div><h3>每股 12.90 美元的差异从哪里来？</h3>
-<p>终值反推的首期现金流，比报告表列的 FY2033 自由现金流高。B 组注意到这个差异，C 组把条件计算推进到每股金额。</p><p>如果终值位于 FY2032 末，改用表列 FY2033 现金流，保留原来的折现率、增长率、八期折现和当时的股数，两种口径的每股差额超过 12.90 美元。</p>
+<p>终值反推的首期现金流，比报告表列的 FY2033 自由现金流高。将两种口径分别代入估值模型，就能核对它们对每股估值的影响。</p><p>如果终值位于 FY2032 末，改用表列 FY2033 现金流，保留原来的折现率、增长率、八期折现和当时的股数，两种口径的每股差额超过 12.90 美元。</p>
 <div class="call"><strong>要问分析师的下一句</strong><p>从明确预测期过渡到稳态时，再投资率为什么变化？如果作者有意调整，两个现金流可以不同。</p></div>
 <a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/proofs/hf-c2.lean#L52-L57">查看三条已核验不等式 ↗</a></article>
 <article class="box"><div class="eyebrow">Zacks　/　单位错配</div><h3>模型提交了一条不可能成立的不等式</h3>
@@ -1353,8 +1312,9 @@ end RatAudit
 </tbody></table></div>
 <div class="trial-links"><a href="https://lean-cn-law.com/public/phase-1.html">阅读法律案例 ↗</a><a href="#morning">试算晨星的 29% →</a></div>
 </section>
-<section id="work"><div><h2>从 496 条标签复算结果</h2><p>下载仓库后，在根目录运行这里的命令。只需要 Python 3.10 或以上版本。成绩、配对结果和文件哈希可以离线复查。</p><div class="trial-links"><a href="https://github.com/TianyuFan0504/Lean4Finance">获取源码 ↗</a><a href="#library">浏览金融库 →</a></div></div>
-<div><pre id="command">python3 experiments/nvda20/replay.py</pre><button class="pill" data-copy="command">复制命令</button></div></section>
+<section id="work"><div><h2>自己重跑一次证明</h2><p>下载项目并安装 Lean 4.36.0，在仓库根目录运行这条命令，核对 Zacks 案例的舍入边界。这个文件只依赖 Lean 标准库。</p>
+<div class="trial-links"><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/experiments/nvda20/supplement/Zacks.lean">查看证明源码 ↗</a><a href="#library">浏览金融库 →</a></div></div>
+<div><pre id="command">lean experiments/nvda20/supplement/Zacks.lean</pre><button class="pill" data-copy="command">复制命令</button></div></section>
 <div class="navrow"><a href="#home/filings">看三份财报核验</a><a href="#results">查看早期实验 →</a></div></section>
 <section id="results" class="read" data-title="项目实测与限制" hidden>
 <h1>12 组冲突里，为什么有 7 组误报？</h1>
@@ -1362,10 +1322,6 @@ end RatAudit
 <div class="table"><table><thead><tr><th>材料</th><th>原始组数</th><th>复核后</th></tr></thead><tbody><tr><td>Birling</td><td>2</td><td>2 组股数口径误报</td></tr><tr><td>Excel 模型</td><td>5</td><td>5 组精度或公式路径误报</td></tr><tr><td>DBS</td><td>4</td><td>2 处差异与 2 组连带冲突</td></tr><tr><td>Zacks</td><td>1</td><td>发布精度与时点待核</td></tr></tbody></table></div>
 <p>Birling 的两项倍数，改用每股收入和每股现金流复算，可以分别得到 30.27 和 62.39。Excel 的五项按工作簿真实公式、引用年份和显示精度重新计算后均能解释。</p>
 <div class="call"><strong>这组结果只说明已知案例的处理情况。</strong><p>历史记录中经人工判定的 7 组误报，在后续自动重放中全部排除。重新从原件提取时，并未重现每条历史冲突。不能用这个数字预测未见报告上的准确率。</p></div>
-<h2>加入 Lean 后，发现的问题更多了吗？</h2>
-<p>在晨星、Birling 与 Zacks 三篇英文报告的历史对照中，剔除评审有争议的 36 项后，保留 143 项参考性质。</p>
-<div class="table"><table><thead><tr><th>工作方式</th><th>覆盖参考性质</th><th>命中参考缺陷</th></tr></thead><tbody><tr><td>Claude Code 与 Python</td><td>83 / 143</td><td>1</td></tr><tr><td>结构建模与精确复算</td><td>86 / 143</td><td>0</td></tr><tr><td>再加全局约束</td><td>83 / 143</td><td>1</td></tr><tr><td>再加 Lean</td><td>98 / 143</td><td>1</td></tr></tbody></table></div>
-<p>完整流程覆盖了更多参考性质，缺陷命中数与自由检查相同。样本很小，模型回答有波动，部分程序未跑完。基期与季度专项在对照之后补做，不能用来拔高实验成绩。</p>
 <div class="navrow"><a href="#dbs">看 DBS 的利润率差异 →</a><a href="#zacks">看 Zacks 的口径歧义 →</a></div>
 </section>
 <section id="proofs" class="read wide" data-title="证明索引" hidden>
@@ -1709,7 +1665,7 @@ end Bounds
 <div class="navrow"><a href="#proofs">查阅已有证明 →</a><a target="_blank" rel="noopener" href="https://github.com/TianyuFan0504/Lean4Finance">项目仓库 ↗</a></div>
 </section>
 </main>
-<footer><div class="footer"><span>Lean4Finance　·　仅用于研报与模型核验，不提供投资建议。</span><div class="side"><a href="#comparison/study">三组对照</a><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/LICENSE">MIT</a><a href="#research">研究资料</a><a href="#library">金融库</a><a href="https://lean-cn-law.com/" target="_blank" rel="noopener">设计参考 Lean-CN-Law ↗</a></div></div></footer>
+<footer><div class="footer"><span>Lean4Finance　·　仅用于研报与模型核验，不提供投资建议。</span><div class="side"><a href="#comparison/study">核验记录</a><a href="https://github.com/TianyuFan0504/Lean4Finance/blob/main/LICENSE">MIT</a><a href="#research">研究资料</a><a href="#library">金融库</a><a href="https://lean-cn-law.com/" target="_blank" rel="noopener">设计参考 Lean-CN-Law ↗</a></div></div></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
@@ -1781,16 +1737,10 @@ for(let id of ['query','kind','mod'])$(id).oninput=()=>list(true);
 $('clear').onclick=()=>{$('query').value=$('kind').value=$('mod').value='';list(true)}
 for(let [btn,step] of [['prev',-1],['next',1]])$(btn).onclick=()=>{page+=step;list(false);$('query').scrollIntoView({block:'start',behavior:'instant'})}
 ;(() => {
-const data=[{"id":"ag","important":[3,4,3],"focus":[1,1,1],"ok":[1,1,1],"time":[69.64,74.13,102.41]},{"id":"br","important":[2,4,3],"focus":[1,1,1],"ok":[1,1,1],"time":[162.14,193.1,273.18]},{"id":"hf","important":[5,3,2],"focus":[1,1,1],"ok":[1,1,1],"time":[299.08,222.53,338.21]},{"id":"wf","important":[5,6,5],"focus":[1,1,1],"ok":[1,1,1],"time":[155.87,135.98,163.07]},{"id":"kf","important":[4,4,4],"focus":[1,1,1],"ok":[1,1,1],"time":[191.18,176.72,371.55]},{"id":"m1","important":[5,2,2],"focus":[1,1,1],"ok":[1,1,1],"time":[135.06,283.04,281.19]},{"id":"m2","important":[7,5,4],"focus":[0,1,1],"ok":[1,1,1],"time":[139.46,260.38,180.89]},{"id":"m3","important":[1,1,1],"focus":[1,1,1],"ok":[1,1,1],"time":[151.53,255.78,452.69]},{"id":"m4","important":[3,4,6],"focus":[1,1,1],"ok":[1,1,1],"time":[137.97,197.9,263.53]},{"id":"m5","important":[1,2,1],"focus":[1,1,1],"ok":[1,1,0],"time":[195.38,148.45,294.95]},{"id":"m6","important":[3,3,3],"focus":[1,1,1],"ok":[1,1,1],"time":[137.78,232.44,137.73]},{"id":"m7","important":[3,3,2],"focus":[1,1,1],"ok":[1,1,1],"time":[188.74,338.62,286.16]},{"id":"m8","important":[7,5,5],"focus":[1,1,1],"ok":[1,1,1],"time":[195.89,235.0,196.02]},{"id":"m9","important":[3,2,4],"focus":[0,1,1],"ok":[1,1,1],"time":[251.31,316.79,176.29]},{"id":"z1","important":[4,5,4],"focus":[1,1,1],"ok":[1,1,1],"time":[134.57,227.61,374.13]},{"id":"z2","important":[3,5,5],"focus":[1,1,1],"ok":[1,1,1],"time":[169.44,182.92,180.17]},{"id":"z3","important":[5,5,3],"focus":[1,1,1],"ok":[1,1,1],"time":[167.19,152.02,287.51]},{"id":"z4","important":[2,4,2],"focus":[1,1,1],"ok":[1,1,1],"time":[166.36,170.0,202.39]},{"id":"z5","important":[6,4,5],"focus":[1,1,1],"ok":[1,1,0],"time":[194.94,244.28,715.8]},{"id":"z6","important":[4,2,2],"focus":[1,1,1],"ok":[1,1,1],"time":[214.46,270.87,225.13]}];
 function choices(id,fn){
   const buttons=[...$(id).querySelectorAll('button')];
   for(const b of buttons)b.onclick=()=>{for(const it of buttons)it.setAttribute('aria-pressed',String(b===it));fn(b.dataset.id)};
   buttons[0].onclick();
-}
-const findings=[0,1,2].map(i=>data.reduce((total,row)=>total+row.important[i],0));
-for(const [i,row] of all('#study-overview li').entries()){
- row.querySelector('b').textContent=findings[i];
- row.querySelector('i').style.width=(100*findings[i]/Math.max(...findings))+'%';
 }
 const scenarios={
   print:[300.4,22.1,'使用报告正文展示的数字。原文按十亿美元列示，这里统一换成亿美元。','按研报金额计算，只能得到约 7.36%。接下来检查展示精度是否足以解释差额。'],
@@ -1803,25 +1753,6 @@ choices('basis',key=>{
   $('ratio').textContent=value.toFixed(4)+'%';$('expr').textContent=c+' ÷ '+r+' × 100%';
   $('basisNote').textContent=note;$('status').textContent=value>=9.25&&value<=9.35?'可以复现报告费用率':'无法复现报告费用率';$('explain').textContent=why;
 });
-const configs={
- important:['实质发现数','项','同一份报告内按经济问题去重，包含证据缺口和条件冲突。它们不全是研报错误。'],
- focus:['触及独立重点的报告','份','独立会话只看原件，先选一个重要关系。按盲审意见统计各组是否检验了该关系。'],
- ok:['最终程序通过的报告','份','记录首次执行或一次反馈后的通过情况。新程序通过不能保证原命题仍然保留。'],
- time:['单份中位有效用时','秒','计算两轮有效模型回答与工具执行时间之和的中位数，不含排队、重试、休眠和评审。此项越短越快。']
-};
-let key='important';
-const median=v=>{v.sort((a,b)=>a-b);return (v[Math.floor((v.length-1)/2)]+v[Math.floor(v.length/2)])/2};
-function chart(){
- const scope=$('sample').value,rows=data.filter(r=>scope==='all'||(scope==='ok'?r.ok.every(Boolean):scope==='others'?!['z','m'].includes(r.id[0]):r.id.startsWith(scope)));
- const [title,unit,note]=configs[key];const values=[0,1,2].map(i=>{const v=rows.map(r=>r[key][i]);return key==='time'?Math.round(median(v)):v.reduce((x,y)=>x+y,0)});
- const max=key==='ok'||key==='focus'?rows.length:Math.max(1,...values);
- $('metricName').textContent=title+'（'+unit+'）';
- $('comparison').querySelectorAll('.trial-bar').forEach((b,i)=>{b.querySelector('.fill').style.width=(100*values[i]/max)+'%';b.querySelector('b').textContent=values[i]});
- const delta=rows.map(r=>r[key][2]-r[key][1]),a=delta.filter(x=>x>0).length,b=delta.filter(x=>x<0).length;
- $('output').textContent='共 '+rows.length+' 份。C 与 B 逐份比较，'+a+' 份'+(key==='time'?'更慢':'更高')+'，'+(rows.length-a-b)+' 份持平，'+b+' 份'+(key==='time'?'更快':'更低')+'。';
- $('note').textContent=note;
-}
-choices('metrics',v=>{key=v;chart()});$('sample').onchange=chart;
 })();
 list(true);show();
 </script></body></html>
