@@ -1058,7 +1058,7 @@ end Fenjiu
 <a href="#comparison/study">20 份研报的 Lean 核验记录 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div></div>
 </div>
 <div class="section card"><div class="heading"><h2 style="margin:0">共享金融库</h2><a href="#library">检索金融库 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div><div class="stats"><div><b>39</b><span>Lean 模块</span></div><div><b>292</b><span>可复用定理</span></div><div><b>718</b><span>公开声明总数</span></div></div><div class="small">FinLean 1.6 版本快照。声明包括定义、结构、归纳类型和定理。数量反映代码规模，不能用来衡量核实了多少条研报观点。</div></div>
-<div class="section"><h2>带着自己的问题来复核</h2><p>找出你最关心的一句话，先核对来源与单位，再问哪些假设真正决定结论。项目提供真实报告的核验步骤和可交给 Claude Code 的复核提示词。</p><a class="inline" style="margin-top:16px" href="#review">阅读复核指南 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
+<div class="section"><h2>用 FinLean 核验自己的报告</h2><p>在 Claude Code 中附上英文研报或 Excel 模型，使用复核提示词检查其中一条关键论证。</p><a class="inline" style="margin-top:16px" href="#review">查看复核提示词 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
 </section>
 <section id="reports" class="read" data-title="研报案例" hidden>
 <h1>研报案例</h1><p class="intro">同一家公司，三个不同的问题。我们保留研报发布时的数字，逐项说明证据可以支持到哪一步。</p>
@@ -1637,13 +1637,7 @@ end Bounds
 <p class="small">此处展示本地版本快照，含 316 条定义、68 个结构、42 个归纳类型和 292 条定理。应用到新研报前，应检查变量是否同一口径。源码片段依赖原模块的导入和命名空间。</p>
 </section>
 <section id="review" class="read" data-title="复核指南" hidden>
-<h1>带着一句原文来复核</h1>
-<p class="intro">从你最怀疑的那句话开始。无需先读懂 Lean，也能判断一次核验是否忠实表达了分析师的观点。</p>
-<h2>先看三件事</h2>
-<h3>原文真的这么说了吗？</h3><p>核对发布日、表头、脚注和预测期间。标出“约”“预计”“可能”这些限定词。工作簿还要保留单元格地址、实际公式和显示格式。</p>
-<h3>程序加上了哪些条件？</h3><p>把原文与额外假设分开。比如“两个倍数共享同一 EPS”需要依据。把价格改按整美元解释后，原先的矛盾还在吗？</p>
-<h3>结论能走多远？</h3><p>检查每项条件是否必要、是否充分。发现冲突，先问来自原文、口径还是错误建模。无法从证据推出某个数字，不代表这个数字为假。</p>
-<div class="proofline"><h2 style="margin:0">交给 Claude Code 试一次</h2><button class="copy" data-copy="prompt">复制提示词</button></div>
+<div class="proofline" style="flex-wrap:wrap"><h1 style="margin:0">交给 Claude Code 试一次</h1><button class="copy" data-copy="prompt">复制提示词</button></div>
 <p>在已安装 FinLean 且配置好验证环境的 Claude Code 中，附上有权使用的英文研报或 Excel 模型，粘贴下面的要求。</p>
 <pre id="prompt">请用 FinLean 核验我提供的原件。只使用原件中的真实资料，不补造业务情景。选取一条影响投资判断的关键论证，保留原句、页码或单元格，区分事实、预测、定义、待证结论和额外解释。先检查前提能否同时成立，再让 Lean 检查在这些前提下能推出什么。分别记录舍入、期间或口径变化是否改变结论。输出可复核的证明与未解决事项，说明局部差异是否影响最终估值。不要新增目标价或投资建议。</pre>
 <p class="small">这里是项目介绍和案例阅读页。实际核验需另行配置 Claude Code 与 Lean 环境。打开本页不会上传文件或启动验证服务。</p>
