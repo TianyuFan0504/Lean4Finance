@@ -185,6 +185,69 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
  #comparison .lead{font-size:16px}
 }
 
+/* 首页阅读顺序 */
+#nav a{padding-inline:13px}
+#home .chapter{display:flex;align-items:center;gap:12px;color:var(--blue);font-size:14px;font-weight:650;letter-spacing:.08em;margin:0 0 12px}
+#home .chapter:before{content:"";width:24px;height:2px;background:var(--gold)}
+#motivation.hero{padding-block:54px 48px}
+#motivation h1{font:700 clamp(34px,3.35vw,49px)/1.31 var(--serif);letter-spacing:-.03em}
+#motivation p{line-height:1.82;margin-top:12px}
+#motivation p:first-of-type strong{color:var(--blue)}
+#home .chapter-block{border-top:1px solid var(--edge);padding:38px 0 42px}
+#home .chapter-block h2{font-size:clamp(25px,2.44vw,34px);line-height:1.4;margin:0}
+#home .chapter-lead,#home .example-intro p{font:17px/1.9 var(--serif);max-width:52em;margin-top:12px}
+#home .steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:0;margin:26px 0}
+#home .steps li{display:flex;flex-direction:column;align-items:stretch;position:relative;border-top:2px solid var(--edge);padding-top:18px}
+#home .steps li:before{content:"";position:absolute;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+#home .steps p,#home .overview p:not(.small),#home .evidence-end p{font-size:15px;line-height:1.85;margin:9px 0 14px}
+#home .steps li div{margin-top:auto;color:var(--fg);font:19px/1.5 Georgia,var(--serif);font-variant-numeric:tabular-nums}
+#home .steps b{color:var(--blue)}
+#home .evidence-end{padding:17px 22px;background:var(--soft);border-left:3px solid var(--blue);border-radius:0 12px 12px 0}
+#home .evidence-end p{margin:0 0 8px}
+#home .chapter-block a{font-size:14px;font-weight:600;display:inline-block;margin-right:18px}
+#home .overview{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:30px;margin:22px 0 32px;padding:28px}
+#home .overview>div+div{border-left:1px solid var(--edge);padding-left:28px}
+#home .overview strong{color:var(--blue)}
+#study-overview{list-style:none;display:grid;gap:14px;margin:20px 0 16px;padding:0}
+#study-overview li{display:grid;grid-template-columns:164px 1fr 32px;align-items:center;gap:10px;color:var(--fg);font-size:14px}
+#study-overview li div{background:var(--soft);border-radius:3px;height:13px;overflow:hidden}
+#study-overview i{display:block;height:100%;background:var(--blue);border-radius:3px}
+#study-overview li:nth-child(2) i{background:#16858e}
+#study-overview li:nth-child(3) i{background:var(--gold)}
+#study-overview b{font:600 20px Georgia;text-align:right;color:var(--ink)}
+#home #experiments{padding-bottom:22px}
+#home .example-intro h3{font-size:23px}
+#home .example-intro p+p{font:14px/1.8 var(--sans);color:var(--muted)}
+@media(min-width:931px) and (max-width:1140px){#nav a{padding-inline:9px}}
+@media(max-width:930px){
+ #motivation.hero{padding-block:36px}
+ #home .steps{gap:19px}
+ #home .steps li div{font-size:17px}
+ #home .overview{grid-template-columns:1fr;gap:20px}
+ #home .overview>div+div{border:0;border-top:1px solid var(--edge);padding:18px 0 0}
+}
+@media(max-width:740px){
+ #motivation.hero{padding-block:28px 20px}
+ #motivation .illustration svg{max-height:145px}
+ #motivation h1{font-size:clamp(28px,7.1vw,35px);white-space:normal}
+ #home .chapter{font-size:13px;margin-bottom:10px}
+ #home .chapter-block{padding:25px 0 30px}
+ #home .chapter-block h2{font-size:23px}
+ #home .chapter-lead,#home .example-intro p{font-size:16px}
+ #home .steps{grid-template-columns:1fr;gap:0;margin:24px 0}
+ #home .steps li{border:0;border-left:2px solid var(--edge);padding:0 0 19px 17px;margin-left:4px}
+ #home .steps li:before{top:10px;left:-5px}
+ #home .steps li:last-child{padding-bottom:0}
+ #home .steps p{margin:5px 0}
+ #home .overview{padding:18px}
+ #home .evidence-end{padding:14px 16px}
+ #home .chapter-block a{margin:3px 10px 3px 0;font-size:13px}
+ #home .chapter-block h3{font-size:19px}
+ #study-overview li{grid-template-columns:1fr 30px;gap:4px}
+ #study-overview li div{grid-area:2/1/3/3}
+ #study-overview b{grid-area:1/2}
+}
+
 </style>
 </head>
 <body>
@@ -193,7 +256,7 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 <div class="bar">
 <a class="brand" href="#home" aria-label="Lean4Finance 首页"><svg viewBox="0 0 32 34" aria-hidden="true"><path d="M4 8V27H29M11 23V13M18 23V8M25 23V3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M1 13L11 19L30 6" stroke="var(--bright)" stroke-width="2.7" fill="none"/><path d="M18 10l4 4-4 4-4-4z" fill="#d6a54b"/></svg><span>LEAN<span>4</span>FINANCE</span></a>
 <nav id="nav" aria-label="主要导航">
-<a href="#home"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 10L12 3 21 10V21H15V14H9V21H3Z"/></svg>首页</a><a href="#reports"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2 4Q7 2 12 5Q17 2 22 4V20Q17 18 12 21Q7 18 2 20ZM12 5V21"/></svg>研报案例</a><a href="#comparison"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 20h18M6 16V9m6 7V4m6 12v-5"/></svg>对照实验</a><a href="#research"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17"/></svg>研究资料</a><a href="#library"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 4H7V21H3ZM9 4H13V21H9ZM15 5L19 4L23 20L19 21ZM3 16H7M9 8H13"/></svg>金融库</a><a href="#review"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 4H5V22H19V4H15M9 2H15V6H9ZM8 13L11 16L16 10"/></svg>复核指南</a>
+<a href="#home">研究动机</a><a href="#home/method">核验方法</a><a href="#home/experiments">实验结果</a><a href="#reports">研报案例</a><a href="#research">研究资料</a><a href="#library">金融库</a><a href="#review">复核指南</a>
 </nav>
 <div class="actions"><button class="mode" id="theme" type="button" aria-label="切换阅读主题"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3A9.5 9.5 0 1 0 21 14Z"/></svg><span>夜间</span></button>
 <a href="https://github.com/TianyuFan0504/Lean4Finance" class="primary smallbtn" target="_blank" rel="noopener" aria-label="GitHub 项目仓库" title="访问 GitHub 仓库"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 22v-4.2c-3 .9-3.7-.9-4.6-2.2M15 22v-3.9c0-1.1-.4-1.8-1-2.3 3.5-.4 6.4-1.8 6.4-6a5 5 0 0 0-1.5-3.7c.3-1 .3-2.3-.2-3.6-1.6-.1-3.2.9-4.3 1.6a15 15 0 0 0-5 0C8.3 3.4 6.7 2.4 5.2 2.5c-.5 1.3-.5 2.6-.2 3.6a5 5 0 0 0-1.5 3.7c0 4.2 2.8 5.6 6.4 6-.6.5-.9 1.1-.9 2.3"/></svg><span>GitHub</span></a>
@@ -201,10 +264,14 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
 </div></header>
 <main>
 <section id="home" data-title="金融研报形式化与投资论证核验">
-<div class="hero">
-<div><h1>金融研报形式化与投资论证核验</h1>
-<p>一份研报里，哪些判断有证据支持，哪些还差一步？<strong>Lean4Finance</strong> 对照研报、财报和财务模型，把业务假设、盈利预测与估值之间的关系写成数学命题，再用 <strong class="nowrap">Lean 4</strong> 检查推导。从一份研报到一张财报，你可以逐项核对原文、假设和证明。</p>
-<div class="buttons"><a class="primary" href="#home/filings">看三份财报 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a><a class="under" href="#morning">英伟达研报</a><a class="under" href="#comparison">AI 查研报，谁来检查 AI？ →</a></div></div>
+<div class="hero" id="motivation">
+<div>
+<div class="chapter">01　研究动机</div>
+<h1>研报里的数字对不上，<br>该相信哪一个？</h1>
+<p>一份英伟达研报写着，营业费用占收入的 <strong>9.3%</strong>。可用同一页的金额相除，结果只有 <strong>7.36%</strong>。是四舍五入、口径不同，还是研报写错了？</p>
+<p>AI 能很快指出差异。读者更需要知道，哪些解释能被排除，哪些还得回到原文核对。<strong>Lean4Finance</strong> 让你逐步检查 AI 给出的理由。</p>
+<div class="buttons"><a class="primary" href="#home/method">看我们怎么核验 ↓</a><a class="under" href="#comparison/case">查看原文与算式 ↗</a></div>
+</div>
 <figure class="illustration">
 <svg viewBox="0 0 376 317" role="img" aria-label="蓝色水晶柱状图和放大镜，背景为精密刻度与金色折线" xmlns="http://www.w3.org/2000/svg"><defs>
  <radialGradient id="wash"><stop stop-color="#acdaf8" stop-opacity=".5"/><stop offset=".78" stop-color="#d9ecfc" stop-opacity=".3"/><stop offset="1" stop-color="#deebfa" stop-opacity="0"/></radialGradient>
@@ -234,6 +301,38 @@ body{overflow-wrap:anywhere}#comparison tr:target,#comparison tr:hover{backgroun
  <g opacity=".072" clip-path="url(#crop)"><rect width="376" height="317" filter="url(#grain)"/></g></svg>
 <figcaption class="tagline"><span class="latin">Lean<em>4</em>Finance</span><i></i>研报与证明</figcaption>
 </figure>
+</div>
+<div id="method" class="chapter-block">
+<div class="chapter">02　核验方法</div>
+<h2>怎样排除“四舍五入”这个解释？</h2>
+<p class="chapter-lead">我们让 Claude Code 从原文提取证据，把可能的解释写成数学命题，再交给 Lean 4 逐步检查证明。以刚才的费用率为例。</p>
+<ol class="steps">
+<li><h3>找出原始数字</h3><p>Zacks 第 5 页列出季度收入 300.4 亿美元，非 GAAP 营业费用 22.1 亿美元。先确认它们对应同一季度，再按同一单位计算。</p><div>22.1 ÷ 300.4 ≈ <b>7.36%</b></div></li>
+<li><h3>给舍入留足空间</h3><p>假设金额和百分比都按显示精度四舍五入。把收入压到最低，费用提到最高，算出所有允许取值下的费用率上限。</p><div>22.15 ÷ 300.35 &lt; <b>7.375%</b></div></li>
+<li><h3>证明差距仍然存在</h3><p>要显示为 9.3%，实际费用率至少得有 9.25%。Lean 验证了允许范围内的每一组金额都达不到这个门槛。</p><div><b>7.375%</b> &lt; 9.25%</div></li>
+</ol>
+<div class="evidence-end"><p><strong>再查公司公告。</strong>英伟达披露的非 GAAP 营业费用为 27.92 亿美元，用这个数字就能复现 9.3%。数学证明排除了舍入解释，研报为何写成 22.1 亿美元仍需向作者核实。</p>
+<div><a href="#comparison/case">切换三种口径试算 →</a><a href="#comparison/proof">查看 Lean 证明 →</a></div></div>
+</div>
+<div id="experiments" class="chapter-block">
+<div class="chapter">03　实验结果</div>
+<h2>加入 Lean，能多找出问题吗？</h2>
+<p class="chapter-lead">我们把同一批 20 份英伟达英文研报分别交给三组独立的 Claude Code 会话。每组自行选择要查的问题，评审时隐去工具名称。</p>
+<div class="card overview">
+<div><h3>三组各自发现了多少问题？</h3>
+<ol id="study-overview" aria-label="各组实质发现数，单位为项">
+<li><span>A　直接检查与 Python</span><div><i></i></div><b></b></li>
+<li><span>B　数学建模与 Python</span><div><i></i></div><b></b></li>
+<li><span>C　数学建模与 Lean</span><div><i></i></div><b></b></li>
+</ol>
+<p class="small">每份研报内按问题去重。实质发现包括口径差异、证据缺口和错误线索，不能全部算作研报错误。</p></div>
+<div><h3>Lean 检查出了 AI 推导中的错误</h3>
+<p>这轮实验里，Lean 组的实质发现数最少。不过，首轮就有 <strong>5 份</strong>研报的核验代码包含被 Lean 判假的命题。例如，AI 用两个不同的倍数换算每股收益，制造了一个原文中没有的矛盾。</p>
+<div><a href="#comparison/study">交互对照与逐份明细 →</a><a href="#comparison/value">看被拒绝的证明 →</a></div></div>
+</div>
+<div class="example-intro"><h3>换一家公司，同一段证明还能用吗？</h3>
+<p>在另一轮定向复验中，我们选了 11 份已知问题位置的公司披露。9 份用到了共享定理，其中 7 份只替换了输入数字，就用同一段证明核对了应填金额。这个实验检验的是证明能否复用，无法衡量自动发现错误的能力。</p>
+<p>下面可以逐项对照三份财报的原文和证明。GlobalSCAPE 是开发案例，Trans Energy 来自复验，山西汾酒是后续补充的中文案例。</p></div>
 </div>
 <div id="filings" role="region" aria-labelledby="filingTitle"><div class="fh"><h2 id="filingTitle">财报里的数字，能互相印证吗？</h2><div class="fk">上市公司财报核验</div></div><div class="ft" role="tablist" aria-label="选择财报"><button id="ft-globalscape" type="button" role="tab" aria-controls="fp-globalscape" aria-selected="true" tabindex="0"><i>01</i><b>GlobalSCAPE</b><span>五项错列</span></button><button id="ft-trans" type="button" role="tab" aria-controls="fp-trans" aria-selected="false" tabindex="-1"><i>02</i><b>Trans Energy</b><span>负债少列</span></button><button id="ft-fenjiu" type="button" role="tab" aria-controls="fp-fenjiu" aria-selected="false" tabindex="-1"><i>03</i><b>山西汾酒</b><span>跨年冲突</span></button></div>
 <div id="fp-globalscape" role="tabpanel" aria-labelledby="ft-globalscape" >
@@ -981,13 +1080,7 @@ end Fenjiu
 <p>对照原文与证明，了解结论成立的条件。</p>
 <div class="links"><a href="#lean">Claude Code 已经能算，Lean 还检查什么？ <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
 <a href="#proofs">从原文数字追溯到 Lean 证明 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
-<a href="#comparison">20 份研报，加入 Lean 多验证了什么？ <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div></div>
-</div>
-<div class="section card"><div class="heading"><h2 style="margin:0">AI 查研报，谁来检查 AI？</h2><a href="#comparison">查看实验 →</a></div><p>同一份报告，正文的费用率为 9.3%，金额复算却只有 7.36%。切换到最宽松的舍入边界，看差额还在不在。</p><div class="pair explain"><div><h3>三组对照</h3><p>同一批 20 份研报中，三组分别得到 76、73、66 项实质发现。Lean 组没有找到更多问题。</p></div><div><h3>证明检查</h3><p>5 份报告的首轮核验中，Lean 直接否定了 AI 提出的数学命题。打开案例查看原式和原因。</p></div></div></div>
-<div class="section"><h2>怎样看懂核验结果？</h2>
-<p>晨星写下了 29% 的数据中心收入年复合增长率。从第一年预测值开始算，却只得到 16.65%。差别来自哪里？</p>
-<div class="pair explain"><div><h3>数学证明</h3><p>把起点、终点和舍入范围写清楚。以 FY2026 为基期，即使给每个数字留出舍入空间，两年增速也达不到 29%。</p></div>
-<div><h3>原文复核</h3><p>若 FY2026 指第一个增长年度，基期就回到 FY2025，三年增速约为 29.37%。这项发现提示读者核对基期，尚不足以推翻估值。</p></div></div>
+<a href="#comparison/study">20 份研报，加入 Lean 多验证了什么？ <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div></div>
 </div>
 <div class="section card"><div class="heading"><h2 style="margin:0">共享金融库</h2><a href="#library">检索金融库 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div><div class="stats"><div><b>39</b><span>Lean 模块</span></div><div><b>292</b><span>可复用定理</span></div><div><b>718</b><span>公开声明总数</span></div></div><div class="small">FinLean 1.6 版本快照。声明包括定义、结构、归纳类型和定理。数量反映代码规模，不能用来衡量核实了多少条研报观点。</div></div>
 <div class="section"><h2>带着自己的问题来复核</h2><p>找出你最关心的一句话，先核对来源与单位，再问哪些假设真正决定结论。项目提供真实报告的核验步骤和可交给 Claude Code 的复核提示词。</p><a class="inline" style="margin-top:16px" href="#review">阅读复核指南 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a></div>
@@ -1629,7 +1722,7 @@ function show(){
  let [id,sub]=location.hash.slice(1).split('/');
  if(!all('main>section').includes($(id)))id='home';
  for(let page of all('main>section')) page.hidden=page.id!==id;
- for(let l of all('nav a')){const a=l.hash==='#'+(routes[id]||id);l.classList.toggle('active',a);if(a)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')}
+ markNav(id==='comparison'?'home/experiments':routes[id]||id)
  document.title=$(id).dataset.title+' ｜ Lean4Finance';menu(false);
  if(id==='comparison' && sub && ['case','proof','study','rows','value','law','work'].includes(sub)){
    if(sub==='rows') $('rows').open=true;
@@ -1640,12 +1733,24 @@ function show(){
    requestAnimationFrame(()=>$('case-'+sub).scrollIntoView({block:'center'}))
  }
  else if(id==='proofs'&&sub&&$(sub)?.matches('#proofs details')){const d=$(sub); d.open=true;requestAnimationFrame(()=>{d.scrollIntoView({behavior:'instant',block:'start'})})}
- else if(id==='home' && sub==='filings') requestAnimationFrame(()=>$('filings').scrollIntoView({block:'start'}));
+ else if(id==='home' && ['method','experiments','filings'].includes(sub)) requestAnimationFrame(()=>$(sub).scrollIntoView({block:'start'}));
  else window.scrollTo({top:0,behavior:'instant'});
  requestAnimationFrame(progress)
 }
 for(const id in routes){const p=$(routes[id]);$(id).insertAdjacentHTML('afterbegin','<div class="bread"><a href="#home">首页</a><span>/</span><a href="#'+p.id+'">'+p.dataset.title+'</a></div>')}
-function progress(){$('scroll').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'}
+function markNav(route){
+ for(const link of all('#nav a')){
+  const active=link.hash==='#'+route;
+  link.classList.toggle('active',active);
+  if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+ }
+}
+function progress(){
+ if(!$('home').hidden){
+  const top=document.querySelector('header').offsetHeight+60;
+  markNav($('experiments').getBoundingClientRect().top<=top?'home/experiments':$('method').getBoundingClientRect().top<=top?'home/method':'home');
+ }
+ $('scroll').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'}
 addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);addEventListener('hashchange',show);
 function theme(t){document.documentElement.dataset.theme=t;$('theme').innerHTML=t==='dark'?'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M12 1v2M12 21v2M1 12h2M21 12h2M4 4l2 2M4 20l2 -2M20 20l-2 -2M18 6l2 -2"/></svg><span>日间</span>':'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3A9.5 9.5 0 1 0 21 14Z"/></svg><span>夜间</span>';$('theme').setAttribute('aria-pressed',String(t==='dark'))}
 try{theme(localStorage.getItem('l4f-theme')==='dark'?'dark':'light')}catch{theme('light')}
@@ -1681,6 +1786,11 @@ function choices(id,fn){
   const buttons=[...$(id).querySelectorAll('button')];
   for(const b of buttons)b.onclick=()=>{for(const it of buttons)it.setAttribute('aria-pressed',String(b===it));fn(b.dataset.id)};
   buttons[0].onclick();
+}
+const findings=[0,1,2].map(i=>data.reduce((total,row)=>total+row.important[i],0));
+for(const [i,row] of all('#study-overview li').entries()){
+ row.querySelector('b').textContent=findings[i];
+ row.querySelector('i').style.width=(100*findings[i]/Math.max(...findings))+'%';
 }
 const scenarios={
   print:[300.4,22.1,'使用报告正文展示的数字。原文按十亿美元列示，这里统一换成亿美元。','按研报金额计算，只能得到约 7.36%。接下来检查展示精度是否足以解释差额。'],
