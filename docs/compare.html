@@ -7,7 +7,7 @@
 <script>
 const part = location.hash.slice(1)
 const route = part === 'filings' ? 'home/filings'
-  : ['case','proof','study','value','law','work'].includes(part) ? 'comparison/' + part
+  : ['case','proof','study','value','work'].includes(part) ? 'comparison/' + part
   : part === 'lean' ? 'comparison/proof' : 'comparison'
 location.replace('index.html' + location.search + '#' + route)
 </script>
