@@ -10,27 +10,71 @@ Lean4Finance 是一个用 Lean 4 核验金融研报和财务模型的开源项�
 
 [![Lean4Finance · 从研报原文到数学证明](docs/cover.zh-CN.svg)](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#comparison)
 
-[快速开始](#快速开始) · [工作原理](#工作原理) · [安装插件](#安装插件) · [参与复核](#参与复核)
+[案例分析](#案例分析) · [快速开始](#快速开始) · [工作原理](#工作原理) · [安装插件](#安装插件) · [参与复核](#参与复核)
 
-## 22.1 亿美元，怎么会占 300.4 亿的 9.3%？
+## 案例分析
 
-[Zacks 在 2024 年 8 月 30 日的英伟达研报第 5 页](https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20240830&feedID=7127&versionTag=1#page=5)给出了当季收入、非 GAAP 营业费用和费用率。把三个数摆在一起，问题就出现了。
+### 1. 英伟达（NVDA）｜四舍五入能解释 9.3% 的费用率吗？
 
-| FY2025 第二季度 | 研报正文 | 英伟达公告 |
+[Zacks 2024 年 8 月 30 日研报第 5 页](https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20240830&feedID=7127&versionTag=1#page=5)写道，非 GAAP 营业费用占收入的 **9.3%**。用同一页的金额相除，却只得到 **7.36%**。再查[英伟达季度公告](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025/)，两份材料的收入一致，营业费用却不同。
+
+| FY2025 第二季度 | Zacks 研报 | 英伟达公告 |
 |---|---:|---:|
 | 收入 | 300.4 亿美元 | 300.4 亿美元 |
 | 非 GAAP 营业费用 | 22.1 亿美元 | 27.92 亿美元 |
-| 用金额复算的费用率 | 约 7.36% | 约 9.29% |
+| 用金额复算的费用率 | 7.36% | 9.29% |
 
-**差额能用四舍五入解释吗？** 假设金额和百分比分别允许最后一位的半个单位误差，且两端都算在内。把费用取到最高、收入取到最低，费用率仍低于 7.375%。而要显示成 9.3%，至少需要 9.25%。
+**把舍入误差放到最有利于 9.3% 的位置。** 允许每个数上下浮动半个显示单位，包含两个端点。即使费用取最高值、收入取最低值，也只有 `22.15 ÷ 300.35 < 7.375%`。要显示为 9.3%，实际费用率至少得达到 9.25%。
 
-[六条 Lean 定理](experiments/nvda20/supplement/Zacks.lean)检查了有理数区间和官方点值。[公司公告的非 GAAP 表](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025/)提供了判断错误归属的依据。区间证明是针对这一问题补充的核验。它不能单独否定报告的目标价或评级。
+[Lean 证明了允许范围内的每一组金额都达不到这个门槛](experiments/nvda20/supplement/Zacks.lean)。换用英伟达公告中的费用，保留一位小数恰好得到 9.3%。这说明应当回查研报中的费用金额。至于 Zacks 为什么使用这个数字、是否影响目标价，还需要更多证据。
 
-其他案例也可以直接在浏览器里复核。
+[切换计算口径，查看 Lean 证明 →](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#comparison/case)
+
+### 2. 山西汾酒｜归母净资产为什么比总资产还高？
+
+[2024 年年报第 5 页](https://static.cninfo.com.cn/finalpage/2025-04-30/1223414537.PDF#page=5)和[年报摘要第 3 页](https://static.cninfo.com.cn/finalpage/2025-04-30/1223414564.PDF#page=3)的 2022 年调整后数据里，归母净资产与营业收入完全相同，总资产与归母净利润完全相同。两组数字都精确到分。
+
+| 2022 年末调整后余额（元） | 2024 年报汇总表 | [2023 年报第 5 页](https://static.cninfo.com.cn/finalpage/2024-04-26/1219833278.PDF#page=5) |
+|---|---:|---:|
+| 归母净资产 | 26,213,860,718.30 | 21,320,973,534.22 |
+| 总资产 | 8,095,872,133.44 | 36,690,582,226.65 |
+
+**从两张报表分别复算。** [同一份 2024 年报第 62 页](https://static.cninfo.com.cn/finalpage/2025-04-30/1223414537.PDF#page=62)列出了调整前归母权益和会计政策变更额。[上年合并资产负债表第 55–56 页](https://static.cninfo.com.cn/finalpage/2024-04-26/1219833278.PDF#page=55)则提供了负债和少数股东权益。
+
+- 调整后归母净资产 = `21,320,842,517.33 + 131,016.89 = 21,320,973,534.22` 元。
+- 总资产 = 负债 + 归母净资产 + 少数股东权益 = `14,944,976,111.70 + 21,320,973,534.22 + 424,632,580.73 = 36,690,582,226.65` 元。
+
+Lean 以人民币分为单位核验了两条等式。**仅凭 2024 年报自身，就能确认归母净资产前后矛盾。** 复算总资产还用到了上一年年报。这里给出的是公开报表的交叉核对结果，未引用发行人更正公告，也无法据此认定填表原因。
+
+[对照两年年报，下载 Lean 证明 →](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#review/fen-example)
+
+### 3. GlobalSCAPE｜五项资产全部错列，为什么合计仍然正确？
+
+[2017 年一季报](https://www.sec.gov/Archives/edgar/data/1112920/000118518517001133/globalscape10q033117.htm)中，2016 年末比较列的五个金额与科目发生错配。[发行人首次更正公告](https://www.sec.gov/Archives/edgar/data/1112920/000118518517001276/globalscape10qa033117.htm)并排列出了原值与更正值。
+
+| 2016 年末资产项目（千美元） | 原始 10-Q | 更正后 10-Q/A |
+|---|---:|---:|
+| 长期存单 | 456 | 12,779 |
+| 资本化软件开发成本净额 | 12,779 | 3,743 |
+| 商誉 | 3,743 | 12,712 |
+| 递延所得税资产净额 | 12,712 | 942 |
+| 固定资产净额 | 942 | 456 |
+| **五项合计** | **30,632** | **30,632** |
+
+**先不看更正公告，能推到哪一步？** 固定其他项目，只允许这五个金额重新排列。120 种排列都能通过合计检查。季报流动性表和两处附注分别确定了长期存单、软件和递延税资产的金额。剩下的 456 和 12,712 只能分给商誉和固定资产，且都不同于这两行原来的金额。
+
+**五行都必须改，填法却还有两种。** Lean 验证了两种候选的合计相同、改动格数也相同。再查此前已公布的 [2016 年报第 59 页](https://www.sec.gov/Archives/edgar/data/1112920/000118518517000658/globalscape10k123116.htm)，同日商誉为 12,712，固定资产净额就只能是 456。这个结果与发行人的更正一致。
+
+[查看两种候选，下载 Lean 证明 →](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#review/gs-example)
+
+<details>
+<summary>更多研报案例</summary>
 
 - [晨星的 29% 是从哪一年算起的？](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#morning) 切换基期，检查增长是否过度集中在第一年。
 - [为什么 157 美元的目标价差了 9 美分？](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#zacks) 切换显示精度，观察矛盾何时消失。
 - [两种现金流口径相差多少？](experiments/nvda20/proofs/hf-c2.lean#L52-L57) 在 Henry Fund 原报告的指定折现、时点与股数条件下，核对每股差额超过 12.90 美元的推导。
+
+</details>
 
 ## 快速开始
 

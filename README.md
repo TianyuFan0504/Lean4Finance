@@ -10,27 +10,71 @@ Lean4Finance is an open-source toolkit for checking financial research and model
 
 [![Lean4Finance · The calculated and reported expense ratios do not overlap even after allowing for rounding](docs/cover.svg)](https://tianyufan0504.github.io/Lean4Finance/?lang=en#comparison)
 
-[Quick start](#quick-start) · [How it works](#how-it-works) · [Install the plugin](#install-the-plugin) · [Contributing](#contributing)
+[Case studies](#case-studies) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Install the plugin](#install-the-plugin) · [Contributing](#contributing)
 
-## Can $2.21 billion be 9.3% of $30.04 billion?
+## Case studies
 
-[Page 5 of the August 30, 2024 Zacks report on NVIDIA](https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20240830&feedID=7127&versionTag=1#page=5) gives quarterly revenue, non-GAAP operating expenses and an expense ratio. Dividing the two amounts yields a different ratio from the one in the text.
+### 1. NVIDIA (NVDA) · Can rounding explain a 9.3% expense ratio?
+
+[Page 5 of the August 30, 2024 Zacks report](https://public.fidelityresearch.com/NationalFinancialNet/Api/PDF?doctag=NVDA_20240830&feedID=7127&versionTag=1#page=5) puts non-GAAP operating expenses at **9.3% of revenue**. Dividing the two amounts on that page gives **7.36%**. [NVIDIA’s earnings release](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025/) gives the same revenue but a different expense figure.
 
 | Q2 FY2025 | Zacks report | NVIDIA earnings release |
 |---|---:|---:|
 | Revenue | $30.04 billion | $30.04 billion |
 | Non-GAAP operating expenses | $2.21 billion | $2.792 billion |
-| Expenses divided by revenue | ≈ 7.36% | ≈ 9.29% |
+| Expenses divided by revenue | 7.36% | 9.29% |
 
-**Could rounding explain the gap?** Allow half a unit in the last displayed place for each amount and percentage, including both endpoints. Even the highest possible expenses divided by the lowest possible revenue give a ratio below 7.375%. A ratio displayed as 9.3% must reach at least 9.25%.
+**Test the most favorable rounding case.** Allow half a unit in the last displayed place, including both endpoints. Even the highest expenses divided by the lowest revenue give `2.215 ÷ 30.035 < 7.375%`. To display as 9.3%, the ratio must reach at least 9.25%.
 
-[Six Lean theorems](experiments/nvda20/supplement/Zacks.lean) check the rational intervals and the company’s reported values. [NVIDIA’s non-GAAP table](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025/) helps identify which input to investigate. This follow-up proof rules out rounding under the stated assumptions. It cannot establish why the figures differ or invalidate the price target or rating on its own.
+[Lean rules out every pair of amounts in those intervals](experiments/nvda20/supplement/Zacks.lean). NVIDIA’s expense figure reproduces 9.3% to one decimal place. That tells us which input to investigate. It does not explain why Zacks used a different amount or invalidate its price target.
 
-Explore other cases in your browser.
+[Try the calculation and inspect the proof →](https://tianyufan0504.github.io/Lean4Finance/?lang=en#comparison/case)
+
+### 2. Shanxi Fen Wine · Why does equity exceed total assets?
+
+In the adjusted 2022 column of the [2024 annual report, page 5](https://static.cninfo.com.cn/finalpage/2025-04-30/1223414537.PDF#page=5) and [summary, page 3](https://static.cninfo.com.cn/finalpage/2025-04-30/1223414564.PDF#page=3), equity attributable to the parent exactly matches revenue. Total assets match net income attributable to the parent, down to the last hundredth of a yuan.
+
+| Adjusted balances at December 31, 2022 (CNY) | 2024 summary table | [2023 annual report, p. 5](https://static.cninfo.com.cn/finalpage/2024-04-26/1219833278.PDF#page=5) |
+|---|---:|---:|
+| Equity attributable to the parent | 26,213,860,718.30 | 21,320,973,534.22 |
+| Total assets | 8,095,872,133.44 | 36,690,582,226.65 |
+
+**Reconstruct both balances.** [Page 62 of the same 2024 report](https://static.cninfo.com.cn/finalpage/2025-04-30/1223414537.PDF#page=62) gives opening equity after the accounting policy adjustment. The [prior consolidated balance sheet, pages 55–56](https://static.cninfo.com.cn/finalpage/2024-04-26/1219833278.PDF#page=55) supplies liabilities and noncontrolling interests.
+
+- Parent equity after adjustment = `21,320,842,517.33 + 131,016.89 = 21,320,973,534.22`.
+- Assets = liabilities + parent equity + noncontrolling interests = `14,944,976,111.70 + 21,320,973,534.22 + 424,632,580.73 = 36,690,582,226.65`.
+
+Lean checks both identities in integer hundredths of a yuan. **The equity contradiction is visible within the 2024 report itself.** The asset calculation also uses the prior filing. These are cross-checks of published figures. They do not establish the cause of the discrepancy or constitute an issuer correction.
+
+[Compare the filings and download the Lean proof →](https://tianyufan0504.github.io/Lean4Finance/?lang=en#review/fen-example)
+
+### 3. GlobalSCAPE · How can five wrong entries add up to the right total?
+
+In the [Q1 2017 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1112920/000118518517001133/globalscape10q033117.htm), five amounts in the December 2016 comparative column were matched to the wrong rows. The [issuer’s first amendment](https://www.sec.gov/Archives/edgar/data/1112920/000118518517001276/globalscape10qa033117.htm) shows the original and corrected figures side by side.
+
+| December 31, 2016 (USD thousands) | Original 10-Q | Corrected 10-Q/A |
+|---|---:|---:|
+| Long-term certificates of deposit | 456 | 12,779 |
+| Capitalized software development costs, net | 12,779 | 3,743 |
+| Goodwill | 3,743 | 12,712 |
+| Deferred tax asset, net | 12,712 | 942 |
+| Property and equipment, net | 942 | 456 |
+| **Five-row total** | **30,632** | **30,632** |
+
+**What can we infer without the amendment?** Hold all other rows fixed and allow only these five amounts to trade places. All 120 permutations preserve the total. The liquidity table and two notes fix the amounts for deposits, software and deferred tax. That leaves 456 and 12,712 for goodwill and equipment. Neither matches either original entry.
+
+**All five rows must change, but two assignments still fit.** Lean verifies that both candidates preserve the total and require the same number of edits. The earlier [2016 Form 10-K, page 59](https://www.sec.gov/Archives/edgar/data/1112920/000118518517000658/globalscape10k123116.htm) puts goodwill at 12,712 on the same date. That leaves 456 for equipment, matching the issuer’s correction.
+
+[Inspect the two candidates and download the Lean proof →](https://tianyufan0504.github.io/Lean4Finance/?lang=en#review/gs-example)
+
+<details>
+<summary>More research examples</summary>
 
 - [Which year starts Morningstar’s 29% growth forecast?](https://tianyufan0504.github.io/Lean4Finance/?lang=en#morning) Change the base year and see how much growth has to occur in the first year.
 - [Why is a $157 target off by nine cents?](https://tianyufan0504.github.io/Lean4Finance/?lang=en#zacks) Change the display precision and see when the figures reconcile.
 - [How much does the cash flow assumption matter?](experiments/nvda20/proofs/hf-c2.lean#L52-L57) Check why two cash flow figures imply a difference of more than $12.90 per share under the Henry Fund report’s timing, discounting and share-count assumptions.
+
+</details>
 
 ## Quick start
 
