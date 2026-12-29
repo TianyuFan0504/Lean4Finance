@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 292" width="1120" height="292" role="img" aria-labelledby="title desc">
-<title id="title">Lean4Finance · 能否同时成立？</title><desc id="desc">Zacks 示例。按金额计算的费用率约为 7.36%，与披露的 9.3% 之间存在无法由舍入解释的差异。</desc>
+<title id="title">Lean4Finance · Can both be true?</title><desc id="desc">The figures in a Zacks report imply an expense ratio of 7.36%. Rounding cannot explain the gap to the reported 9.3%.</desc>
 <defs>
  <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f6f9ff"/><stop offset="1" stop-color="#e3edfc"/></linearGradient>
  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#bfd1ee" stroke-width=".6"/></pattern>
