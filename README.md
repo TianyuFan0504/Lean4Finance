@@ -10,7 +10,7 @@ Lean4Finance is an open-source toolkit for checking financial research and model
 
 [![Lean4Finance · The calculated and reported expense ratios do not overlap even after allowing for rounding](docs/cover.svg)](https://tianyufan0504.github.io/Lean4Finance/?lang=en#comparison)
 
-[Quick start](#quick-start) · [Verification records](#verification-records) · [How it works](#how-it-works) · [Install the plugin](#install-the-plugin) · [Contributing](#contributing)
+[Quick start](#quick-start) · [How it works](#how-it-works) · [Install the plugin](#install-the-plugin) · [Contributing](#contributing)
 
 ## Can $2.21 billion be 9.3% of $30.04 billion?
 
@@ -62,15 +62,7 @@ lake build ResearchCore
 lake build
 ```
 
-The [FinLean 1.6 library snapshot](https://tianyufan0504.github.io/Lean4Finance/?lang=en#library) contains 39 modules and 718 public declarations, including 292 theorems. Search for EPS, growth, cash flow, accounting definitions or valuation. These counts describe the reusable library. The study below counts theorems generated for individual reports separately.
-
-## Verification records
-
-[Browse the original reports and Lean files](https://tianyufan0504.github.io/Lean4Finance/?lang=en#comparison/rows) for 20 English-language NVIDIA reports. Eighteen files passed verification and two did not. The passing files contain 341 theorems, including numerical checks, helper lemmas and conditional results.
-
-Check the financial definitions, units and periods before reading each theorem. A successful proof covers the stated claim under its assumptions. If Lean refutes a claim, review the extracted figures and model definitions before attributing the error to the report.
-
-[Sources and versions](experiments/nvda20/manifest.csv) · [Proof files](experiments/nvda20/proofs/) · [Experiment archive and reproduction instructions](experiments/nvda20/README.md)
+The [FinLean 1.6 library snapshot](https://tianyufan0504.github.io/Lean4Finance/?lang=en#library) contains 39 modules and 718 public declarations, including 292 theorems. Search for EPS, growth, cash flow, accounting definitions or valuation.
 
 ## How it works
 
@@ -126,12 +118,6 @@ Restart Claude Code after the first configuration. Use `/finlean:global` or `/fi
 
 Open the [local workbench](http://127.0.0.1:8787/native.html) to inspect the source, Lean code and verification records. The public demo does not connect to your service. The `--stdlib` flag skips shared library retrieval and still requires the verifier. You can submit an existing proof for direct checking. The legacy DSL is optional. See the [installation and extension guide](finlean-plugin-1.6/README.md).
 
-### Data and security
-
-- The model service configured in Claude Code receives document text, excerpts or spreadsheet contents. The remote verifier receives Lean source code, which can include quotes and financial figures. Confirm that you have permission to process these materials.
-- PDF text extraction can omit figures or change column order. Spreadsheet caches may be stale. The workflow checks supported formulas and available values without running macros. Keep restricted documents, credentials and service configurations out of the repository.
-- Inspect unfamiliar files and code in an isolated environment. Use the workbench only in a trusted local environment. If GitHub private vulnerability reporting is enabled, use it for security issues. Keep sensitive information out of public issues.
-
 ## Repository map
 
 | Path | Contents |
@@ -144,8 +130,6 @@ Open the [local workbench](http://127.0.0.1:8787/native.html) to inspect the sou
 | [artifacts/full](artifacts/full/) · [research_pipeline](research_pipeline/) | Verification pipeline and implementation |
 | [research_v2](research_v2/) · [Project plan](research_v2/PROJECT_PLAN.md) | Design, research notes and limitations |
 | [PROJECT_HISTORY.md](PROJECT_HISTORY.md) | Earlier experiments and version history |
-
-We retain earlier versions, failed attempts and research records for review. Some historical links refer to restricted originals or local outputs that are not distributed. An early fund case uses external inputs from a [pinned version of Finance Last Exam](https://github.com/MiniMax-AI/Finance-Last-Exam/tree/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/environment/workspace). See the [data audit script](artifacts/fle-data/data_audit.py).
 
 ## Contributing
 

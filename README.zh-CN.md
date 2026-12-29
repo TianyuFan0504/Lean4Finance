@@ -10,7 +10,7 @@ Lean4Finance 是一个用 Lean 4 核验金融研报和财务模型的开源项�
 
 [![Lean4Finance · 从研报原文到数学证明](docs/cover.zh-CN.svg)](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#comparison)
 
-[快速开始](#快速开始) · [核验记录](#核验记录) · [工作原理](#工作原理) · [安装插件](#安装插件) · [参与复核](#参与复核)
+[快速开始](#快速开始) · [工作原理](#工作原理) · [安装插件](#安装插件) · [参与复核](#参与复核)
 
 ## 22.1 亿美元，怎么会占 300.4 亿的 9.3%？
 
@@ -62,15 +62,7 @@ lake build ResearchCore
 lake build
 ```
 
-[共享库目录](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#library)包含 39 个模块、718 条公开声明，其中有 292 条定理。可搜索 EPS、增长、现金流、会计口径和估值。这个数字统计的是可复用的代码，与实验中生成的定理数分开。
-
-## 核验记录
-
-[20 份英文研报的原文与 Lean 文件](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#comparison/rows)可以逐份查阅。18 份文件通过检查，2 份未通过。通过的文件中包含 341 条定理，覆盖具体计算、辅助引理和条件推导。
-
-核验时，先确认财务指标、单位和期间，再看定理的前提与结论。证明通过并不保证研报里的全部判断成立。遇到被判假的命题，还应检查提取的数据与模型定义。
-
-[来源和版本](experiments/nvda20/manifest.csv) · [核验源码](experiments/nvda20/proofs/) · [历史实验记录与复现说明](experiments/nvda20/README.md)
+[共享库目录](https://tianyufan0504.github.io/Lean4Finance/?lang=zh#library)包含 39 个模块、718 条公开声明，其中有 292 条定理。可搜索 EPS、增长、现金流、会计口径和估值。
 
 ## 工作原理
 
@@ -126,12 +118,6 @@ python finlean-plugin-1.6/install.py configure --host claude \
 
 打开[本机工作台](http://127.0.0.1:8787/native.html)对照原文、源码与回执。网页演示不连接这个服务。`--stdlib` 跳过共享库检索，仍使用验证端。自带证明文件走独立检查流程。旧版 DSL 是可选的历史路径。详见[安装及扩展指南](finlean-plugin-1.6/README.md)。
 
-### 数据与安全
-
-- Claude Code 配置的模型服务会收到原文、选段或表格内容。远端核验器接收 Lean 源码，源码可能含原文引句和数字。使用前确认拥有相应处理权限。
-- PDF 文本层可能遗漏图表或改变列顺序，工作簿缓存可能过期。当前只检查支持的公式与已有数值，不运行宏。不要将未经授权的材料、密钥或服务配置提交到仓库。
-- 在隔离环境检查陌生的代码或文件。工作台应仅在可信的本地环境使用。发现安全问题，请使用 GitHub 私下报告渠道（如已启用），不要在公开议题粘贴敏感内容。
-
 ## 仓库导航
 
 | 路径 | 用途 |
@@ -144,8 +130,6 @@ python finlean-plugin-1.6/install.py configure --host claude \
 | [artifacts/full](artifacts/full/) · [research_pipeline](research_pipeline/) | 核验管线与实现 |
 | [research_v2](research_v2/) · [项目计划](research_v2/PROJECT_PLAN.md) | 设计、研究记录和限制 |
 | [PROJECT_HISTORY.md](PROJECT_HISTORY.md) | 历史实验与版本背景 |
-
-旧版本、失败样本和研究记录为复核保留。部分历史链接依赖未分发的受限原件或本地运行产物。早期基金案例使用 [Finance Last Exam 指定版本](https://github.com/MiniMax-AI/Finance-Last-Exam/tree/d00e01870df20522841be5210b47d502f4e9642c/public_tasks/cn-redemption-shock-long/environment/workspace) 的外部输入，见[数据审计脚本](artifacts/fle-data/data_audit.py)。
 
 ## 参与复核
 
