@@ -4,7 +4,7 @@
 
 Lean4Finance 是一个用 Lean 4 核验金融研报和财务模型的开源项目。给出一条投资判断，你可以沿着它回到原文、检查计算，并区分哪些结论从前提必然成立，哪些还需要分析师提供证据。当前案例聚焦英文 NVIDIA 公司研究。
 
-[**项目主页**](https://tianyufan0504.github.io/Lean4Finance/) · [**核验实例**](https://tianyufan0504.github.io/Lean4Finance/#comparison) · [**实验报告**](research_v2/P0_11_13_RESULTS.md) · [**FinLean 1.6**](finlean-plugin-1.6/README.md) · [MIT](LICENSE)
+[**中文主页**](https://tianyufan0504.github.io/Lean4Finance/?lang=zh) · [**English site**](https://tianyufan0504.github.io/Lean4Finance/?lang=en) · [**核验实例**](https://tianyufan0504.github.io/Lean4Finance/#comparison) · [**实验报告**](research_v2/P0_11_13_RESULTS.md) · [**FinLean 1.6**](finlean-plugin-1.6/README.md) · [MIT](LICENSE)
 
 [![Lean4Finance · 从研报原文到数学证明](docs/cover.svg)](https://tianyufan0504.github.io/Lean4Finance/#comparison)
 
@@ -153,7 +153,7 @@ python finlean-plugin-1.6/install.py configure --host claude \
 
 Lean4Finance uses Claude Code to turn selected claims from equity research into Lean 4 propositions. A reviewer can trace a number to its source, inspect assumptions and replay a proof. The project currently studies English-language NVIDIA company reports.
 
-[Explore the case studies](https://tianyufan0504.github.io/Lean4Finance/) or [inspect the Lean files for 20 reports](https://tianyufan0504.github.io/Lean4Finance/#comparison/rows). Run `lean experiments/nvda20/supplement/Zacks.lean` with Lean 4.36.0 to check the rounding proof locally. Full plugin audits require a separately configured Linux verifier.
+[Explore the case studies](https://tianyufan0504.github.io/Lean4Finance/?lang=en) or [inspect the Lean files for 20 reports](https://tianyufan0504.github.io/Lean4Finance/?lang=en#comparison/rows). Run `lean experiments/nvda20/supplement/Zacks.lean` with Lean 4.36.0 to check the rounding proof locally. Full plugin audits require a separately configured Linux verifier.
 
 ## License
 
